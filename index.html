@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<title>Вея — VEYA AI</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+:root {
+    --bg: #101010;
+    --panel: #1c1c1e;
+    --hover: #29292c;
+    --text: #f5f5f5;
+    --muted: #a5a5ab;
+    --border: #303034;
+    --accent: #bba7ff;
+    --user: #29292c;
+}
+
+body.light {
+    --bg: #fafafa;
+    --panel: #eeeeef;
+    --hover: #e2e2e6;
+    --text: #171717;
+    --muted: #626269;
+    --border: #d7d7db;
+    --accent: #6442c5;
+    --user: #eae6f7;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    transition: background .2s, color .2s;
+}
+
+button, textarea, select, input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    color: var(--text);
+    background: transparent;
+    min-height: 44px;
+    border-radius: 14px;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.app {
+    height: 100dvh;
+    height: var(--tg-viewport-stable-height, 100dvh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    border-bottom: 1px solid var(--border);
+}
+
+.icon-button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+}
+
+svg {
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.brand {
+    text-align: center;
+}
+
+.brand strong {
+    font-size: 21px;
+    letter-spacing: -.6px;
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 18px;
+    scroll-behavior: smooth;
+}
+
+.welcome {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 0;
+    animation: appear .5s ease;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    font-size: 48px;
+    color: var(--accent);
+    background: var(--panel);
+    box-shadow: 0 0 50px #9b7dff20;
+}
+
+.welcome h1 {
+    font-size: clamp(28px, 7vw, 38px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    margin: 24px 0 10px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 300px;
+    margin: 0 0 30px;
+}
+
+.suggestions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.suggestion {
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.suggestion span {
+    display: block;
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.suggestion:hover {
+    background: var(--hover);
+}
+
+.message {
+    max-width: 760px;
+    margin: 18px auto;
+    animation: appear .25s ease;
+    line-height: 1.65;
+    font-size: 15.5px;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.message.user .bubble {
+    background: var(--user);
+    padding: 12px 16px;
+    border-radius: 20px 20px 5px 20px;
+    max-width: 87%;
+}
+
+.bubble {
+    white-space: pre-wrap;
+}
+
+.assistant-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.assistant-label span {
+    color: var(--accent);
+    font-size: 23px;
+}
+
+.copy {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+}
+
+footer {
+    padding: 8px 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: var(--bg);
+}
+
+.composer {
+    max-width: 760px;
+    margin: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 10px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    border: 0;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: var(--text);
+    padding: 8px 10px;
+    min-height: 44px;
+    max-height: 150px;
+    font-size: 16px;
+}
+
+textarea::placeholder {
+    color: var(--muted);
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mode {
+    background: var(--hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 9px 12px;
+    font-size: 13px;
+    min-height: 44px;
+    max-width: 170px;
+}
+
+.send {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+}
+
+.disclaimer {
+    color: var(--muted);
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+    margin: 10px 0 0;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 20;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(85%, 330px);
+    background: var(--panel);
+    z-index: 21;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    padding-top: max(18px, env(safe-area-inset-top));
+    transform: translateX(-105%);
+    transition: transform .25s ease;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.sidebar-top strong {
+    font-size: 24px;
+}
+
+.new-chat {
+    background: var(--hover);
+    border: 1px solid var(--border);
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+}
+
+.history-title {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 25px 0 12px;
+}
+
+.history {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.history button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history button.active {
+    background: var(--hover);
+}
+
+.settings {
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+}
+
+.settings button {
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+}
+
+.version {
+    color: var(--muted);
+    font-size: 11px;
+    padding: 12px;
+}
+
+.attachment {
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.attachment img {
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.attachment span {
+    flex: 1;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.message img {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+}
+
+.notice {
+    position: fixed;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+    font-size: 13px;
+    z-index: 50;
+    box-shadow: 0 8px 40px #0004;
+}
+
+.typing {
+    color: var(--muted);
+    animation: pulse 1s infinite alternate;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+<button class="icon-button" id="menuButton" aria-label="Меню">
+    <svg viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h11M4 17h16"/>
+    </svg>
+</button>
+
+<div class="brand">
+    <strong>Вея</strong>
+    <small>VEYA AI</small>
+</div>
+
+<button class="icon-button" id="newButton" aria-label="Новый чат">
+    <svg viewBox="0 0 24 24">
+        <path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7"/>
+        <path d="m10 14 2-5L19 2l3 3-7 7-5 2Z"/>
+    </svg>
+</button>
+
+</header>
+
+<main class="chat" id="chat" aria-live="polite"></main>
+
+<footer>
+
+<div class="composer">
+
+<div class="attachment" id="attachment" hidden>
+    <img id="preview" alt="Прикреплённое фото">
+    <span>Фото прикреплено</span>
+    <button id="removePhoto" aria-label="Удалить фото">✕</button>
+</div>
+
+<textarea id="input" rows="1"
+    aria-label="Сообщение Вее"
+    placeholder="Спроси Вею о чём угодно..."></textarea>
+
+<div class="toolbar">
+
+<button class="icon-button" id="attachButton"
+    aria-label="Прикрепить фотографию">
+    <svg viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+    </svg>
+</button>
+
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+
+<select class="mode" id="mode" aria-label="Режим интеллекта">
+    <option value="fast">✦ Быстрый</option>
+    <option value="deep">◈ Глубокий</option>
+    <option value="search">⌕ Поиск</option>
+</select>
+
+<button class="send" id="send" aria-label="Отправить">
+    <svg viewBox="0 0 24 24">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+</button>
+
+</div>
+</div>
+
+<p class="disclaimer">
+    Вея может ошибаться. Проверяйте важную информацию.
+</p>
+
+</footer>
+</div>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<aside class="sidebar" id="sidebar" inert>
+
+<div class="sidebar-top">
+    <strong>✦ Вея</strong>
+    <button class="icon-button" id="closeMenu"
+        aria-label="Закрыть меню">✕</button>
+</div>
+
+<button class="new-chat" id="sidebarNew">
+    ＋ Новый чат
+</button>
+
+<div class="history-title">История чатов</div>
+<div class="history" id="history"></div>
+
+<div class="settings">
+    <button id="themeButton">◐ Сменить тему</button>
+    <button id="clearButton">⌫ Очистить локальную историю</button>
+    <div class="version">VEYA AI · Alpha 1.0</div>
+</div>
+
+</aside>
+
+<div class="notice" id="notice" role="status" hidden></div>
+
+<template id="welcomeTemplate">
+    <section class="welcome">
+
+        <div class="logo">✦</div>
+
+        <h1>Чем могу помочь?</h1>
+
+        <p>
+            Твои идеи. Твои вопросы.<br>
+            Новые возможности вместе с Веей.
+        </p>
+
+        <div class="suggestions">
+
+            <button class="suggestion"
+                data-prompt="Помоги мне придумать интересный проект">
+                <span>✧</span>
+                Создать идею
+            </button>
+
+            <button class="suggestion"
+                data-prompt="Помоги разобраться в сложном вопросе">
+                <span>◈</span>
+                Разобраться
+            </button>
+
+            <button class="suggestion"
+                data-prompt="Помоги мне написать красивый текст">
+                <span>✎</span>
+                Написать текст
+            </button>
+
+            <button class="suggestion"
+                data-prompt="Помоги найти актуальную информацию"
+                data-mode="search">
+                <span>⌕</span>
+                Найти информацию
+            </button>
+
+        </div>
+    </section>
+</template>
+
+<script>
+
+// ======================================
+// VEYA AI — НАСТРОЙКИ ПОДКЛЮЧЕНИЯ
+// ======================================
+
+// Здесь позже укажем адрес Cloudflare Worker.
+const API_URL = "";
+
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+}
+
+const $ = id => document.getElementById(id);
+
+const chat = $("chat");
+const input = $("input");
+const send = $("send");
+
+const storageKey = "veya_chats_v1_" +
+    (tg?.initDataUnsafe?.user?.id || "browser");
+
+let chats = [];
+let activeId = null;
+let pending = false;
+let photo = null;
+let noticeTimer;
+
+try {
+    chats = JSON.parse(
+        localStorage.getItem(storageKey) || "[]"
+    );
+
+    if (!Array.isArray(chats)) chats = [];
+} catch {
+    chats = [];
+}
+
+function save() {
+    try {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(chats)
+        );
+    } catch {
+        notify("Не удалось сохранить историю на устройстве.");
+    }
+}
+
+function notify(text) {
+    clearTimeout(noticeTimer);
+    $("notice").textContent = text;
+    $("notice").hidden = false;
+
+    noticeTimer = setTimeout(() => {
+        $("notice").hidden = true;
+    }, 3500);
+}
+
+function currentChat() {
+    return chats.find(c => c.id === activeId);
+}
+
+function newChat() {
+    activeId = null;
+    input.value = "";
+    resizeInput();
+    clearPhoto();
+    render();
+    closeMenu();
+}
+
+function createChat(text) {
+    const item = {
+        id: crypto.randomUUID(),
+        title: text.slice(0, 45) || "Фото",
+        messages: []
+    };
+
+    chats.unshift(item);
+    activeId = item.id;
+    return item;
+}
+
+function openMenu() {
+    $("sidebar").inert = false;
+    $("sidebar").classList.add("open");
+    $("overlay").hidden = false;
+    $("closeMenu").focus();
+}
+
+function closeMenu() {
+    $("sidebar").classList.remove("open");
+    $("sidebar").inert = true;
+    $("overlay").hidden = true;
+}
+
+function renderHistory() {
+    const list = $("history");
+    list.replaceChildren();
+
+    if (!chats.length) {
+        const p = document.createElement("p");
+        p.textContent = "Здесь появятся твои чаты";
+        p.style.color = "var(--muted)";
+        p.style.fontSize = "13px";
+        list.append(p);
+    }
+
+    chats.forEach(item => {
+        const button = document.createElement("button");
+
+        button.textContent = item.title;
+
+        if (item.id === activeId) {
+            button.classList.add("active");
+        }
+
+        button.onclick = () => {
+            activeId = item.id;
+            render();
+            closeMenu();
+        };
+
+        list.append(button);
+    });
+}
+
+function renderMessage(message) {
+    const row = document.createElement("article");
+
+    row.className = "message " + message.role;
+
+    if (message.role === "assistant") {
+        const label = document.createElement("div");
+        label.className = "assistant-label";
+
+        const icon = document.createElement("span");
+        icon.textContent = "✦";
+
+        label.append(icon, "Вея");
+        row.append(label);
+    }
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = message.content;
+
+    if (message.image) {
+        const img = document.createElement("img");
+        img.src = message.image;
+        img.alt = "Фото пользователя";
+        bubble.prepend(img);
+    }
+
+    row.append(bubble);
+
+    if (message.role === "assistant") {
+        const copy = document.createElement("button");
+
+        copy.className = "copy";
+        copy.textContent = "Копировать";
+
+        copy.onclick = async () => {
+            try {
+                await navigator.clipboard.writeText(
+                    message.content
+                );
+                notify("Ответ скопирован");
+            } catch {
+                notify("Копирование недоступно");
+            }
+        };
+
+        row.append(copy);
+    }
+
+    chat.append(row);
+}
+
+function render() {
+    chat.replaceChildren();
+
+    const item = currentChat();
+
+    if (!item || !item.messages.length) {
+        chat.append(
+            $("welcomeTemplate").content.cloneNode(true)
+        );
+    } else {
+        item.messages.forEach(renderMessage);
+    }
+
+    renderHistory();
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function resizeInput() {
+    input.style.height = "auto";
+    input.style.height =
+        Math.min(input.scrollHeight, 150) + "px";
+}
+
+function clearPhoto() {
+    photo = null;
+    $("file").value = "";
+    $("preview").removeAttribute("src");
+    $("attachment").hidden = true;
+}
+
+$("file").onchange = () => {
+    const file = $("file").files[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"]
+        .includes(file.type)) {
+        clearPhoto();
+        notify("Выбери JPG, PNG или WEBP");
+        return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+        clearPhoto();
+        notify("Максимальный размер фото — 4 МБ");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        photo = reader.result;
+        $("preview").src = photo;
+        $("attachment").hidden = false;
+    };
+
+    reader.onerror = () => notify("Не удалось открыть фото");
+
+    reader.readAsDataURL(file);
+};
+
+async function sendMessage() {
+    const text = input.value.trim();
+
+    if ((!text && !photo) || pending) return;
+
+    if (!API_URL) {
+        notify("Интеллект Веи ещё не подключён");
+        return;
+    }
+
+    if (!tg?.initData) {
+        notify("Открой Вею через Telegram");
+        return;
+    }
+
+    const item = currentChat() || createChat(text);
+
+    const requestPhoto = photo;
+
+    const message = {
+        role: "user",
+        content: text || "Проанализируй фотографию",
+        image: requestPhoto
+    };
+
+    item.messages.push(message);
+
+    input.value = "";
+    clearPhoto();
+    resizeInput();
+
+    pending = true;
+    send.disabled = true;
+
+    render();
+
+    const typing = document.createElement("div");
+
+    typing.className = "message typing";
+    typing.textContent = "✦ Вея думает...";
+    chat.append(typing);
+    chat.scrollTop = chat.scrollHeight;
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(), 90000
+    );
+
+    try {
+        const response = await fetch(
+            API_URL.replace(/\/$/, "") + "/chat",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                signal: controller.signal,
+                body: JSON.stringify({
+                    initData: tg.initData,
+                    chatId: item.id,
+                    message: message.content,
+                    image: requestPhoto,
+                    mode: $("mode").value
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        const data = await response.json();
+
+        if (typeof data.reply !== "string") {
+            throw new Error("Invalid response");
+        }
+
+        // Не сохраняем исходное фото в локальной истории.
+        delete message.image;
+
+        item.messages.push({
+            role: "assistant",
+            content: data.reply
+        });
+
+        save();
+
+    } catch {
+        item.messages.pop();
+
+        if (!item.messages.length) {
+            chats = chats.filter(c => c.id !== item.id);
+
+            if (activeId === item.id) activeId = null;
+        }
+
+        notify("Не удалось получить ответ. Попробуй снова.");
+
+        if (!input.value && !photo) {
+            input.value = text;
+
+            if (requestPhoto) {
+                photo = requestPhoto;
+                $("preview").src = photo;
+                $("attachment").hidden = false;
+            }
+
+            resizeInput();
+        }
+
+    } finally {
+        clearTimeout(timeout);
+        pending = false;
+        send.disabled = false;
+        render();
+    }
+}
+
+function applyTheme(light) {
+    document.body.classList.toggle("light", light);
+
+    const color = light ? "#fafafa" : "#101010";
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute("content", color);
+
+    try {
+        tg?.setHeaderColor(color);
+        tg?.setBackgroundColor(color);
+    } catch {}
+
+    try {
+        localStorage.setItem(
+            "veya_theme",
+            light ? "light" : "dark"
+        );
+    } catch {}
+}
+
+$("themeButton").onclick = () => {
+    applyTheme(!document.body.classList.contains("light"));
+};
+
+try {
+    applyTheme(
+        localStorage.getItem("veya_theme") === "light"
+    );
+} catch {}
+
+$("clearButton").onclick = () => {
+    if (pending) {
+        notify("Дождись завершения текущего запроса");
+        return;
+    }
+
+    if (!confirm("Удалить локальную историю чатов?")) return;
+
+    chats = [];
+    save();
+    newChat();
+};
+
+$("menuButton").onclick = openMenu;
+$("closeMenu").onclick = closeMenu;
+$("overlay").onclick = closeMenu;
+$("newButton").onclick = newChat;
+$("sidebarNew").onclick = newChat;
+
+$("attachButton").onclick = () => $("file").click();
+$("removePhoto").onclick = clearPhoto;
+
+send.onclick = sendMessage;
+
+input.addEventListener("input", resizeInput);
+
+input.addEventListener("keydown", event => {
+    if (event.key === "Enter" &&
+        !event.shiftKey &&
+        !event.isComposing &&
+        !matchMedia("(pointer: coarse)").matches) {
+
+        event.preventDefault();
+        sendMessage();
+    }
+});
+
+chat.addEventListener("click", event => {
+    const button = event.target.closest("[data-prompt]");
+
+    if (!button) return;
+
+    input.value = button.dataset.prompt;
+
+    if (button.dataset.mode) {
+        $("mode").value = button.dataset.mode;
+    }
+
+    resizeInput();
+    input.focus();
+});
+
+render();
+
+</script>
+</body>
+</html>
