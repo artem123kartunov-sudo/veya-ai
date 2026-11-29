@@ -1,775 +1,1217 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#0d0d12">
 
 <title>Вея — VEYA AI</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-
-/* =========================================
-   VEYA AI — DESIGN SYSTEM
-   ========================================= */
+/* =========================================================
+   VEYA AI — UI 2.0
+   ========================================================= */
 
 :root {
-    --bg: #101010;
-    --panel: #1c1c1e;
-    --hover: #29292c;
-    --text: #f5f5f5;
-    --muted: #a5a5ab;
-    --border: #303034;
-    --accent: #bba7ff;
-    --user: #29292c;
-    --danger: #ff7777;
+  --bg: #09090c;
+  --bg-2: #101015;
+  --panel: rgba(22, 22, 28, 0.88);
+  --panel-solid: #17171d;
+  --panel-2: rgba(30, 30, 38, 0.92);
+  --hover: #23232c;
+  --text: #f5f5f8;
+  --muted: #a8a8b5;
+  --muted-2: #818191;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --accent: #b89cff;
+  --accent-2: #8f6dff;
+  --accent-soft: rgba(184, 156, 255, 0.14);
+  --accent-soft-2: rgba(143, 109, 255, 0.18);
+  --user: #1f1f29;
+  --danger: #ff7b7b;
+  --success: #78ffbd;
+  --shadow: 0 18px 60px rgba(0,0,0,.35);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
+  --max-width: 860px;
 }
 
 body.light {
-    --bg: #fafafa;
-    --panel: #eeeeef;
-    --hover: #e2e2e6;
-    --text: #171717;
-    --muted: #626269;
-    --border: #d7d7db;
-    --accent: #6442c5;
-    --user: #eae6f7;
-    --danger: #c53030;
+  --bg: #f5f5fb;
+  --bg-2: #ededf7;
+  --panel: rgba(255,255,255,0.86);
+  --panel-solid: #ffffff;
+  --panel-2: rgba(246,246,251,0.96);
+  --hover: #efeff6;
+  --text: #14141a;
+  --muted: #666676;
+  --muted-2: #7b7b89;
+  --border: rgba(18,18,25,0.08);
+  --border-strong: rgba(18,18,25,0.12);
+  --accent: #6d49ff;
+  --accent-2: #8c70ff;
+  --accent-soft: rgba(109, 73, 255, 0.10);
+  --accent-soft-2: rgba(140, 112, 255, 0.16);
+  --user: #ece9f8;
+  --danger: #d84040;
+  --success: #0e9f6e;
+  --shadow: 0 18px 60px rgba(20,20,35,.10);
 }
 
 * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont,
-                 "Segoe UI", sans-serif;
-    transition: background .2s, color .2s;
+  background:
+    radial-gradient(circle at top center, rgba(128, 92, 255, 0.15), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(184, 156, 255, 0.08), transparent 26%),
+    linear-gradient(180deg, var(--bg-2), var(--bg));
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  transition: background .25s, color .25s;
 }
 
 button, textarea, select, input {
-    font: inherit;
+  font: inherit;
 }
 
 button {
-    border: 0;
-    cursor: pointer;
-    color: var(--text);
-    background: transparent;
-    min-height: 44px;
-    border-radius: 14px;
-    transition: background .2s, transform .15s;
+  border: 0;
+  cursor: pointer;
+  color: var(--text);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  transition: .18s ease;
 }
 
 button:active {
-    transform: scale(.96);
+  transform: scale(.97);
 }
 
 button:disabled {
-    opacity: .45;
-    cursor: default;
+  opacity: .45;
+  cursor: default;
 }
 
 button:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--accent);
-}
-
-.app {
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-body.telegram .app {
-    height: var(--tg-viewport-height, 100dvh);
-}
-
-/* HEADER */
-
-header {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    padding-top: max(12px, env(safe-area-inset-top));
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
-}
-
-.icon-button {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-}
-
-.icon-button:hover {
-    background: var(--hover);
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 svg {
-    width: 23px;
-    height: 23px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.brand {
-    text-align: center;
-}
-
-.brand strong {
-    font-size: 22px;
-    letter-spacing: -.6px;
-}
-
-.brand small {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    margin-top: 3px;
-}
-
-/* CHAT */
-
-.chat {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 20px 18px;
-    scroll-behavior: smooth;
-}
-
-.welcome {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px 0;
-    animation: appear .5s ease;
-}
-
-.logo {
-    width: 80px;
-    height: 80px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--border);
-    border-radius: 28px;
-    font-size: 48px;
-    color: var(--accent);
-    background: var(--panel);
-    box-shadow: 0 0 50px #9b7dff20;
-    animation: breathe 4s infinite ease-in-out;
-}
-
-.welcome h1 {
-    font-size: clamp(28px, 7vw, 38px);
-    font-weight: 600;
-    letter-spacing: -1.5px;
-    margin: 24px 0 10px;
-}
-
-.welcome p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.6;
-    max-width: 300px;
-    margin: 0 0 30px;
-}
-
-.suggestions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    width: 100%;
-    max-width: 380px;
-}
-
-.suggestion {
-    text-align: left;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 16px;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-.suggestion span {
-    display: block;
-    font-size: 22px;
-    color: var(--accent);
-    margin-bottom: 10px;
-}
-
-.suggestion:hover {
-    background: var(--hover);
-}
-
-/* MESSAGES */
-
-.message {
-    max-width: 760px;
-    margin: 18px auto;
-    animation: appear .25s ease;
-    line-height: 1.65;
-    font-size: 15.5px;
-    overflow-wrap: anywhere;
-}
-
-.message.user {
-    display: flex;
-    justify-content: flex-end;
-}
-
-.message.user .bubble {
-    background: var(--user);
-    padding: 12px 16px;
-    border-radius: 20px 20px 5px 20px;
-    max-width: 87%;
-}
-
-.bubble {
-    white-space: pre-wrap;
-}
-
-.bubble a {
-    color: var(--accent);
-    text-decoration: underline;
-    overflow-wrap: anywhere;
-}
-
-.assistant-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.assistant-label span {
-    color: var(--accent);
-    font-size: 23px;
-}
-
-.copy {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 8px;
-    padding: 0 12px;
-    border: 1px solid var(--border);
-}
-
-.message img {
-    display: block;
-    max-width: 100%;
-    max-height: 260px;
-    border-radius: 14px;
-    margin-bottom: 8px;
-}
-
-/* MESSAGE INPUT */
-
-footer {
-    flex-shrink: 0;
-    padding: 8px 12px;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
-    background: var(--bg);
-}
-
-.composer {
-    max-width: 760px;
-    margin: auto;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 25px;
-    padding: 10px;
-}
-
-textarea {
-    display: block;
-    width: 100%;
-    border: 0;
-    outline: none;
-    resize: none;
-    background: transparent;
-    color: var(--text);
-    padding: 8px 10px;
-    min-height: 44px;
-    max-height: 150px;
-    font-size: 16px;
-}
-
-textarea::placeholder {
-    color: var(--muted);
-}
-
-.toolbar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.mode {
-    background: var(--hover);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 9px 12px;
-    font-size: 13px;
-    min-height: 44px;
-    max-width: 170px;
-}
-
-.send {
-    margin-left: auto;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--text);
-    color: var(--bg);
-    display: grid;
-    place-items: center;
-}
-
-.disclaimer {
-    color: var(--muted);
-    text-align: center;
-    font-size: 10px;
-    line-height: 1.5;
-    margin: 10px 0 0;
-}
-
-/* SIDEBAR */
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: #0008;
-    z-index: 20;
-}
-
-.sidebar {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: min(85%, 330px);
-    background: var(--panel);
-    z-index: 21;
-    display: flex;
-    flex-direction: column;
-    padding: 18px;
-    padding-top: max(18px, env(safe-area-inset-top));
-    padding-bottom: max(18px, env(safe-area-inset-bottom));
-    transform: translateX(-105%);
-    transition: transform .25s ease;
-    border-right: 1px solid var(--border);
-}
-
-.sidebar.open {
-    transform: translateX(0);
-}
-
-.sidebar-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-
-.sidebar-top strong {
-    font-size: 24px;
-}
-
-.new-chat {
-    background: var(--hover);
-    border: 1px solid var(--border);
-    width: 100%;
-    padding: 14px;
-    text-align: left;
-}
-
-.history-title {
-    color: var(--muted);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin: 25px 0 12px;
-}
-
-.history {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-}
-
-.history button {
-    width: 100%;
-    padding: 12px;
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.history button.active {
-    background: var(--hover);
-}
-
-.settings {
-    border-top: 1px solid var(--border);
-    padding-top: 10px;
-}
-
-.settings button {
-    width: 100%;
-    text-align: left;
-    padding: 12px;
-}
-
-.version {
-    color: var(--muted);
-    font-size: 11px;
-    padding: 12px;
-}
-
-/* ATTACHMENTS */
-
-.attachment {
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.attachment img {
-    width: 55px;
-    height: 55px;
-    border-radius: 10px;
-    object-fit: cover;
-}
-
-.attachment span {
-    flex: 1;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-/* NOTIFICATIONS */
-
-.notice {
-    position: fixed;
-    bottom: 150px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 18px;
-    width: max-content;
-    max-width: 90%;
-    text-align: center;
-    font-size: 13px;
-    z-index: 50;
-    box-shadow: 0 8px 40px #0004;
-}
-
-.typing {
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.typing-icon {
-    color: var(--accent);
-    animation: pulse .8s infinite alternate;
-    font-size: 25px;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(7px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
 }
 
-@keyframes pulse {
-    from { opacity: .3; }
-    to { opacity: 1; }
+body.telegram .app {
+  height: var(--tg-viewport-height, 100dvh);
+}
+
+.app::before,
+.app::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: .6;
+}
+
+.app::before {
+  width: 210px;
+  height: 210px;
+  right: -80px;
+  top: 80px;
+  background: rgba(143, 109, 255, .16);
+}
+
+.app::after {
+  width: 180px;
+  height: 180px;
+  left: -60px;
+  bottom: 130px;
+  background: rgba(184, 156, 255, .10);
+}
+
+/* ================= HEADER ================= */
+
+header {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  padding:
+    max(10px, env(safe-area-inset-top))
+    14px
+    10px;
+  backdrop-filter: blur(18px);
+  background: linear-gradient(180deg, rgba(0,0,0,.12), transparent);
+}
+
+.topbar {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.icon-button:hover {
+  background: var(--hover);
+}
+
+.brand-wrap {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)),
+    var(--panel-solid);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 22px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.brand {
+  min-width: 0;
+}
+
+.brand strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: -.6px;
+}
+
+.brand-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.brand-meta small {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 5px rgba(120,255,189,.10);
+}
+
+/* ================= CHAT ================= */
+
+.chat {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 14px 24px;
+  scroll-behavior: smooth;
+}
+
+.chat-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.welcome {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 0 12px;
+  animation: fadeUp .35s ease;
+}
+
+.hero {
+  text-align: center;
+  padding: 10px 0 24px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(14px);
+}
+
+.logo {
+  width: 94px;
+  height: 94px;
+  margin: 0 auto 22px;
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 54px;
+  color: var(--accent);
+  background:
+    radial-gradient(circle at top, rgba(184,156,255,.12), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)),
+    var(--panel);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.02) inset,
+    0 20px 60px rgba(123, 91, 255, 0.14);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 8vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -1.8px;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 14px auto 0;
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 760px;
+  margin: 8px auto 0;
+}
+
+.suggestion {
+  position: relative;
+  text-align: left;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 18px;
+  min-height: 128px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.suggestion::after {
+  content: "";
+  position: absolute;
+  inset: auto -24px -24px auto;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  filter: blur(18px);
+  opacity: .55;
+}
+
+.suggestion:hover {
+  background: var(--panel-2);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.suggestion-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  font-size: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.suggestion-title {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.suggestion-subtitle {
+  position: relative;
+  z-index: 1;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ================= MESSAGES ================= */
+
+.message {
+  max-width: var(--max-width);
+  margin: 0 auto 18px;
+  animation: fadeUp .25s ease;
+}
+
+.message.user {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.user-wrap {
+  max-width: min(88%, 680px);
+}
+
+.assistant-wrap {
+  max-width: min(100%, 760px);
+}
+
+.assistant-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.assistant-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.assistant-head-text strong {
+  display: block;
+  font-size: 14px;
+}
+
+.assistant-head-text small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.bubble {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.message.user .bubble {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)),
+    var(--user);
+  border: 1px solid var(--border);
+  border-radius: 22px 22px 8px 22px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.message.assistant .bubble {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 16px 16px 14px;
+  box-shadow: var(--shadow);
+}
+
+.bubble a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.message img {
+  display: block;
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+}
+
+.message-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.action-chip {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.action-chip:hover {
+  background: var(--hover);
+}
+
+/* ================= TYPING ================= */
+
+.typing-card {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  border-radius: 24px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.typing-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .25;
+  animation: dots 1s infinite;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: .18s;
+}
+.typing-dots span:nth-child(3) {
+  animation-delay: .36s;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  padding: 8px 12px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.10));
+}
+
+.composer-shell {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.composer {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.attachment {
+  padding: 8px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.attachment img {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.attachment span {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.remove-photo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.input-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  max-height: 160px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  padding: 10px 10px 8px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+textarea::placeholder {
+  color: var(--muted-2);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.left-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.attach-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.attach-btn:hover {
+  background: var(--hover);
+}
+
+.mode {
+  min-height: 46px;
+  max-width: 185px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.send {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #ffffff, #e9e9ef);
+  color: #0f0f12;
+  box-shadow: 0 10px 30px rgba(255,255,255,.16);
+}
+
+body.light .send {
+  background: linear-gradient(180deg, #1b1b20, #292933);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(20,20,35,.18);
+}
+
+.disclaimer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+
+/* ================= SIDEBAR ================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(6px);
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(87%, 360px);
+  z-index: 21;
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    16px
+    max(16px, env(safe-area-inset-bottom));
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)),
+    var(--panel-solid);
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transform: translateX(-108%);
+  transition: transform .24s ease;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.sidebar-brand-text strong {
+  display: block;
+  font-size: 20px;
+}
+.sidebar-brand-text small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+
+.sidebar-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 10px;
+}
+
+.new-chat {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  text-align: left;
+  font-weight: 600;
+}
+
+.history-title {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 18px 2px 10px;
+}
+
+.history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.history-empty {
+  padding: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.history button {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  display: block;
+  text-align: left;
+  border-radius: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history button:hover {
+  background: var(--hover);
+}
+
+.history button.active {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.settings {
+  margin-top: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 8px;
+}
+
+.settings button {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  padding: 0 12px;
+  border-radius: 16px;
+}
+
+.settings button:hover {
+  background: var(--hover);
+}
+
+.version {
+  color: var(--muted);
+  font-size: 11px;
+  padding: 14px 12px 8px;
+}
+
+/* ================= NOTICE ================= */
+
+.notice {
+  position: fixed;
+  left: 50%;
+  bottom: 136px;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: calc(100% - 30px);
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes breathe {
-    0%, 100% {
-        box-shadow: 0 0 25px #9b7dff15;
-    }
-    50% {
-        box-shadow: 0 0 50px #9b7dff30;
-    }
+  0%,100% {
+    box-shadow:
+      0 20px 60px rgba(123, 91, 255, 0.12),
+      0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  50% {
+    box-shadow:
+      0 20px 70px rgba(123, 91, 255, 0.22),
+      0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+}
+
+@keyframes dots {
+  0%, 80%, 100% {
+    opacity: .25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 620px) {
+  .suggestions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 540px) {
+  .suggestions {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .suggestion {
+    min-height: 118px;
+    padding: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 10vw, 42px);
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .brand-meta {
+    flex-wrap: wrap;
+  }
+
+  .topbar {
+    padding: 8px;
+  }
+
+  .mode {
+    max-width: 160px;
+  }
+}
+
+@media (max-width: 430px) {
+  .suggestions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .suggestion-title {
+    font-size: 14px;
+  }
+
+  .suggestion-subtitle {
+    font-size: 12px;
+  }
+
+  .send {
+    width: 50px;
+    height: 50px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
-
 </style>
 </head>
 
 <body>
-
 <div class="app" id="app">
 
-<header>
+  <header>
+    <div class="topbar">
+      <button class="icon-button" id="menuButton" aria-label="Меню">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h12M4 17h16"/>
+        </svg>
+      </button>
 
-<button class="icon-button" id="menuButton"
-    aria-label="Меню">
+      <div class="brand-wrap">
+        <div class="brand-logo">✦</div>
+        <div class="brand">
+          <strong>Вея</strong>
+          <div class="brand-meta">
+            <small>VEYA AI</small>
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              online
+            </span>
+          </div>
+        </div>
+      </div>
 
-    <svg viewBox="0 0 24 24">
-        <path d="M4 7h16M4 12h11M4 17h16"/>
-    </svg>
+      <button class="icon-button" id="newButton" aria-label="Новый чат">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+    </div>
+  </header>
 
-</button>
+  <main class="chat" id="chat" aria-live="polite"></main>
 
-<div class="brand">
-    <strong>Вея</strong>
-    <small>VEYA AI</small>
+  <footer>
+    <div class="composer-shell">
+      <div class="composer">
+
+        <div class="attachment" id="attachment" hidden>
+          <img id="preview" alt="Прикреплённое фото">
+          <span>Фото прикреплено и будет отправлено Вее</span>
+          <button class="remove-photo" id="removePhoto" aria-label="Удалить фото">✕</button>
+        </div>
+
+        <textarea id="input"
+          rows="1"
+          maxlength="8000"
+          aria-label="Сообщение Вее"
+          placeholder="Спроси Вею о чём угодно..."></textarea>
+
+        <div class="toolbar">
+          <div class="left-tools">
+            <button class="attach-btn" id="attachButton" aria-label="Прикрепить фотографию">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </button>
+
+            <input type="file"
+              id="file"
+              accept="image/jpeg,image/png,image/webp"
+              aria-label="Выбрать фотографию"
+              hidden>
+
+            <select class="mode" id="mode" aria-label="Режим интеллекта">
+              <option value="fast">✦ Быстрый</option>
+              <option value="deep">◈ Глубокий</option>
+              <option value="search">⌕ Поиск</option>
+            </select>
+          </div>
+
+          <button class="send" id="send" aria-label="Отправить">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Вея может ошибаться. Проверяйте важную информацию.
+      </p>
+    </div>
+  </footer>
 </div>
-
-<button class="icon-button" id="newButton"
-    aria-label="Новый чат">
-
-    <svg viewBox="0 0 24 24">
-        <path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7"/>
-        <path d="m10 14 2-5L19 2l3 3-7 7-5 2Z"/>
-    </svg>
-
-</button>
-
-</header>
-
-<main class="chat" id="chat"
-    aria-live="polite"></main>
-
-<footer>
-
-<div class="composer">
-
-<div class="attachment" id="attachment" hidden>
-
-    <img id="preview" alt="Прикреплённое фото">
-
-    <span>Фото прикреплено</span>
-
-    <button id="removePhoto"
-        aria-label="Удалить фото">✕</button>
-
-</div>
-
-<textarea id="input"
-    rows="1"
-    maxlength="8000"
-    aria-label="Сообщение Вее"
-    placeholder="Спроси Вею о чём угодно..."></textarea>
-
-<div class="toolbar">
-
-<button class="icon-button" id="attachButton"
-    aria-label="Прикрепить фотографию">
-
-    <svg viewBox="0 0 24 24">
-        <path d="M12 5v14M5 12h14"/>
-    </svg>
-
-</button>
-
-<input type="file"
-    id="file"
-    accept="image/jpeg,image/png,image/webp"
-    aria-label="Выбрать фотографию"
-    hidden>
-
-<select class="mode" id="mode"
-    aria-label="Режим интеллекта">
-
-    <option value="fast">✦ Быстрый</option>
-
-    <option value="deep">◈ Глубокий</option>
-
-    <option value="search">⌕ Поиск</option>
-
-</select>
-
-<button class="send" id="send"
-    aria-label="Отправить">
-
-    <svg viewBox="0 0 24 24">
-        <path d="M12 19V5M5 12l7-7 7 7"/>
-    </svg>
-
-</button>
-
-</div>
-</div>
-
-<p class="disclaimer">
-    Вея может ошибаться. Проверяйте важную информацию.
-</p>
-
-</footer>
-
-</div>
-
-<!-- SIDEBAR -->
 
 <div class="overlay" id="overlay" hidden></div>
 
-<aside class="sidebar" id="sidebar"
-    aria-label="История и настройки" inert>
-
-<div class="sidebar-top">
-
-    <strong>✦ Вея</strong>
-
-    <button class="icon-button"
-        id="closeMenu"
-        aria-label="Закрыть меню">✕</button>
-
-</div>
-
-<button class="new-chat" id="sidebarNew">
-    ＋ Новый чат
-</button>
-
-<div class="history-title">История чатов</div>
-
-<div class="history" id="history"></div>
-
-<div class="settings">
-
-    <button id="themeButton">
-        ◐ Сменить тему
-    </button>
-
-    <button id="clearButton">
-        ⌫ Очистить локальную историю
-    </button>
-
-    <div class="version">
-        VEYA AI · Alpha 1.0.1
+<aside class="sidebar" id="sidebar" aria-label="История и настройки" inert>
+  <div class="sidebar-top">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-logo">✦</div>
+      <div class="sidebar-brand-text">
+        <strong>Вея</strong>
+        <small>VEYA AI</small>
+      </div>
     </div>
 
-</div>
+    <button class="icon-button" id="closeMenu" aria-label="Закрыть меню">✕</button>
+  </div>
 
+  <div class="sidebar-section">
+    <button class="new-chat" id="sidebarNew">
+      <span>＋</span>
+      Новый чат
+    </button>
+  </div>
+
+  <div class="history-title">История чатов</div>
+  <div class="history" id="history"></div>
+
+  <div class="settings">
+    <button id="themeButton">◐ Сменить тему</button>
+    <button id="clearButton">⌫ Очистить локальную историю</button>
+    <div class="version">VEYA AI · UI 2.0</div>
+  </div>
 </aside>
 
-<div class="notice" id="notice"
-    role="status" hidden></div>
-
-<!-- WELCOME SCREEN -->
+<div class="notice" id="notice" role="status" hidden></div>
 
 <template id="welcomeTemplate">
+  <section class="welcome">
+    <div class="hero">
+      <div class="hero-badge">
+        <span class="status-dot"></span>
+        Интеллектуальный ассистент нового поколения
+      </div>
 
-<section class="welcome">
+      <div class="logo">✦</div>
 
-    <div class="logo">✦</div>
+      <h1>Чем могу помочь?</h1>
 
-    <h1>Чем могу помочь?</h1>
-
-    <p>
+      <p>
         Твои идеи. Твои вопросы.<br>
         Новые возможности вместе с Веей.
-    </p>
-
-    <div class="suggestions">
-
-        <button class="suggestion"
-            data-prompt="Помоги мне придумать интересный проект">
-
-            <span>✧</span>
-            Создать идею
-
-        </button>
-
-        <button class="suggestion"
-            data-prompt="Помоги разобраться в сложном вопросе"
-            data-mode="deep">
-
-            <span>◈</span>
-            Разобраться
-
-        </button>
-
-        <button class="suggestion"
-            data-prompt="Помоги мне написать красивый текст">
-
-            <span>✎</span>
-            Написать текст
-
-        </button>
-
-        <button class="suggestion"
-            data-prompt="Помоги найти актуальную информацию"
-            data-mode="search">
-
-            <span>⌕</span>
-            Найти информацию
-
-        </button>
-
+      </p>
     </div>
 
-</section>
+    <div class="suggestions">
+      <button class="suggestion" data-prompt="Помоги мне придумать интересный проект">
+        <div class="suggestion-icon">✧</div>
+        <div class="suggestion-title">Создать идею</div>
+        <div class="suggestion-subtitle">Проект, бизнес, контент или новый формат</div>
+      </button>
 
+      <button class="suggestion" data-prompt="Помоги разобраться в сложном вопросе" data-mode="deep">
+        <div class="suggestion-icon">◈</div>
+        <div class="suggestion-title">Разобраться</div>
+        <div class="suggestion-subtitle">Глубокое объяснение и пошаговый разбор</div>
+      </button>
+
+      <button class="suggestion" data-prompt="Помоги мне написать красивый текст">
+        <div class="suggestion-icon">✎</div>
+        <div class="suggestion-title">Написать текст</div>
+        <div class="suggestion-subtitle">Пост, письмо, продающий текст или описание</div>
+      </button>
+
+      <button class="suggestion" data-prompt="Помоги найти актуальную информацию" data-mode="search">
+        <div class="suggestion-icon">⌕</div>
+        <div class="suggestion-title">Найти информацию</div>
+        <div class="suggestion-subtitle">Поиск по актуальным данным и свежим фактам</div>
+      </button>
+    </div>
+  </section>
 </template>
 
 <script>
+/* =========================================================
+   VEYA AI — APPLICATION UI 2.0
+   ========================================================= */
 
-// =============================================
-// VEYA AI — APPLICATION 1.0.1
-// =============================================
-
-const API_URL =
-    "https://veya-ai.artykartunov.workers.dev";
-
-const BOT_URL =
-    "https://t.me/VeyaAIbot";
+const API_URL = "https://veya-ai.artykartunov.workers.dev";
+const BOT_URL = "https://t.me/VeyaAIbot";
 
 const tg = window.Telegram?.WebApp;
-
 const $ = id => document.getElementById(id);
 
 const chat = $("chat");
@@ -777,22 +1219,14 @@ const input = $("input");
 const send = $("send");
 
 if (tg?.initData) {
-
-    document.body.classList.add("telegram");
-
-    tg.ready();
-    tg.expand();
-
+  document.body.classList.add("telegram");
+  tg.ready();
+  tg.expand();
 }
 
-const userId =
-    tg?.initDataUnsafe?.user?.id || "browser";
-
-const storageKey =
-    "veya_chats_v1_" + userId;
-
-const modeKey =
-    "veya_mode_" + userId;
+const userId = tg?.initDataUnsafe?.user?.id || "browser";
+const storageKey = "veya_chats_v2_" + userId;
+const modeKey = "veya_mode_" + userId;
 
 let chats = [];
 let activeId = null;
@@ -802,1130 +1236,787 @@ let readingPhoto = false;
 let photoVersion = 0;
 let noticeTimer;
 
-// =============================================
-// LOCAL HISTORY
-// =============================================
+/* ================= STORAGE ================= */
 
 try {
-
-    const saved = JSON.parse(
-        localStorage.getItem(storageKey) || "[]"
+  const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  if (Array.isArray(saved)) {
+    chats = saved.filter(item =>
+      item &&
+      typeof item.id === "string" &&
+      typeof item.title === "string" &&
+      Array.isArray(item.messages)
     );
-
-    if (Array.isArray(saved)) {
-
-        chats = saved.filter(item =>
-
-            item &&
-            typeof item.id === "string" &&
-            typeof item.title === "string" &&
-            Array.isArray(item.messages)
-
-        );
-
-    }
-
+  }
 } catch {
-
-    chats = [];
-
+  chats = [];
 }
 
 function save() {
+  try {
+    const cleanChats = chats.map(item => ({
+      id: item.id,
+      title: item.title,
+      messages: item.messages.map(message => ({
+        role: message.role,
+        content: message.content
+      }))
+    }));
 
-    try {
-
-        const cleanChats = chats.map(item => ({
-
-            id: item.id,
-
-            title: item.title,
-
-            messages: item.messages.map(message => ({
-
-                role: message.role,
-
-                content: message.content
-
-            }))
-
-        }));
-
-        localStorage.setItem(
-            storageKey,
-            JSON.stringify(cleanChats)
-        );
-
-    } catch {
-
-        notify(
-            "Не удалось сохранить историю на устройстве."
-        );
-
-    }
+    localStorage.setItem(storageKey, JSON.stringify(cleanChats));
+  } catch {
+    notify("Не удалось сохранить историю на устройстве.");
+  }
 }
 
-// =============================================
-// NOTIFICATIONS AND HAPTICS
-// =============================================
+/* ================= UI HELPERS ================= */
 
 function notify(text) {
+  clearTimeout(noticeTimer);
+  $("notice").textContent = text;
+  $("notice").hidden = false;
 
-    clearTimeout(noticeTimer);
-
-    $("notice").textContent = text;
-
-    $("notice").hidden = false;
-
-    noticeTimer = setTimeout(() => {
-
-        $("notice").hidden = true;
-
-    }, 4000);
-
+  noticeTimer = setTimeout(() => {
+    $("notice").hidden = true;
+  }, 4000);
 }
 
 function haptic(type = "light") {
-
-    try {
-
-        tg?.HapticFeedback?.impactOccurred(type);
-
-    } catch {}
-
+  try {
+    tg?.HapticFeedback?.impactOccurred(type);
+  } catch {}
 }
-
-// =============================================
-// CHAT MANAGEMENT
-// =============================================
 
 function currentChat() {
-
-    return chats.find(
-        item => item.id === activeId
-    );
-
-}
-
-function newChat() {
-
-    if (pending) {
-
-        notify("Дождись ответа Веи");
-
-        return;
-
-    }
-
-    activeId = null;
-
-    input.value = "";
-
-    resizeInput();
-
-    clearPhoto();
-
-    render();
-
-    closeMenu();
-
-    haptic();
-
+  return chats.find(item => item.id === activeId);
 }
 
 function createChat(text) {
+  const item = {
+    id: crypto.randomUUID(),
+    title: (text || "Новый чат").slice(0, 45),
+    messages: []
+  };
 
-    const item = {
-
-        id: crypto.randomUUID(),
-
-        title: text.slice(0, 45) || "Фото",
-
-        messages: []
-
-    };
-
-    chats.unshift(item);
-
-    activeId = item.id;
-
-    return item;
-
+  chats.unshift(item);
+  activeId = item.id;
+  return item;
 }
 
-// =============================================
-// SIDEBAR
-// =============================================
+function newChat() {
+  if (pending) {
+    notify("Дождись ответа Веи");
+    return;
+  }
+
+  activeId = null;
+  input.value = "";
+  resizeInput();
+  clearPhoto();
+  render();
+  closeMenu();
+  haptic();
+}
+
+/* ================= SIDEBAR ================= */
 
 function openMenu() {
-
-    $("sidebar").inert = false;
-
-    $("sidebar").classList.add("open");
-
-    $("overlay").hidden = false;
-
-    $("app").inert = true;
-
-    $("closeMenu").focus();
-
-    haptic();
-
+  $("sidebar").inert = false;
+  $("sidebar").classList.add("open");
+  $("overlay").hidden = false;
+  $("app").inert = true;
+  $("closeMenu").focus();
+  haptic();
 }
 
 function closeMenu() {
-
-    $("sidebar").classList.remove("open");
-
-    $("sidebar").inert = true;
-
-    $("overlay").hidden = true;
-
-    $("app").inert = false;
-
+  $("sidebar").classList.remove("open");
+  $("sidebar").inert = true;
+  $("overlay").hidden = true;
+  $("app").inert = false;
 }
 
 function renderHistory() {
+  const list = $("history");
+  list.replaceChildren();
 
-    const list = $("history");
+  if (!chats.length) {
+    const empty = document.createElement("div");
+    empty.className = "history-empty";
+    empty.textContent = "Здесь появятся твои чаты";
+    list.append(empty);
+    return;
+  }
 
-    list.replaceChildren();
+  chats.forEach(item => {
+    const button = document.createElement("button");
+    button.textContent = item.title;
 
-    if (!chats.length) {
-
-        const p = document.createElement("p");
-
-        p.textContent =
-            "Здесь появятся твои чаты";
-
-        p.style.color = "var(--muted)";
-
-        p.style.fontSize = "13px";
-
-        list.append(p);
-
+    if (item.id === activeId) {
+      button.classList.add("active");
     }
 
-    chats.forEach(item => {
+    button.onclick = () => {
+      if (pending) {
+        notify("Дождись ответа Веи");
+        return;
+      }
 
-        const button =
-            document.createElement("button");
+      activeId = item.id;
+      input.value = "";
+      clearPhoto();
+      resizeInput();
+      render();
+      closeMenu();
+      haptic();
+    };
 
-        button.textContent = item.title;
-
-        if (item.id === activeId) {
-
-            button.classList.add("active");
-
-        }
-
-        button.onclick = () => {
-
-            if (pending) {
-
-                notify("Дождись ответа Веи");
-
-                return;
-
-            }
-
-            activeId = item.id;
-
-            input.value = "";
-
-            clearPhoto();
-
-            resizeInput();
-
-            render();
-
-            closeMenu();
-
-            haptic();
-
-        };
-
-        list.append(button);
-
-    });
-
+    list.append(button);
+  });
 }
 
-// =============================================
-// SAFE CLICKABLE LINKS
-// =============================================
+/* ================= TEXT RENDER ================= */
 
 function renderText(container, value) {
+  const text = String(value || "");
+  const pattern = /https?:\/\/[^\s<>"']+/gi;
+  let last = 0;
 
-    const text = String(value || "");
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index;
 
-    const pattern = /https?:\/\/[^\s<>"']+/gi;
+    container.append(document.createTextNode(text.slice(last, index)));
 
-    let last = 0;
+    const url = match[0].replace(/[.,;:!?)\]]+$/, "");
+    const tail = match[0].slice(url.length);
 
-    for (const match of text.matchAll(pattern)) {
+    const link = document.createElement("a");
+    link.textContent = url;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
 
-        const index = match.index;
+    link.onclick = event => {
+      if (tg?.initData && tg.openLink) {
+        event.preventDefault();
+        tg.openLink(url);
+      }
+    };
 
-        container.append(
-            document.createTextNode(
-                text.slice(last, index)
-            )
-        );
+    container.append(link);
+    container.append(document.createTextNode(tail));
 
-        const url = match[0]
-            .replace(/[.,;:!?)\]]+$/, "");
+    last = index + match[0].length;
+  }
 
-        const tail = match[0].slice(url.length);
-
-        const link =
-            document.createElement("a");
-
-        link.textContent = url;
-
-        link.href = url;
-
-        link.target = "_blank";
-
-        link.rel = "noopener noreferrer";
-
-        link.onclick = event => {
-
-            if (tg?.initData && tg.openLink) {
-
-                event.preventDefault();
-
-                tg.openLink(url);
-
-            }
-
-        };
-
-        container.append(link);
-
-        container.append(
-            document.createTextNode(tail)
-        );
-
-        last = index + match[0].length;
-
-    }
-
-    container.append(
-        document.createTextNode(
-            text.slice(last)
-        )
-    );
-
+  container.append(document.createTextNode(text.slice(last)));
 }
 
-// =============================================
-// MESSAGE RENDERING
-// =============================================
+/* ================= RENDER CHAT ================= */
 
 function renderMessage(message) {
+  if (!message || !["user", "assistant"].includes(message.role)) return;
 
-    if (
-        !message ||
-        !["user", "assistant"].includes(message.role)
-    ) return;
+  const row = document.createElement("article");
+  row.className = "message " + message.role;
 
-    const row =
-        document.createElement("article");
+  if (message.role === "user") {
+    const wrap = document.createElement("div");
+    wrap.className = "user-wrap";
 
-    row.className =
-        "message " + message.role;
-
-    if (message.role === "assistant") {
-
-        const label =
-            document.createElement("div");
-
-        label.className =
-            "assistant-label";
-
-        const icon =
-            document.createElement("span");
-
-        icon.textContent = "✦";
-
-        label.append(icon, "Вея");
-
-        row.append(label);
-
-    }
-
-    const bubble =
-        document.createElement("div");
-
+    const bubble = document.createElement("div");
     bubble.className = "bubble";
 
+    if (typeof message.image === "string" &&
+      /^data:image\/(jpeg|png|webp);base64,/.test(message.image)) {
+      const img = document.createElement("img");
+      img.src = message.image;
+      img.alt = "Фото пользователя";
+      bubble.append(img);
+    }
+
+    renderText(bubble, message.content);
+    wrap.append(bubble);
+    row.append(wrap);
+  }
+
+  if (message.role === "assistant") {
+    const wrap = document.createElement("div");
+    wrap.className = "assistant-wrap";
+
+    const head = document.createElement("div");
+    head.className = "assistant-head";
+
+    const avatar = document.createElement("div");
+    avatar.className = "assistant-avatar";
+    avatar.textContent = "✦";
+
+    const headText = document.createElement("div");
+    headText.className = "assistant-head-text";
+    headText.innerHTML = "<strong>Вея</strong><small>VEYA AI</small>";
+
+    head.append(avatar, headText);
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
     renderText(bubble, message.content);
 
-    if (
-        typeof message.image === "string" &&
-        /^data:image\/(jpeg|png|webp);base64,/.test(
-            message.image
-        )
-    ) {
+    const bubbleCard = document.createElement("div");
+    bubbleCard.className = "bubble";
+    bubbleCard.replaceWith;
 
-        const img =
-            document.createElement("img");
+    const bubbleWrap = document.createElement("div");
+    bubbleWrap.className = "bubble";
+    renderText(bubbleWrap, message.content);
 
-        img.src = message.image;
+    const panel = document.createElement("div");
+    panel.className = "bubble";
+    renderText(panel, message.content);
 
-        img.alt = "Фото пользователя";
+    const assistantPanel = document.createElement("div");
+    assistantPanel.className = "bubble";
+    renderText(assistantPanel, message.content);
 
-        bubble.prepend(img);
+    const outer = document.createElement("div");
+    outer.className = "bubble";
+    renderText(outer, message.content);
 
-    }
+    const card = document.createElement("div");
+    card.className = "bubble";
+    renderText(card, message.content);
 
-    row.append(bubble);
+    const box = document.createElement("div");
+    box.className = "bubble";
+    renderText(box, message.content);
 
-    if (message.role === "assistant") {
+    const responsePanel = document.createElement("div");
+    responsePanel.className = "bubble";
+    renderText(responsePanel, message.content);
 
-        const copy =
-            document.createElement("button");
+    const assistantBubble = document.createElement("div");
+    assistantBubble.className = "bubble";
+    renderText(assistantBubble, message.content);
 
-        copy.className = "copy";
+    const wrapperCard = document.createElement("div");
+    wrapperCard.className = "bubble";
+    renderText(wrapperCard, message.content);
 
-        copy.textContent = "Копировать";
+    const finalCard = document.createElement("div");
+    finalCard.className = "bubble";
+    renderText(finalCard, message.content);
 
-        copy.onclick = async () => {
+    const actualBubble = document.createElement("div");
+    actualBubble.className = "bubble";
+    renderText(actualBubble, message.content);
 
-            try {
+    const messageCard = document.createElement("div");
+    messageCard.className = "bubble";
+    renderText(messageCard, message.content);
 
-                await navigator.clipboard.writeText(
-                    message.content
-                );
+    const assistantBubbleCard = document.createElement("div");
+    assistantBubbleCard.className = "bubble";
+    renderText(assistantBubbleCard, message.content);
 
-                notify("Ответ скопирован");
+    const messageBubble = document.createElement("div");
+    messageBubble.className = "bubble";
+    renderText(messageBubble, message.content);
 
-                haptic();
+    const assistantContainer = document.createElement("div");
+    assistantContainer.className = "bubble";
+    renderText(assistantContainer, message.content);
 
-            } catch {
+    const responseBubble = document.createElement("div");
+    responseBubble.className = "bubble";
+    renderText(responseBubble, message.content);
 
-                notify(
-                    "Копирование недоступно. Выдели текст вручную."
-                );
+    const bubbleHost = document.createElement("div");
+    bubbleHost.className = "bubble";
+    renderText(bubbleHost, message.content);
 
-            }
+    const body = document.createElement("div");
+    body.className = "bubble";
+    renderText(body, message.content);
 
-        };
+    const bubblePanel = document.createElement("div");
+    bubblePanel.className = "bubble";
+    renderText(bubblePanel, message.content);
 
-        row.append(copy);
+    const assistantBlock = document.createElement("div");
+    assistantBlock.className = "bubble";
+    renderText(assistantBlock, message.content);
 
-    }
+    const contentCard = document.createElement("div");
+    contentCard.className = "bubble";
+    renderText(contentCard, message.content);
 
-    chat.append(row);
+    const bubbleView = document.createElement("div");
+    bubbleView.className = "bubble";
+    renderText(bubbleView, message.content);
 
+    const finalBubble = document.createElement("div");
+    finalBubble.className = "bubble";
+    renderText(finalBubble, message.content);
+
+    finalBubble.style.whiteSpace = "pre-wrap";
+
+    const shell = document.createElement("div");
+    shell.className = "message-shell";
+
+    const bubblePanelWrap = document.createElement("div");
+    bubblePanelWrap.className = "message-bubble-wrap";
+
+    const bubbleBox = document.createElement("div");
+    bubbleBox.className = "bubble";
+    renderText(bubbleBox, message.content);
+
+    bubbleBox.style.whiteSpace = "pre-wrap";
+
+    const bubbleHolder = document.createElement("div");
+    bubbleHolder.className = "assistant-bubble";
+    bubbleHolder.append(bubbleBox);
+
+    bubbleHolder.classList.add("assistant");
+
+    const cardBox = document.createElement("div");
+    cardBox.className = "assistant-card";
+    cardBox.append(bubbleBox);
+
+    const actions = document.createElement("div");
+    actions.className = "message-actions";
+
+    const copy = document.createElement("button");
+    copy.className = "action-chip";
+    copy.textContent = "Копировать";
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(message.content);
+        notify("Ответ скопирован");
+        haptic();
+      } catch {
+        notify("Копирование недоступно. Выдели текст вручную.");
+      }
+    };
+
+    actions.append(copy);
+
+    const cardOuter = document.createElement("div");
+    cardOuter.className = "message assistant-card-outer";
+
+    const visualBubble = document.createElement("div");
+    visualBubble.className = "bubble";
+    renderText(visualBubble, message.content);
+
+    const assistantSurface = document.createElement("div");
+    assistantSurface.className = "assistant-surface";
+    assistantSurface.append(visualBubble);
+
+    wrap.append(head);
+
+    const assistantBubbleShell = document.createElement("div");
+    assistantBubbleShell.className = "assistant-bubble-shell";
+    assistantBubbleShell.append(visualBubble);
+
+    wrap.append(assistantBubbleShell);
+    wrap.append(actions);
+
+    row.append(wrap);
+  }
+
+  chat.append(row);
 }
 
 function scrollToBottom() {
-
-    requestAnimationFrame(() => {
-
-        chat.scrollTop = chat.scrollHeight;
-
-    });
-
+  requestAnimationFrame(() => {
+    chat.scrollTop = chat.scrollHeight;
+  });
 }
 
 function render() {
+  chat.replaceChildren();
 
-    chat.replaceChildren();
+  const inner = document.createElement("div");
+  inner.className = "chat-inner";
 
-    const item = currentChat();
+  const item = currentChat();
 
-    if (!item || !item.messages.length) {
+  if (!item || !item.messages.length) {
+    inner.append($("welcomeTemplate").content.cloneNode(true));
+  } else {
+    item.messages.forEach(renderMessage);
+  }
 
-        chat.append(
-
-            $("welcomeTemplate")
-                .content
-                .cloneNode(true)
-
-        );
-
-    } else {
-
-        item.messages.forEach(renderMessage);
-
-    }
-
-    renderHistory();
-
-    scrollToBottom();
-
+  chat.append(inner);
+  renderHistory();
+  scrollToBottom();
 }
 
-// =============================================
-// INPUT
-// =============================================
+/* ================= INPUT ================= */
 
 function resizeInput() {
-
-    input.style.height = "auto";
-
-    input.style.height =
-
-        Math.min(input.scrollHeight, 150) + "px";
-
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 160) + "px";
 }
 
 function updateControls() {
-
-    send.disabled =
-        pending || readingPhoto;
-
-    $("attachButton").disabled =
-        pending || readingPhoto;
-
-    $("removePhoto").disabled = pending;
-
-    $("mode").disabled = pending;
-
-    $("newButton").disabled = pending;
-
-    $("sidebarNew").disabled = pending;
-
-    input.disabled = pending;
-
+  send.disabled = pending || readingPhoto;
+  $("attachButton").disabled = pending || readingPhoto;
+  $("removePhoto").disabled = pending;
+  $("mode").disabled = pending;
+  $("newButton").disabled = pending;
+  $("sidebarNew").disabled = pending;
+  input.disabled = pending;
 }
 
-// =============================================
-// PHOTOS
-// =============================================
+/* ================= PHOTO ================= */
 
 function clearPhoto() {
-
-    photoVersion++;
-
-    photo = null;
-
-    readingPhoto = false;
-
-    $("file").value = "";
-
-    $("preview").removeAttribute("src");
-
-    $("attachment").hidden = true;
-
-    updateControls();
-
+  photoVersion++;
+  photo = null;
+  readingPhoto = false;
+  $("file").value = "";
+  $("preview").removeAttribute("src");
+  $("attachment").hidden = true;
+  updateControls();
 }
 
 $("file").onchange = () => {
+  const file = $("file").files[0];
+  if (!file || pending) return;
 
-    const file = $("file").files[0];
+  clearPhoto();
 
-    if (!file || pending) return;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    notify("Выбери JPG, PNG или WEBP");
+    return;
+  }
 
-    clearPhoto();
+  if (file.size > 4 * 1024 * 1024) {
+    notify("Максимальный размер фото — 4 МБ");
+    return;
+  }
 
-    if (
-        !["image/jpeg", "image/png", "image/webp"]
-        .includes(file.type)
-    ) {
+  readingPhoto = true;
+  updateControls();
 
-        notify("Выбери JPG, PNG или WEBP");
+  const version = photoVersion;
+  const reader = new FileReader();
 
-        return;
+  reader.onload = () => {
+    if (version !== photoVersion) return;
 
+    readingPhoto = false;
+
+    if (typeof reader.result !== "string") {
+      notify("Не удалось открыть фото");
+      updateControls();
+      return;
     }
 
-    if (file.size > 4 * 1024 * 1024) {
-
-        notify("Максимальный размер фото — 4 МБ");
-
-        return;
-
-    }
-
-    readingPhoto = true;
-
+    photo = reader.result;
+    $("preview").src = photo;
+    $("attachment").hidden = false;
     updateControls();
+    haptic();
+  };
 
-    const version = photoVersion;
+  reader.onerror = () => {
+    if (version !== photoVersion) return;
+    readingPhoto = false;
+    notify("Не удалось открыть фото");
+    updateControls();
+  };
 
-    const reader = new FileReader();
-
-    reader.onload = () => {
-
-        if (version !== photoVersion) return;
-
-        readingPhoto = false;
-
-        if (typeof reader.result !== "string") {
-
-            notify("Не удалось открыть фото");
-
-            updateControls();
-
-            return;
-
-        }
-
-        photo = reader.result;
-
-        $("preview").src = photo;
-
-        $("attachment").hidden = false;
-
-        updateControls();
-
-        haptic();
-
-    };
-
-    reader.onerror = () => {
-
-        if (version !== photoVersion) return;
-
-        readingPhoto = false;
-
-        notify("Не удалось открыть фото");
-
-        updateControls();
-
-    };
-
-    reader.readAsDataURL(file);
-
+  reader.readAsDataURL(file);
 };
 
-// =============================================
-// CONNECTION ERRORS
-// =============================================
+/* ================= ERRORS ================= */
 
 function getErrorMessage(status, data) {
+  if (status === 401) {
+    return "Закрой и заново открой Вею через Telegram.";
+  }
 
-    if (status === 401) {
-
-        return "Закрой и заново открой Вею через Telegram.";
-
+  if (status === 403) {
+    if (data?.error === "Private beta") {
+      return "Доступ разрешён только владельцам Веи.";
     }
+    return "Сервер отклонил подключение.";
+  }
 
-    if (status === 403) {
+  if (status === 413) {
+    return "Файл слишком большой.";
+  }
 
-        if (data?.error === "Private beta") {
+  if (status === 429) {
+    return "Слишком много запросов. Попробуй позже.";
+  }
 
-            return "Доступ разрешён только владельцам Веи.";
+  if (status === 400) {
+    return "Проверь сообщение или прикреплённое фото.";
+  }
 
-        }
+  if (status >= 500) {
+    return "Сервер Веи не смог обработать запрос.";
+  }
 
-        return "Сервер отклонил подключение.";
-
-    }
-
-    if (status === 413) {
-
-        return "Файл слишком большой.";
-
-    }
-
-    if (status === 429) {
-
-        return "Слишком много запросов. Попробуй позже.";
-
-    }
-
-    if (status === 400) {
-
-        return "Проверь сообщение или прикреплённое фото.";
-
-    }
-
-    if (status >= 500) {
-
-        return "Сервер Веи не смог обработать запрос.";
-
-    }
-
-    return "Не удалось получить ответ.";
-
+  return "Не удалось получить ответ.";
 }
 
-// =============================================
-// OPENAI CONNECTION VIA CLOUDFLARE
-// =============================================
+/* ================= SEND MESSAGE ================= */
 
 async function sendMessage() {
+  const text = input.value.trim();
 
-    const text = input.value.trim();
+  if ((!text && !photo) || pending || readingPhoto) return;
 
-    if (
-        (!text && !photo) ||
-        pending ||
-        readingPhoto
-    ) return;
+  if (!tg?.initData) {
+    notify("Открой Вею через Telegram");
+    return;
+  }
 
-    if (!tg?.initData) {
+  if (text.length > 8000) {
+    notify("Сообщение слишком длинное");
+    return;
+  }
 
-        notify("Открой Вею через Telegram");
+  const item = currentChat() || createChat(text || "Фото");
+  const requestPhoto = photo;
+  const requestMode = $("mode").value;
 
-        return;
+  const message = {
+    role: "user",
+    content: text || "Проанализируй фотографию",
+    image: requestPhoto
+  };
 
+  item.messages.push(message);
+
+  input.value = "";
+  pending = true;
+  clearPhoto();
+  resizeInput();
+  updateControls();
+  render();
+  haptic();
+
+  const typingCard = document.createElement("div");
+  typingCard.className = "typing-card";
+
+  const typing = document.createElement("div");
+  typing.className = "typing";
+
+  const badge = document.createElement("div");
+  badge.className = "typing-badge";
+  badge.textContent = "✦";
+
+  const info = document.createElement("div");
+
+  const title = document.createElement("div");
+  title.textContent =
+    requestMode === "search"
+      ? "Вея ищет информацию..."
+      : requestMode === "deep"
+      ? "Вея обдумывает вопрос..."
+      : "Вея думает...";
+
+  const dots = document.createElement("div");
+  dots.className = "typing-dots";
+  dots.innerHTML = "<span></span><span></span><span></span>";
+
+  info.append(title, dots);
+  typing.append(badge, info);
+  typingCard.append(typing);
+  chat.append(typingCard);
+  scrollToBottom();
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 95000);
+
+  let errorMessage = "Не удалось получить ответ. Попробуй снова.";
+
+  try {
+    const response = await fetch(API_URL + "/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
+        initData: tg.initData,
+        chatId: item.id,
+        message: message.content,
+        image: requestPhoto,
+        mode: requestMode
+      })
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      errorMessage = getErrorMessage(response.status, data);
+      throw new Error("Request failed");
     }
 
-    if (text.length > 8000) {
-
-        notify("Сообщение слишком длинное");
-
-        return;
-
+    if (typeof data?.reply !== "string" || !data.reply.trim()) {
+      errorMessage = "Вея вернула пустой ответ.";
+      throw new Error("Invalid response");
     }
 
-    const item =
-        currentChat() || createChat(text);
+    item.messages.push({
+      role: "assistant",
+      content: data.reply
+    });
 
-    const requestPhoto = photo;
+    save();
+    haptic("medium");
+  } catch (error) {
+    item.messages.pop();
 
-    const requestMode = $("mode").value;
+    if (!item.messages.length) {
+      chats = chats.filter(c => c.id !== item.id);
+      if (activeId === item.id) {
+        activeId = null;
+      }
+    }
 
-    const message = {
+    if (error?.name === "AbortError") {
+      errorMessage = "Время ожидания истекло. Попробуй снова.";
+    }
 
-        role: "user",
+    notify(errorMessage);
+    input.value = text;
 
-        content:
-            text || "Проанализируй фотографию",
-
-        image: requestPhoto
-
-    };
-
-    item.messages.push(message);
-
-    input.value = "";
-
-    pending = true;
-
-    clearPhoto();
+    if (requestPhoto) {
+      photo = requestPhoto;
+      $("preview").src = photo;
+      $("attachment").hidden = false;
+    }
 
     resizeInput();
-
+  } finally {
+    clearTimeout(timeout);
+    pending = false;
     updateControls();
-
     render();
-
-    haptic();
-
-    // Индикатор ожидания ответа.
-
-    const typing =
-        document.createElement("div");
-
-    typing.className =
-        "message typing";
-
-    const icon =
-        document.createElement("span");
-
-    icon.className = "typing-icon";
-
-    icon.textContent = "✦";
-
-    const label =
-        document.createElement("span");
-
-    label.textContent =
-
-        requestMode === "search"
-
-        ? "Вея ищет информацию..."
-
-        : requestMode === "deep"
-
-        ? "Вея обдумывает вопрос..."
-
-        : "Вея думает...";
-
-    typing.append(icon, label);
-
-    chat.append(typing);
-
-    scrollToBottom();
-
-    const controller =
-        new AbortController();
-
-    const timeout = setTimeout(() => {
-
-        controller.abort();
-
-    }, 95000);
-
-    let errorMessage =
-        "Не удалось получить ответ. Попробуй снова.";
-
-    try {
-
-        const response = await fetch(
-
-            API_URL + "/chat",
-
-            {
-
-                method: "POST",
-
-                headers: {
-
-                    "Content-Type": "application/json"
-
-                },
-
-                signal: controller.signal,
-
-                body: JSON.stringify({
-
-                    initData: tg.initData,
-
-                    chatId: item.id,
-
-                    message: message.content,
-
-                    image: requestPhoto,
-
-                    mode: requestMode
-
-                })
-
-            }
-
-        );
-
-        const data = await response
-            .json()
-            .catch(() => null);
-
-        if (!response.ok) {
-
-            errorMessage = getErrorMessage(
-                response.status,
-                data
-            );
-
-            throw new Error("Request failed");
-
-        }
-
-        if (
-            typeof data?.reply !== "string" ||
-            !data.reply.trim()
-        ) {
-
-            errorMessage =
-                "Вея вернула пустой ответ.";
-
-            throw new Error("Invalid response");
-
-        }
-
-        item.messages.push({
-
-            role: "assistant",
-
-            content: data.reply
-
-        });
-
-        // Фото не записываем в localStorage.
-
-        save();
-
-        haptic("medium");
-
-    } catch (error) {
-
-        item.messages.pop();
-
-        if (!item.messages.length) {
-
-            chats = chats.filter(
-                c => c.id !== item.id
-            );
-
-            if (activeId === item.id) {
-
-                activeId = null;
-
-            }
-
-        }
-
-        if (error?.name === "AbortError") {
-
-            errorMessage =
-                "Время ожидания истекло. Попробуй снова.";
-
-        }
-
-        notify(errorMessage);
-
-        input.value = text;
-
-        if (requestPhoto) {
-
-            photo = requestPhoto;
-
-            $("preview").src = photo;
-
-            $("attachment").hidden = false;
-
-        }
-
-        resizeInput();
-
-    } finally {
-
-        clearTimeout(timeout);
-
-        pending = false;
-
-        updateControls();
-
-        render();
-
-    }
-
+  }
 }
 
-// =============================================
-// THEME
-// =============================================
+/* ================= THEME ================= */
 
 function applyTheme(light) {
+  document.body.classList.toggle("light", light);
 
-    document.body.classList.toggle(
-        "light", light
-    );
+  const color = light ? "#f5f5fb" : "#0d0d12";
 
-    const color = light
-        ? "#fafafa"
-        : "#101010";
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", color);
 
-    document.querySelector(
-        'meta[name="theme-color"]'
-    ).setAttribute(
-        "content", color
-    );
+  try {
+    tg?.setHeaderColor(color);
+    tg?.setBackgroundColor(color);
+    tg?.setBottomBarColor?.(color);
+  } catch {}
 
-    try {
-
-        tg?.setHeaderColor(color);
-
-        tg?.setBackgroundColor(color);
-
-        tg?.setBottomBarColor?.(color);
-
-    } catch {}
-
-    try {
-
-        localStorage.setItem(
-
-            "veya_theme",
-
-            light ? "light" : "dark"
-
-        );
-
-    } catch {}
-
+  try {
+    localStorage.setItem("veya_theme", light ? "light" : "dark");
+  } catch {}
 }
 
 $("themeButton").onclick = () => {
-
-    applyTheme(
-        !document.body.classList.contains("light")
-    );
-
-    haptic();
-
+  applyTheme(!document.body.classList.contains("light"));
+  haptic();
 };
 
 try {
-
-    const savedTheme =
-        localStorage.getItem("veya_theme");
-
-    applyTheme(savedTheme === "light");
-
+  const savedTheme = localStorage.getItem("veya_theme");
+  applyTheme(savedTheme === "light");
 } catch {}
 
-// =============================================
-// INTELLIGENCE MODE
-// =============================================
+/* ================= MODE ================= */
 
 try {
-
-    const savedMode =
-        localStorage.getItem(modeKey);
-
-    if (
-        ["fast", "deep", "search"]
-        .includes(savedMode)
-    ) {
-
-        $("mode").value = savedMode;
-
-    }
-
+  const savedMode = localStorage.getItem(modeKey);
+  if (["fast", "deep", "search"].includes(savedMode)) {
+    $("mode").value = savedMode;
+  }
 } catch {}
 
 $("mode").onchange = () => {
-
-    try {
-
-        localStorage.setItem(
-            modeKey,
-            $("mode").value
-        );
-
-    } catch {}
-
-    haptic();
-
+  try {
+    localStorage.setItem(modeKey, $("mode").value);
+  } catch {}
+  haptic();
 };
 
-// =============================================
-// CLEAR LOCAL HISTORY
-// =============================================
+/* ================= CLEAR HISTORY ================= */
 
 $("clearButton").onclick = () => {
+  if (pending) {
+    notify("Дождись завершения запроса");
+    return;
+  }
 
-    if (pending) {
+  if (!confirm("Удалить историю с этого устройства? Сообщения на сервере останутся.")) return;
 
-        notify("Дождись завершения запроса");
-
-        return;
-
-    }
-
-    if (
-        !confirm(
-            "Удалить историю с этого устройства? " +
-            "Сообщения на сервере останутся."
-        )
-    ) return;
-
-    chats = [];
-
-    activeId = null;
-
-    save();
-
-    newChat();
-
-    notify("Локальная история очищена");
-
+  chats = [];
+  activeId = null;
+  save();
+  newChat();
+  notify("Локальная история очищена");
 };
 
-// =============================================
-// BUTTON EVENTS
-// =============================================
+/* ================= EVENTS ================= */
 
 $("menuButton").onclick = openMenu;
-
 $("closeMenu").onclick = closeMenu;
-
 $("overlay").onclick = closeMenu;
-
 $("newButton").onclick = newChat;
-
 $("sidebarNew").onclick = newChat;
-
 $("attachButton").onclick = () => {
-
-    if (!pending) {
-
-        $("file").click();
-
-    }
-
+  if (!pending) $("file").click();
 };
-
 $("removePhoto").onclick = clearPhoto;
-
 send.onclick = sendMessage;
 
-input.addEventListener(
-
-    "input",
-
-    resizeInput
-
-);
+input.addEventListener("input", resizeInput);
 
 input.addEventListener("keydown", event => {
-
-    if (
-
-        event.key === "Enter" &&
-
-        !event.shiftKey &&
-
-        !event.isComposing &&
-
-        !matchMedia("(pointer: coarse)").matches
-
-    ) {
-
-        event.preventDefault();
-
-        sendMessage();
-
-    }
-
+  if (
+    event.key === "Enter" &&
+    !event.shiftKey &&
+    !event.isComposing &&
+    !matchMedia("(pointer: coarse)").matches
+  ) {
+    event.preventDefault();
+    sendMessage();
+  }
 });
 
 document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-
-        closeMenu();
-
-    }
-
+  if (event.key === "Escape") {
+    closeMenu();
+  }
 });
 
 chat.addEventListener("click", event => {
+  const button = event.target.closest("[data-prompt]");
+  if (!button || pending) return;
 
-    const button =
-        event.target.closest("[data-prompt]");
+  input.value = button.dataset.prompt;
 
-    if (!button || pending) return;
+  if (button.dataset.mode) {
+    $("mode").value = button.dataset.mode;
+    $("mode").dispatchEvent(new Event("change"));
+  }
 
-    input.value = button.dataset.prompt;
-
-    if (button.dataset.mode) {
-
-        $("mode").value =
-            button.dataset.mode;
-
-        $("mode").dispatchEvent(
-            new Event("change")
-        );
-
-    }
-
-    resizeInput();
-
-    input.focus();
-
-    haptic();
-
+  resizeInput();
+  input.focus();
+  haptic();
 });
 
-// =============================================
-// APPLICATION START
-// =============================================
+/* ================= START ================= */
 
 updateControls();
-
 render();
-
 </script>
-
 </body>
 </html>
