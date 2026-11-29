@@ -5,11 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101010">
+
 <title>Вея — VEYA AI</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
+
+/* =========================================
+   VEYA AI — DESIGN SYSTEM
+   ========================================= */
+
 :root {
     --bg: #101010;
     --panel: #1c1c1e;
@@ -19,6 +25,7 @@
     --border: #303034;
     --accent: #bba7ff;
     --user: #29292c;
+    --danger: #ff7777;
 }
 
 body.light {
@@ -30,6 +37,7 @@ body.light {
     --border: #d7d7db;
     --accent: #6442c5;
     --user: #eae6f7;
+    --danger: #c53030;
 }
 
 * {
@@ -37,8 +45,14 @@ body.light {
     -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body {
     margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont,
@@ -57,6 +71,7 @@ button {
     background: transparent;
     min-height: 44px;
     border-radius: 14px;
+    transition: background .2s, transform .15s;
 }
 
 button:active {
@@ -68,21 +83,33 @@ button:disabled {
     cursor: default;
 }
 
+button:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
 .app {
     height: 100dvh;
-    height: var(--tg-viewport-stable-height, 100dvh);
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
 
+body.telegram .app {
+    height: var(--tg-viewport-height, 100dvh);
+}
+
+/* HEADER */
+
 header {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 12px 16px;
     padding-top: max(12px, env(safe-area-inset-top));
     border-bottom: 1px solid var(--border);
+    background: var(--bg);
 }
 
 .icon-button {
@@ -90,6 +117,10 @@ header {
     height: 44px;
     display: grid;
     place-items: center;
+}
+
+.icon-button:hover {
+    background: var(--hover);
 }
 
 svg {
@@ -107,21 +138,25 @@ svg {
 }
 
 .brand strong {
-    font-size: 21px;
+    font-size: 22px;
     letter-spacing: -.6px;
 }
 
 .brand small {
     display: block;
     color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: 10px;
+    letter-spacing: 2.5px;
     margin-top: 3px;
 }
 
+/* CHAT */
+
 .chat {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 20px 18px;
     scroll-behavior: smooth;
 }
@@ -148,6 +183,7 @@ svg {
     color: var(--accent);
     background: var(--panel);
     box-shadow: 0 0 50px #9b7dff20;
+    animation: breathe 4s infinite ease-in-out;
 }
 
 .welcome h1 {
@@ -193,6 +229,8 @@ svg {
     background: var(--hover);
 }
 
+/* MESSAGES */
+
 .message {
     max-width: 760px;
     margin: 18px auto;
@@ -218,6 +256,12 @@ svg {
     white-space: pre-wrap;
 }
 
+.bubble a {
+    color: var(--accent);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
 .assistant-label {
     display: flex;
     align-items: center;
@@ -234,12 +278,23 @@ svg {
 .copy {
     color: var(--muted);
     font-size: 13px;
-    margin-top: 5px;
+    margin-top: 8px;
     padding: 0 12px;
     border: 1px solid var(--border);
 }
 
+.message img {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+}
+
+/* MESSAGE INPUT */
+
 footer {
+    flex-shrink: 0;
     padding: 8px 12px;
     padding-bottom: max(12px, env(safe-area-inset-bottom));
     background: var(--bg);
@@ -308,6 +363,8 @@ textarea::placeholder {
     margin: 10px 0 0;
 }
 
+/* SIDEBAR */
+
 .overlay {
     position: fixed;
     inset: 0;
@@ -325,6 +382,7 @@ textarea::placeholder {
     flex-direction: column;
     padding: 18px;
     padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
     transform: translateX(-105%);
     transition: transform .25s ease;
     border-right: 1px solid var(--border);
@@ -363,6 +421,7 @@ textarea::placeholder {
 
 .history {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
 }
 
@@ -396,6 +455,8 @@ textarea::placeholder {
     padding: 12px;
 }
 
+/* ATTACHMENTS */
+
 .attachment {
     padding: 8px;
     display: flex;
@@ -416,13 +477,7 @@ textarea::placeholder {
     font-size: 12px;
 }
 
-.message img {
-    display: block;
-    max-width: 100%;
-    max-height: 260px;
-    border-radius: 14px;
-    margin-bottom: 8px;
-}
+/* NOTIFICATIONS */
 
 .notice {
     position: fixed;
@@ -443,7 +498,15 @@ textarea::placeholder {
 
 .typing {
     color: var(--muted);
-    animation: pulse 1s infinite alternate;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.typing-icon {
+    color: var(--accent);
+    animation: pulse .8s infinite alternate;
+    font-size: 25px;
 }
 
 [hidden] {
@@ -451,13 +514,28 @@ textarea::placeholder {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(7px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes pulse {
-    from { opacity: .4; }
+    from { opacity: .3; }
     to { opacity: 1; }
+}
+
+@keyframes breathe {
+    0%, 100% {
+        box-shadow: 0 0 25px #9b7dff15;
+    }
+    50% {
+        box-shadow: 0 0 50px #9b7dff30;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -467,19 +545,23 @@ textarea::placeholder {
         scroll-behavior: auto !important;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="app">
+<div class="app" id="app">
 
 <header>
 
-<button class="icon-button" id="menuButton" aria-label="Меню">
+<button class="icon-button" id="menuButton"
+    aria-label="Меню">
+
     <svg viewBox="0 0 24 24">
         <path d="M4 7h16M4 12h11M4 17h16"/>
     </svg>
+
 </button>
 
 <div class="brand">
@@ -487,28 +569,39 @@ textarea::placeholder {
     <small>VEYA AI</small>
 </div>
 
-<button class="icon-button" id="newButton" aria-label="Новый чат">
+<button class="icon-button" id="newButton"
+    aria-label="Новый чат">
+
     <svg viewBox="0 0 24 24">
         <path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7"/>
         <path d="m10 14 2-5L19 2l3 3-7 7-5 2Z"/>
     </svg>
+
 </button>
 
 </header>
 
-<main class="chat" id="chat" aria-live="polite"></main>
+<main class="chat" id="chat"
+    aria-live="polite"></main>
 
 <footer>
 
 <div class="composer">
 
 <div class="attachment" id="attachment" hidden>
+
     <img id="preview" alt="Прикреплённое фото">
+
     <span>Фото прикреплено</span>
-    <button id="removePhoto" aria-label="Удалить фото">✕</button>
+
+    <button id="removePhoto"
+        aria-label="Удалить фото">✕</button>
+
 </div>
 
-<textarea id="input" rows="1"
+<textarea id="input"
+    rows="1"
+    maxlength="8000"
     aria-label="Сообщение Вее"
     placeholder="Спроси Вею о чём угодно..."></textarea>
 
@@ -516,23 +609,37 @@ textarea::placeholder {
 
 <button class="icon-button" id="attachButton"
     aria-label="Прикрепить фотографию">
+
     <svg viewBox="0 0 24 24">
         <path d="M12 5v14M5 12h14"/>
     </svg>
+
 </button>
 
-<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file"
+    id="file"
+    accept="image/jpeg,image/png,image/webp"
+    aria-label="Выбрать фотографию"
+    hidden>
 
-<select class="mode" id="mode" aria-label="Режим интеллекта">
+<select class="mode" id="mode"
+    aria-label="Режим интеллекта">
+
     <option value="fast">✦ Быстрый</option>
+
     <option value="deep">◈ Глубокий</option>
+
     <option value="search">⌕ Поиск</option>
+
 </select>
 
-<button class="send" id="send" aria-label="Отправить">
+<button class="send" id="send"
+    aria-label="Отправить">
+
     <svg viewBox="0 0 24 24">
         <path d="M12 19V5M5 12l7-7 7 7"/>
     </svg>
+
 </button>
 
 </div>
@@ -543,16 +650,24 @@ textarea::placeholder {
 </p>
 
 </footer>
+
 </div>
+
+<!-- SIDEBAR -->
 
 <div class="overlay" id="overlay" hidden></div>
 
-<aside class="sidebar" id="sidebar" inert>
+<aside class="sidebar" id="sidebar"
+    aria-label="История и настройки" inert>
 
 <div class="sidebar-top">
+
     <strong>✦ Вея</strong>
-    <button class="icon-button" id="closeMenu"
+
+    <button class="icon-button"
+        id="closeMenu"
         aria-label="Закрыть меню">✕</button>
+
 </div>
 
 <button class="new-chat" id="sidebarNew">
@@ -560,76 +675,100 @@ textarea::placeholder {
 </button>
 
 <div class="history-title">История чатов</div>
+
 <div class="history" id="history"></div>
 
 <div class="settings">
-    <button id="themeButton">◐ Сменить тему</button>
-    <button id="clearButton">⌫ Очистить локальную историю</button>
-    <div class="version">VEYA AI · Alpha 1.0</div>
+
+    <button id="themeButton">
+        ◐ Сменить тему
+    </button>
+
+    <button id="clearButton">
+        ⌫ Очистить локальную историю
+    </button>
+
+    <div class="version">
+        VEYA AI · Alpha 1.0.1
+    </div>
+
 </div>
 
 </aside>
 
-<div class="notice" id="notice" role="status" hidden></div>
+<div class="notice" id="notice"
+    role="status" hidden></div>
+
+<!-- WELCOME SCREEN -->
 
 <template id="welcomeTemplate">
-    <section class="welcome">
 
-        <div class="logo">✦</div>
+<section class="welcome">
 
-        <h1>Чем могу помочь?</h1>
+    <div class="logo">✦</div>
 
-        <p>
-            Твои идеи. Твои вопросы.<br>
-            Новые возможности вместе с Веей.
-        </p>
+    <h1>Чем могу помочь?</h1>
 
-        <div class="suggestions">
+    <p>
+        Твои идеи. Твои вопросы.<br>
+        Новые возможности вместе с Веей.
+    </p>
 
-            <button class="suggestion"
-                data-prompt="Помоги мне придумать интересный проект">
-                <span>✧</span>
-                Создать идею
-            </button>
+    <div class="suggestions">
 
-            <button class="suggestion"
-                data-prompt="Помоги разобраться в сложном вопросе">
-                <span>◈</span>
-                Разобраться
-            </button>
+        <button class="suggestion"
+            data-prompt="Помоги мне придумать интересный проект">
 
-            <button class="suggestion"
-                data-prompt="Помоги мне написать красивый текст">
-                <span>✎</span>
-                Написать текст
-            </button>
+            <span>✧</span>
+            Создать идею
 
-            <button class="suggestion"
-                data-prompt="Помоги найти актуальную информацию"
-                data-mode="search">
-                <span>⌕</span>
-                Найти информацию
-            </button>
+        </button>
 
-        </div>
-    </section>
+        <button class="suggestion"
+            data-prompt="Помоги разобраться в сложном вопросе"
+            data-mode="deep">
+
+            <span>◈</span>
+            Разобраться
+
+        </button>
+
+        <button class="suggestion"
+            data-prompt="Помоги мне написать красивый текст">
+
+            <span>✎</span>
+            Написать текст
+
+        </button>
+
+        <button class="suggestion"
+            data-prompt="Помоги найти актуальную информацию"
+            data-mode="search">
+
+            <span>⌕</span>
+            Найти информацию
+
+        </button>
+
+    </div>
+
+</section>
+
 </template>
 
 <script>
 
-// ======================================
-// VEYA AI — НАСТРОЙКИ ПОДКЛЮЧЕНИЯ
-// ======================================
+// =============================================
+// VEYA AI — APPLICATION 1.0.1
+// =============================================
 
-// Здесь позже укажем адрес Cloudflare Worker.
-const API_URL = "";
+const API_URL =
+    "https://veya-ai.artykartunov.workers.dev";
+
+const BOT_URL =
+    "https://t.me/VeyaAIbot";
 
 const tg = window.Telegram?.WebApp;
-
-if (tg) {
-    tg.ready();
-    tg.expand();
-}
 
 const $ = id => document.getElementById(id);
 
@@ -637,432 +776,1156 @@ const chat = $("chat");
 const input = $("input");
 const send = $("send");
 
-const storageKey = "veya_chats_v1_" +
-    (tg?.initDataUnsafe?.user?.id || "browser");
+if (tg?.initData) {
+
+    document.body.classList.add("telegram");
+
+    tg.ready();
+    tg.expand();
+
+}
+
+const userId =
+    tg?.initDataUnsafe?.user?.id || "browser";
+
+const storageKey =
+    "veya_chats_v1_" + userId;
+
+const modeKey =
+    "veya_mode_" + userId;
 
 let chats = [];
 let activeId = null;
 let pending = false;
 let photo = null;
+let readingPhoto = false;
+let photoVersion = 0;
 let noticeTimer;
 
+// =============================================
+// LOCAL HISTORY
+// =============================================
+
 try {
-    chats = JSON.parse(
+
+    const saved = JSON.parse(
         localStorage.getItem(storageKey) || "[]"
     );
 
-    if (!Array.isArray(chats)) chats = [];
+    if (Array.isArray(saved)) {
+
+        chats = saved.filter(item =>
+
+            item &&
+            typeof item.id === "string" &&
+            typeof item.title === "string" &&
+            Array.isArray(item.messages)
+
+        );
+
+    }
+
 } catch {
+
     chats = [];
+
 }
 
 function save() {
+
     try {
+
+        const cleanChats = chats.map(item => ({
+
+            id: item.id,
+
+            title: item.title,
+
+            messages: item.messages.map(message => ({
+
+                role: message.role,
+
+                content: message.content
+
+            }))
+
+        }));
+
         localStorage.setItem(
             storageKey,
-            JSON.stringify(chats)
+            JSON.stringify(cleanChats)
         );
+
     } catch {
-        notify("Не удалось сохранить историю на устройстве.");
+
+        notify(
+            "Не удалось сохранить историю на устройстве."
+        );
+
     }
 }
 
+// =============================================
+// NOTIFICATIONS AND HAPTICS
+// =============================================
+
 function notify(text) {
+
     clearTimeout(noticeTimer);
+
     $("notice").textContent = text;
+
     $("notice").hidden = false;
 
     noticeTimer = setTimeout(() => {
+
         $("notice").hidden = true;
-    }, 3500);
+
+    }, 4000);
+
 }
 
+function haptic(type = "light") {
+
+    try {
+
+        tg?.HapticFeedback?.impactOccurred(type);
+
+    } catch {}
+
+}
+
+// =============================================
+// CHAT MANAGEMENT
+// =============================================
+
 function currentChat() {
-    return chats.find(c => c.id === activeId);
+
+    return chats.find(
+        item => item.id === activeId
+    );
+
 }
 
 function newChat() {
+
+    if (pending) {
+
+        notify("Дождись ответа Веи");
+
+        return;
+
+    }
+
     activeId = null;
+
     input.value = "";
+
     resizeInput();
+
     clearPhoto();
+
     render();
+
     closeMenu();
+
+    haptic();
+
 }
 
 function createChat(text) {
+
     const item = {
+
         id: crypto.randomUUID(),
+
         title: text.slice(0, 45) || "Фото",
+
         messages: []
+
     };
 
     chats.unshift(item);
+
     activeId = item.id;
+
     return item;
+
 }
 
+// =============================================
+// SIDEBAR
+// =============================================
+
 function openMenu() {
+
     $("sidebar").inert = false;
+
     $("sidebar").classList.add("open");
+
     $("overlay").hidden = false;
+
+    $("app").inert = true;
+
     $("closeMenu").focus();
+
+    haptic();
+
 }
 
 function closeMenu() {
+
     $("sidebar").classList.remove("open");
+
     $("sidebar").inert = true;
+
     $("overlay").hidden = true;
+
+    $("app").inert = false;
+
 }
 
 function renderHistory() {
+
     const list = $("history");
+
     list.replaceChildren();
 
     if (!chats.length) {
+
         const p = document.createElement("p");
-        p.textContent = "Здесь появятся твои чаты";
+
+        p.textContent =
+            "Здесь появятся твои чаты";
+
         p.style.color = "var(--muted)";
+
         p.style.fontSize = "13px";
+
         list.append(p);
+
     }
 
     chats.forEach(item => {
-        const button = document.createElement("button");
+
+        const button =
+            document.createElement("button");
 
         button.textContent = item.title;
 
         if (item.id === activeId) {
+
             button.classList.add("active");
+
         }
 
         button.onclick = () => {
+
+            if (pending) {
+
+                notify("Дождись ответа Веи");
+
+                return;
+
+            }
+
             activeId = item.id;
+
+            input.value = "";
+
+            clearPhoto();
+
+            resizeInput();
+
             render();
+
             closeMenu();
+
+            haptic();
+
         };
 
         list.append(button);
+
     });
+
 }
 
-function renderMessage(message) {
-    const row = document.createElement("article");
+// =============================================
+// SAFE CLICKABLE LINKS
+// =============================================
 
-    row.className = "message " + message.role;
+function renderText(container, value) {
+
+    const text = String(value || "");
+
+    const pattern = /https?:\/\/[^\s<>"']+/gi;
+
+    let last = 0;
+
+    for (const match of text.matchAll(pattern)) {
+
+        const index = match.index;
+
+        container.append(
+            document.createTextNode(
+                text.slice(last, index)
+            )
+        );
+
+        const url = match[0]
+            .replace(/[.,;:!?)\]]+$/, "");
+
+        const tail = match[0].slice(url.length);
+
+        const link =
+            document.createElement("a");
+
+        link.textContent = url;
+
+        link.href = url;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.onclick = event => {
+
+            if (tg?.initData && tg.openLink) {
+
+                event.preventDefault();
+
+                tg.openLink(url);
+
+            }
+
+        };
+
+        container.append(link);
+
+        container.append(
+            document.createTextNode(tail)
+        );
+
+        last = index + match[0].length;
+
+    }
+
+    container.append(
+        document.createTextNode(
+            text.slice(last)
+        )
+    );
+
+}
+
+// =============================================
+// MESSAGE RENDERING
+// =============================================
+
+function renderMessage(message) {
+
+    if (
+        !message ||
+        !["user", "assistant"].includes(message.role)
+    ) return;
+
+    const row =
+        document.createElement("article");
+
+    row.className =
+        "message " + message.role;
 
     if (message.role === "assistant") {
-        const label = document.createElement("div");
-        label.className = "assistant-label";
 
-        const icon = document.createElement("span");
+        const label =
+            document.createElement("div");
+
+        label.className =
+            "assistant-label";
+
+        const icon =
+            document.createElement("span");
+
         icon.textContent = "✦";
 
         label.append(icon, "Вея");
+
         row.append(label);
+
     }
 
-    const bubble = document.createElement("div");
-    bubble.className = "bubble";
-    bubble.textContent = message.content;
+    const bubble =
+        document.createElement("div");
 
-    if (message.image) {
-        const img = document.createElement("img");
+    bubble.className = "bubble";
+
+    renderText(bubble, message.content);
+
+    if (
+        typeof message.image === "string" &&
+        /^data:image\/(jpeg|png|webp);base64,/.test(
+            message.image
+        )
+    ) {
+
+        const img =
+            document.createElement("img");
+
         img.src = message.image;
+
         img.alt = "Фото пользователя";
+
         bubble.prepend(img);
+
     }
 
     row.append(bubble);
 
     if (message.role === "assistant") {
-        const copy = document.createElement("button");
+
+        const copy =
+            document.createElement("button");
 
         copy.className = "copy";
+
         copy.textContent = "Копировать";
 
         copy.onclick = async () => {
+
             try {
+
                 await navigator.clipboard.writeText(
                     message.content
                 );
+
                 notify("Ответ скопирован");
+
+                haptic();
+
             } catch {
-                notify("Копирование недоступно");
+
+                notify(
+                    "Копирование недоступно. Выдели текст вручную."
+                );
+
             }
+
         };
 
         row.append(copy);
+
     }
 
     chat.append(row);
+
+}
+
+function scrollToBottom() {
+
+    requestAnimationFrame(() => {
+
+        chat.scrollTop = chat.scrollHeight;
+
+    });
+
 }
 
 function render() {
+
     chat.replaceChildren();
 
     const item = currentChat();
 
     if (!item || !item.messages.length) {
+
         chat.append(
-            $("welcomeTemplate").content.cloneNode(true)
+
+            $("welcomeTemplate")
+                .content
+                .cloneNode(true)
+
         );
+
     } else {
+
         item.messages.forEach(renderMessage);
+
     }
 
     renderHistory();
-    chat.scrollTop = chat.scrollHeight;
+
+    scrollToBottom();
+
 }
+
+// =============================================
+// INPUT
+// =============================================
 
 function resizeInput() {
+
     input.style.height = "auto";
+
     input.style.height =
+
         Math.min(input.scrollHeight, 150) + "px";
+
 }
 
+function updateControls() {
+
+    send.disabled =
+        pending || readingPhoto;
+
+    $("attachButton").disabled =
+        pending || readingPhoto;
+
+    $("removePhoto").disabled = pending;
+
+    $("mode").disabled = pending;
+
+    $("newButton").disabled = pending;
+
+    $("sidebarNew").disabled = pending;
+
+    input.disabled = pending;
+
+}
+
+// =============================================
+// PHOTOS
+// =============================================
+
 function clearPhoto() {
+
+    photoVersion++;
+
     photo = null;
+
+    readingPhoto = false;
+
     $("file").value = "";
+
     $("preview").removeAttribute("src");
+
     $("attachment").hidden = true;
+
+    updateControls();
+
 }
 
 $("file").onchange = () => {
+
     const file = $("file").files[0];
 
-    if (!file) return;
+    if (!file || pending) return;
 
-    if (!["image/jpeg", "image/png", "image/webp"]
-        .includes(file.type)) {
-        clearPhoto();
+    clearPhoto();
+
+    if (
+        !["image/jpeg", "image/png", "image/webp"]
+        .includes(file.type)
+    ) {
+
         notify("Выбери JPG, PNG или WEBP");
+
         return;
+
     }
 
     if (file.size > 4 * 1024 * 1024) {
-        clearPhoto();
+
         notify("Максимальный размер фото — 4 МБ");
+
         return;
+
     }
+
+    readingPhoto = true;
+
+    updateControls();
+
+    const version = photoVersion;
 
     const reader = new FileReader();
 
     reader.onload = () => {
+
+        if (version !== photoVersion) return;
+
+        readingPhoto = false;
+
+        if (typeof reader.result !== "string") {
+
+            notify("Не удалось открыть фото");
+
+            updateControls();
+
+            return;
+
+        }
+
         photo = reader.result;
+
         $("preview").src = photo;
+
         $("attachment").hidden = false;
+
+        updateControls();
+
+        haptic();
+
     };
 
-    reader.onerror = () => notify("Не удалось открыть фото");
+    reader.onerror = () => {
+
+        if (version !== photoVersion) return;
+
+        readingPhoto = false;
+
+        notify("Не удалось открыть фото");
+
+        updateControls();
+
+    };
 
     reader.readAsDataURL(file);
+
 };
 
+// =============================================
+// CONNECTION ERRORS
+// =============================================
+
+function getErrorMessage(status, data) {
+
+    if (status === 401) {
+
+        return "Закрой и заново открой Вею через Telegram.";
+
+    }
+
+    if (status === 403) {
+
+        if (data?.error === "Private beta") {
+
+            return "Доступ разрешён только владельцам Веи.";
+
+        }
+
+        return "Сервер отклонил подключение.";
+
+    }
+
+    if (status === 413) {
+
+        return "Файл слишком большой.";
+
+    }
+
+    if (status === 429) {
+
+        return "Слишком много запросов. Попробуй позже.";
+
+    }
+
+    if (status === 400) {
+
+        return "Проверь сообщение или прикреплённое фото.";
+
+    }
+
+    if (status >= 500) {
+
+        return "Сервер Веи не смог обработать запрос.";
+
+    }
+
+    return "Не удалось получить ответ.";
+
+}
+
+// =============================================
+// OPENAI CONNECTION VIA CLOUDFLARE
+// =============================================
+
 async function sendMessage() {
+
     const text = input.value.trim();
 
-    if ((!text && !photo) || pending) return;
-
-    if (!API_URL) {
-        notify("Интеллект Веи ещё не подключён");
-        return;
-    }
+    if (
+        (!text && !photo) ||
+        pending ||
+        readingPhoto
+    ) return;
 
     if (!tg?.initData) {
+
         notify("Открой Вею через Telegram");
+
         return;
+
     }
 
-    const item = currentChat() || createChat(text);
+    if (text.length > 8000) {
+
+        notify("Сообщение слишком длинное");
+
+        return;
+
+    }
+
+    const item =
+        currentChat() || createChat(text);
 
     const requestPhoto = photo;
 
+    const requestMode = $("mode").value;
+
     const message = {
+
         role: "user",
-        content: text || "Проанализируй фотографию",
+
+        content:
+            text || "Проанализируй фотографию",
+
         image: requestPhoto
+
     };
 
     item.messages.push(message);
 
     input.value = "";
-    clearPhoto();
-    resizeInput();
 
     pending = true;
-    send.disabled = true;
+
+    clearPhoto();
+
+    resizeInput();
+
+    updateControls();
 
     render();
 
-    const typing = document.createElement("div");
+    haptic();
 
-    typing.className = "message typing";
-    typing.textContent = "✦ Вея думает...";
+    // Индикатор ожидания ответа.
+
+    const typing =
+        document.createElement("div");
+
+    typing.className =
+        "message typing";
+
+    const icon =
+        document.createElement("span");
+
+    icon.className = "typing-icon";
+
+    icon.textContent = "✦";
+
+    const label =
+        document.createElement("span");
+
+    label.textContent =
+
+        requestMode === "search"
+
+        ? "Вея ищет информацию..."
+
+        : requestMode === "deep"
+
+        ? "Вея обдумывает вопрос..."
+
+        : "Вея думает...";
+
+    typing.append(icon, label);
+
     chat.append(typing);
-    chat.scrollTop = chat.scrollHeight;
 
-    const controller = new AbortController();
+    scrollToBottom();
 
-    const timeout = setTimeout(
-        () => controller.abort(), 90000
-    );
+    const controller =
+        new AbortController();
+
+    const timeout = setTimeout(() => {
+
+        controller.abort();
+
+    }, 95000);
+
+    let errorMessage =
+        "Не удалось получить ответ. Попробуй снова.";
 
     try {
+
         const response = await fetch(
-            API_URL.replace(/\/$/, "") + "/chat",
+
+            API_URL + "/chat",
+
             {
+
                 method: "POST",
+
                 headers: {
+
                     "Content-Type": "application/json"
+
                 },
+
                 signal: controller.signal,
+
                 body: JSON.stringify({
+
                     initData: tg.initData,
+
                     chatId: item.id,
+
                     message: message.content,
+
                     image: requestPhoto,
-                    mode: $("mode").value
+
+                    mode: requestMode
+
                 })
+
             }
+
         );
 
+        const data = await response
+            .json()
+            .catch(() => null);
+
         if (!response.ok) {
+
+            errorMessage = getErrorMessage(
+                response.status,
+                data
+            );
+
             throw new Error("Request failed");
+
         }
 
-        const data = await response.json();
+        if (
+            typeof data?.reply !== "string" ||
+            !data.reply.trim()
+        ) {
 
-        if (typeof data.reply !== "string") {
+            errorMessage =
+                "Вея вернула пустой ответ.";
+
             throw new Error("Invalid response");
-        }
 
-        // Не сохраняем исходное фото в локальной истории.
-        delete message.image;
+        }
 
         item.messages.push({
+
             role: "assistant",
+
             content: data.reply
+
         });
+
+        // Фото не записываем в localStorage.
 
         save();
 
-    } catch {
+        haptic("medium");
+
+    } catch (error) {
+
         item.messages.pop();
 
         if (!item.messages.length) {
-            chats = chats.filter(c => c.id !== item.id);
 
-            if (activeId === item.id) activeId = null;
-        }
+            chats = chats.filter(
+                c => c.id !== item.id
+            );
 
-        notify("Не удалось получить ответ. Попробуй снова.");
+            if (activeId === item.id) {
 
-        if (!input.value && !photo) {
-            input.value = text;
+                activeId = null;
 
-            if (requestPhoto) {
-                photo = requestPhoto;
-                $("preview").src = photo;
-                $("attachment").hidden = false;
             }
 
-            resizeInput();
         }
 
+        if (error?.name === "AbortError") {
+
+            errorMessage =
+                "Время ожидания истекло. Попробуй снова.";
+
+        }
+
+        notify(errorMessage);
+
+        input.value = text;
+
+        if (requestPhoto) {
+
+            photo = requestPhoto;
+
+            $("preview").src = photo;
+
+            $("attachment").hidden = false;
+
+        }
+
+        resizeInput();
+
     } finally {
+
         clearTimeout(timeout);
+
         pending = false;
-        send.disabled = false;
+
+        updateControls();
+
         render();
+
     }
+
 }
 
+// =============================================
+// THEME
+// =============================================
+
 function applyTheme(light) {
-    document.body.classList.toggle("light", light);
 
-    const color = light ? "#fafafa" : "#101010";
+    document.body.classList.toggle(
+        "light", light
+    );
 
-    document.querySelector('meta[name="theme-color"]')
-        .setAttribute("content", color);
+    const color = light
+        ? "#fafafa"
+        : "#101010";
+
+    document.querySelector(
+        'meta[name="theme-color"]'
+    ).setAttribute(
+        "content", color
+    );
 
     try {
+
         tg?.setHeaderColor(color);
+
         tg?.setBackgroundColor(color);
+
+        tg?.setBottomBarColor?.(color);
+
     } catch {}
 
     try {
+
         localStorage.setItem(
+
             "veya_theme",
+
             light ? "light" : "dark"
+
         );
+
     } catch {}
+
 }
 
 $("themeButton").onclick = () => {
-    applyTheme(!document.body.classList.contains("light"));
+
+    applyTheme(
+        !document.body.classList.contains("light")
+    );
+
+    haptic();
+
 };
 
 try {
-    applyTheme(
-        localStorage.getItem("veya_theme") === "light"
-    );
+
+    const savedTheme =
+        localStorage.getItem("veya_theme");
+
+    applyTheme(savedTheme === "light");
+
 } catch {}
 
-$("clearButton").onclick = () => {
-    if (pending) {
-        notify("Дождись завершения текущего запроса");
-        return;
+// =============================================
+// INTELLIGENCE MODE
+// =============================================
+
+try {
+
+    const savedMode =
+        localStorage.getItem(modeKey);
+
+    if (
+        ["fast", "deep", "search"]
+        .includes(savedMode)
+    ) {
+
+        $("mode").value = savedMode;
+
     }
 
-    if (!confirm("Удалить локальную историю чатов?")) return;
+} catch {}
 
-    chats = [];
-    save();
-    newChat();
+$("mode").onchange = () => {
+
+    try {
+
+        localStorage.setItem(
+            modeKey,
+            $("mode").value
+        );
+
+    } catch {}
+
+    haptic();
+
 };
 
+// =============================================
+// CLEAR LOCAL HISTORY
+// =============================================
+
+$("clearButton").onclick = () => {
+
+    if (pending) {
+
+        notify("Дождись завершения запроса");
+
+        return;
+
+    }
+
+    if (
+        !confirm(
+            "Удалить историю с этого устройства? " +
+            "Сообщения на сервере останутся."
+        )
+    ) return;
+
+    chats = [];
+
+    activeId = null;
+
+    save();
+
+    newChat();
+
+    notify("Локальная история очищена");
+
+};
+
+// =============================================
+// BUTTON EVENTS
+// =============================================
+
 $("menuButton").onclick = openMenu;
+
 $("closeMenu").onclick = closeMenu;
+
 $("overlay").onclick = closeMenu;
+
 $("newButton").onclick = newChat;
+
 $("sidebarNew").onclick = newChat;
 
-$("attachButton").onclick = () => $("file").click();
+$("attachButton").onclick = () => {
+
+    if (!pending) {
+
+        $("file").click();
+
+    }
+
+};
+
 $("removePhoto").onclick = clearPhoto;
 
 send.onclick = sendMessage;
 
-input.addEventListener("input", resizeInput);
+input.addEventListener(
+
+    "input",
+
+    resizeInput
+
+);
 
 input.addEventListener("keydown", event => {
-    if (event.key === "Enter" &&
+
+    if (
+
+        event.key === "Enter" &&
+
         !event.shiftKey &&
+
         !event.isComposing &&
-        !matchMedia("(pointer: coarse)").matches) {
+
+        !matchMedia("(pointer: coarse)").matches
+
+    ) {
 
         event.preventDefault();
+
         sendMessage();
+
     }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        closeMenu();
+
+    }
+
 });
 
 chat.addEventListener("click", event => {
-    const button = event.target.closest("[data-prompt]");
 
-    if (!button) return;
+    const button =
+        event.target.closest("[data-prompt]");
+
+    if (!button || pending) return;
 
     input.value = button.dataset.prompt;
 
     if (button.dataset.mode) {
-        $("mode").value = button.dataset.mode;
+
+        $("mode").value =
+            button.dataset.mode;
+
+        $("mode").dispatchEvent(
+            new Event("change")
+        );
+
     }
 
     resizeInput();
+
     input.focus();
+
+    haptic();
+
 });
+
+// =============================================
+// APPLICATION START
+// =============================================
+
+updateControls();
 
 render();
 
 </script>
+
 </body>
 </html>
