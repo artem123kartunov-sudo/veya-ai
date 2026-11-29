@@ -3,7 +3,10 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
 <meta name="theme-color" content="#000000">
 
 <title>Вея — VEYA AI</title>
@@ -12,39 +15,42 @@
 
 <style>
 
-/* =====================================
-   VEYA AI 3.0 — MINIMAL EDITION
-   ===================================== */
+/* =========================================
+   VEYA AI 3.1 — MINIMAL EDITION
+   ========================================= */
 
 :root {
   --bg: #000000;
   --panel: #171717;
-  --hover: #242424;
+  --hover: #292929;
   --text: #f5f5f5;
   --muted: #a6a6a6;
   --border: #303030;
-  --bubble: #262626;
+  --bubble: #292929;
   --button: #ffffff;
   --button-text: #000000;
+  --glass: rgba(23,23,23,.87);
   --link: #8ab4ff;
 }
 
 body.light {
   --bg: #ffffff;
-  --panel: #f5f5f5;
-  --hover: #e9e9e9;
+  --panel: #f4f4f4;
+  --hover: #e7e7e7;
   --text: #171717;
   --muted: #626262;
   --border: #dedede;
   --bubble: #eeeeee;
   --button: #171717;
   --button-text: #ffffff;
+  --glass: rgba(248,248,248,.92);
   --link: #2457b8;
 }
 
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  touch-action: pan-x pan-y;
 }
 
 html, body {
@@ -52,14 +58,15 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont,
-               "Segoe UI", sans-serif;
-  transition: background .2s, color .2s;
+  font-family: -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 button, input, textarea {
@@ -67,12 +74,13 @@ button, input, textarea {
 }
 
 button {
-  color: var(--text);
-  background: transparent;
   border: 0;
+  background: transparent;
+  color: var(--text);
   cursor: pointer;
   min-height: 44px;
-  border-radius: 12px;
+  border-radius: 14px;
+  touch-action: manipulation;
 }
 
 button:active {
@@ -122,8 +130,8 @@ body.telegram .app {
 header {
   flex-shrink: 0;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   padding: 8px 12px;
   padding-top: max(8px, env(safe-area-inset-top));
   background: var(--bg);
@@ -141,38 +149,41 @@ header {
   background: var(--hover);
 }
 
+.header-button {
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
 .brand {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 7px;
-  padding: 0 12px;
+  padding: 0 10px;
   font-size: 19px;
   font-weight: 600;
-  letter-spacing: -.5px;
-}
-
-.brand svg {
-  width: 15px;
-  height: 15px;
-  color: var(--muted);
 }
 
 .brand small {
   font-size: 12px;
   font-weight: 400;
   color: var(--muted);
-  letter-spacing: 0;
 }
 
-/* MAIN CHAT */
+.brand svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+/* CHAT */
 
 .chat {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px 18px;
+  padding: 16px 17px;
 }
 
 .chat-inner {
@@ -181,24 +192,27 @@ header {
   min-height: 100%;
 }
 
-/* WELCOME */
+.chat-inner.empty-chat {
+  display: flex;
+  flex-direction: column;
+}
 
 .welcome {
-  min-height: 100%;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 20px 0;
-  animation: appear .3s ease;
+  animation: appear .25s ease;
 }
 
 .welcome h1 {
-  margin: 0 0 24px;
   text-align: center;
+  margin: 0 0 24px;
   font-size: clamp(26px, 7vw, 36px);
   font-weight: 600;
-  letter-spacing: -1.2px;
+  letter-spacing: -1px;
 }
 
 .quick-actions {
@@ -206,19 +220,23 @@ header {
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
-  max-width: 460px;
+  max-width: 440px;
 }
 
 .quick {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  border: 1px solid var(--border);
-  border-radius: 25px;
   padding: 10px 14px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
   color: var(--muted);
   font-size: 13px;
+}
+
+.quick:hover {
+  background: var(--panel);
+  color: var(--text);
 }
 
 .quick svg {
@@ -226,16 +244,10 @@ header {
   height: 18px;
 }
 
-.quick:hover {
-  color: var(--text);
-  background: var(--hover);
-}
-
 /* MESSAGES */
 
 .message {
-  margin: 18px 0 26px;
-  animation: appear .2s ease;
+  margin: 18px 0 24px;
   font-size: 16px;
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -247,21 +259,15 @@ header {
 }
 
 .user .bubble {
-  max-width: 88%;
-  background: var(--bubble);
+  max-width: 87%;
   padding: 11px 16px;
-  border-radius: 22px;
+  border-radius: 23px;
+  background: var(--bubble);
   white-space: pre-wrap;
 }
 
 .assistant .bubble {
   width: 100%;
-  padding: 0;
-}
-
-.bubble a {
-  color: var(--link);
-  text-decoration: underline;
 }
 
 .bubble p {
@@ -271,28 +277,32 @@ header {
 .bubble h2 {
   font-size: 21px;
   line-height: 1.35;
-  margin: 20px 0 12px;
+  margin: 18px 0 10px;
 }
 
 .bubble h3 {
   font-size: 18px;
-  margin: 16px 0 8px;
+  margin: 15px 0 8px;
+}
+
+.bubble a {
+  color: var(--link);
+  text-decoration: underline;
 }
 
 .bubble pre {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  background: var(--panel);
+  padding: 14px;
   border-radius: 15px;
-  padding: 15px;
+  background: var(--panel);
+  border: 1px solid var(--border);
   font-size: 13px;
-  line-height: 1.6;
   white-space: pre;
 }
 
 .bubble code {
   font-family: ui-monospace, monospace;
-  font-size: .87em;
+  font-size: .9em;
 }
 
 .bubble img {
@@ -307,8 +317,8 @@ header {
 .message-actions {
   display: flex;
   align-items: center;
-  gap: 2px;
-  margin-top: 8px;
+  gap: 1px;
+  margin-top: 6px;
 }
 
 .action {
@@ -329,23 +339,21 @@ header {
   background: var(--hover);
 }
 
-/* THINKING */
-
 .thinking {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 18px 0;
   color: var(--muted);
   font-size: 14px;
+  margin: 18px 0;
 }
 
 .thinking-dot {
-  width: 11px;
-  height: 11px;
-  background: var(--text);
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  animation: pulse .9s infinite alternate;
+  background: var(--text);
+  animation: pulse .8s infinite alternate;
 }
 
 /* COMPOSER */
@@ -363,23 +371,23 @@ footer {
 }
 
 .composer {
-  background: var(--panel);
-  border: 1px solid var(--border);
   border-radius: 28px;
   padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
 }
 
 textarea {
-  width: 100%;
   display: block;
-  min-height: 45px;
-  max-height: 160px;
-  background: transparent;
-  color: var(--text);
-  border: 0;
-  outline: 0;
+  width: 100%;
+  min-height: 44px;
+  max-height: 150px;
   resize: none;
-  padding: 11px 12px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  padding: 10px 12px;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -406,17 +414,22 @@ textarea::placeholder {
   background: var(--hover);
 }
 
-.mode-button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  font-size: 12px;
-  color: var(--muted);
-  border-radius: 20px;
+.plus-button {
+  background: var(--hover);
+  border: 1px solid var(--border);
 }
 
-.mode-button svg {
+.mode-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mode-chip svg {
   width: 18px;
   height: 18px;
 }
@@ -453,15 +466,107 @@ textarea::placeholder {
 }
 
 .attachment img {
-  width: 60px;
-  height: 60px;
+  width: 55px;
+  height: 55px;
   border-radius: 12px;
   object-fit: cover;
 }
 
+.attachment-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: var(--hover);
+  display: grid;
+  place-items: center;
+}
+
 .attachment span {
   flex: 1;
+  min-width: 0;
   font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   NEW PLUS MENU — GLASS STYLE
+   ========================================= */
+
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: transparent;
+}
+
+.plus-menu {
+  position: fixed;
+  z-index: 31;
+  width: min(290px, calc(100vw - 28px));
+  overflow-y: auto;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
+  box-shadow: 0 15px 50px rgba(0,0,0,.28);
+  transform-origin: bottom left;
+  animation: popupOpen .18s ease;
+}
+
+.menu-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 64px;
+  padding: 8px 12px;
+  text-align: left;
+  border-radius: 20px;
+}
+
+.menu-row:hover {
+  background: var(--hover);
+}
+
+.menu-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--hover);
+}
+
+.menu-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.menu-label {
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.menu-check {
+  width: 20px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.menu-divider {
+  height: 1px;
+  margin: 5px 13px;
+  background: var(--border);
+}
+
+.menu-heading {
+  padding: 8px 14px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -485,9 +590,9 @@ textarea::placeholder {
   padding-top: max(14px, env(safe-area-inset-top));
   padding-bottom: max(14px, env(safe-area-inset-bottom));
   background: var(--panel);
+  border-right: 1px solid var(--border);
   transform: translateX(-105%);
   transition: transform .22s ease;
-  border-right: 1px solid var(--border);
 }
 
 .sidebar.open {
@@ -498,12 +603,11 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 }
 
 .sidebar-top strong {
-  font-size: 22px;
-  letter-spacing: -.7px;
+  font-size: 23px;
 }
 
 .sidebar-button {
@@ -525,7 +629,7 @@ textarea::placeholder {
   gap: 9px;
   border: 1px solid var(--border);
   padding: 0 12px;
-  border-radius: 12px;
+  border-radius: 14px;
   margin: 12px 0 20px;
 }
 
@@ -538,17 +642,17 @@ textarea::placeholder {
   width: 100%;
   min-width: 0;
   height: 44px;
-  background: transparent;
   border: 0;
   outline: 0;
+  background: transparent;
   color: var(--text);
   font-size: 16px;
 }
 
 .history-title {
-  color: var(--muted);
-  font-size: 12px;
   margin: 0 12px 8px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .history {
@@ -558,14 +662,14 @@ textarea::placeholder {
 }
 
 .history button {
-  display: block;
   width: 100%;
-  text-align: left;
+  display: block;
   padding: 12px;
+  text-align: left;
+  font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 14px;
 }
 
 .history button.active,
@@ -580,120 +684,57 @@ textarea::placeholder {
 }
 
 .settings {
-  padding-top: 10px;
   border-top: 1px solid var(--border);
+  padding-top: 10px;
 }
 
 .version {
   padding: 12px;
-  color: var(--muted);
   font-size: 11px;
-}
-
-/* BOTTOM SHEETS */
-
-.sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  background: #0007;
-  z-index: 30;
-}
-
-.sheet {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 31;
-  background: var(--panel);
-  border-radius: 25px 25px 0 0;
-  border-top: 1px solid var(--border);
-  padding: 12px 16px;
-  padding-bottom: max(20px, env(safe-area-inset-bottom));
-  animation: sheetUp .2s ease;
-}
-
-.handle {
-  width: 34px;
-  height: 4px;
-  border-radius: 8px;
-  margin: 0 auto 16px;
-  background: var(--muted);
-}
-
-.sheet h2 {
-  margin: 0 8px 10px;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.sheet-option {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px;
-  min-height: 62px;
-  text-align: left;
-}
-
-.sheet-option:hover {
-  background: var(--hover);
-}
-
-.sheet-option > div {
-  flex: 1;
-}
-
-.sheet-option strong {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.sheet-option small {
-  display: block;
   color: var(--muted);
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.check {
-  font-size: 20px;
 }
 
 /* NOTICE */
 
 .notice {
   position: fixed;
-  bottom: 150px;
-  left: 50%;
-  transform: translateX(-50%);
   z-index: 50;
+  left: 50%;
+  bottom: 145px;
+  transform: translateX(-50%);
   max-width: 90%;
   width: max-content;
+  padding: 14px 18px;
+  border-radius: 15px;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 14px 18px;
   font-size: 13px;
   text-align: center;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes popupOpen {
+  from {
+    opacity: 0;
+    transform: scale(.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
-@keyframes pulse {
-  from { opacity: .25; }
+@keyframes appear {
+  from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes sheetUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
+@keyframes pulse {
+  from { opacity: .2; }
+  to { opacity: 1; }
 }
 
 @media (max-width: 360px) {
-  .mode-button {
+  .mode-chip {
     padding: 0 5px;
   }
 
@@ -718,32 +759,129 @@ textarea::placeholder {
 
 <body>
 
+<!-- SVG ICONS -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+style="position:absolute;width:0;height:0"
+aria-hidden="true">
+
+<symbol id="i-menu" viewBox="0 0 24 24">
+  <path d="M4 8h16M4 15h10"/>
+</symbol>
+
+<symbol id="i-edit" viewBox="0 0 24 24">
+  <path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8"/>
+  <path d="m11 13 2-5 6-6 3 3-6 6-5 2Z"/>
+</symbol>
+
+<symbol id="i-plus" viewBox="0 0 24 24">
+  <path d="M12 5v14M5 12h14"/>
+</symbol>
+
+<symbol id="i-arrow" viewBox="0 0 24 24">
+  <path d="M12 19V5M5 12l7-7 7 7"/>
+</symbol>
+
+<symbol id="i-down" viewBox="0 0 24 24">
+  <path d="m6 9 6 6 6-6"/>
+</symbol>
+
+<symbol id="i-camera" viewBox="0 0 24 24">
+  <path d="M3 6h4l2-3h6l2 3h4v15H3Z"/>
+  <circle cx="12" cy="13" r="4"/>
+</symbol>
+
+<symbol id="i-photo" viewBox="0 0 24 24">
+  <rect x="3" y="3" width="18" height="18" rx="4"/>
+  <circle cx="8" cy="8" r="2"/>
+  <path d="m3 18 6-6 4 4 4-6 4 5"/>
+</symbol>
+
+<symbol id="i-file" viewBox="0 0 24 24">
+  <path d="M8 12v6a4 4 0 0 0 8 0V6a4 4 0 0 0-8 0v10a2 2 0 0 0 4 0V7"/>
+</symbol>
+
+<symbol id="i-plugins" viewBox="0 0 24 24">
+  <path d="M7 3v5M12 3v5M4 8h11v3a5 5 0 0 1-5 5H9v3a2 2 0 0 0 2 2h6"/>
+  <path d="M18 14v7M15 17h6"/>
+</symbol>
+
+<symbol id="i-think" viewBox="0 0 24 24">
+  <path d="M5 19a9 9 0 1 1 14 0M12 12l5-5"/>
+  <circle cx="12" cy="12" r="2"/>
+  <path d="M5 12h2M12 5v2M18 12h2"/>
+</symbol>
+
+<symbol id="i-globe" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9"/>
+  <ellipse cx="12" cy="12" rx="4" ry="9"/>
+  <path d="M3 12h18"/>
+</symbol>
+
+<symbol id="i-mic" viewBox="0 0 24 24">
+  <rect x="9" y="2" width="6" height="13" rx="3"/>
+  <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/>
+</symbol>
+
+<symbol id="i-copy" viewBox="0 0 24 24">
+  <rect x="8" y="8" width="13" height="13" rx="3"/>
+  <path d="M16 8V3H3v13h5"/>
+</symbol>
+
+<symbol id="i-audio" viewBox="0 0 24 24">
+  <path d="M3 9h4l5-5v16l-5-5H3Z"/>
+  <path d="M16 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/>
+</symbol>
+
+<symbol id="i-share" viewBox="0 0 24 24">
+  <path d="M12 16V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/>
+</symbol>
+
+<symbol id="i-search" viewBox="0 0 24 24">
+  <circle cx="10" cy="10" r="6"/>
+  <path d="m15 15 5 5"/>
+</symbol>
+
+<symbol id="i-sun" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="5"/>
+  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>
+</symbol>
+
+<symbol id="i-trash" viewBox="0 0 24 24">
+  <path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>
+</symbol>
+
+<symbol id="i-bolt" viewBox="0 0 24 24">
+  <path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/>
+</symbol>
+
+<symbol id="i-star" viewBox="0 0 24 24">
+  <path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+</symbol>
+
+</svg>
+
 <div class="app" id="app">
 
 <header>
 
-  <button class="icon" id="menuButton"
-    aria-label="Открыть меню">
-    <svg viewBox="0 0 24 24">
-      <path d="M4 8h16M4 15h10"/>
-    </svg>
+  <button class="icon header-button"
+    id="menuButton"
+    aria-label="Меню">
+    <svg><use href="#i-menu"/></svg>
   </button>
 
   <button class="brand" id="modelButton"
-    aria-label="Выбрать режим интеллекта">
+    aria-label="Режим интеллекта">
     Вея
     <small id="headerMode">Быстрый</small>
-    <svg viewBox="0 0 24 24">
-      <path d="m6 9 6 6 6-6"/>
-    </svg>
+    <svg><use href="#i-down"/></svg>
   </button>
 
-  <button class="icon" id="newButton"
+  <button class="icon header-button"
+    id="newButton"
     aria-label="Новый чат">
-    <svg viewBox="0 0 24 24">
-      <path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8"/>
-      <path d="m11 13 2-5 6-6 3 3-6 6-5 2Z"/>
-    </svg>
+    <svg><use href="#i-edit"/></svg>
   </button>
 
 </header>
@@ -758,10 +896,19 @@ textarea::placeholder {
   <div class="composer">
 
     <div class="attachment" id="attachment" hidden>
-      <img id="preview" alt="Прикреплённое фото">
-      <span>Изображение прикреплено</span>
-      <button class="icon" id="removePhoto"
-        aria-label="Удалить фото">✕</button>
+
+      <img id="preview" alt="Фотография" hidden>
+
+      <div class="attachment-icon"
+        id="fileIcon" hidden>
+        <svg><use href="#i-file"/></svg>
+      </div>
+
+      <span id="attachmentName"></span>
+
+      <button class="icon" id="removeAttachment"
+        aria-label="Удалить вложение">✕</button>
+
     </div>
 
     <textarea id="input"
@@ -772,37 +919,31 @@ textarea::placeholder {
 
     <div class="toolbar">
 
-      <button class="tool" id="attachButton"
-        aria-label="Добавить вложение">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 5v14M5 12h14"/>
-        </svg>
+      <button class="tool plus-button"
+        id="attachButton"
+        aria-label="Добавить"
+        aria-expanded="false">
+        <svg><use href="#i-plus"/></svg>
       </button>
 
-      <button class="mode-button" id="toolsButton">
-        <svg viewBox="0 0 24 24">
-          <path d="M4 7h16M4 17h16"/>
-          <circle cx="9" cy="7" r="2" fill="var(--panel)"/>
-          <circle cx="15" cy="17" r="2" fill="var(--panel)"/>
+      <button class="mode-chip"
+        id="activeModeChip" hidden>
+        <svg id="chipIcon">
+          <use href="#i-think"/>
         </svg>
-        <span>Инструменты</span>
+        <span id="chipText">Думай усерднее</span>
       </button>
 
       <div class="spacer"></div>
 
       <button class="tool" id="micButton"
         aria-label="Голосовой ввод">
-        <svg viewBox="0 0 24 24">
-          <rect x="9" y="2" width="6" height="13" rx="3"/>
-          <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/>
-        </svg>
+        <svg><use href="#i-mic"/></svg>
       </button>
 
       <button class="send" id="send"
-        aria-label="Отправить сообщение">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 19V5M5 12l7-7 7 7"/>
-        </svg>
+        aria-label="Отправить">
+        <svg><use href="#i-arrow"/></svg>
       </button>
 
     </div>
@@ -814,38 +955,174 @@ textarea::placeholder {
   </p>
 
 </div>
+
 </footer>
 
 </div>
+
+<!-- =====================================
+     PLUS POPUP MENU
+     ===================================== -->
+
+<div class="popup-backdrop"
+id="popupBackdrop" hidden></div>
+
+<section class="plus-menu" id="plusMenu"
+aria-label="Добавить и выбрать инструменты" hidden>
+
+  <button class="menu-row" id="cameraButton">
+
+    <span class="menu-icon">
+      <svg><use href="#i-camera"/></svg>
+    </span>
+
+    <span class="menu-label">Камера</span>
+
+  </button>
+
+  <button class="menu-row" id="photoButton">
+
+    <span class="menu-icon">
+      <svg><use href="#i-photo"/></svg>
+    </span>
+
+    <span class="menu-label">Фото</span>
+
+  </button>
+
+  <button class="menu-row" id="fileButton">
+
+    <span class="menu-icon">
+      <svg><use href="#i-file"/></svg>
+    </span>
+
+    <span class="menu-label">Файлы</span>
+
+  </button>
+
+  <button class="menu-row" id="pluginsButton">
+
+    <span class="menu-icon">
+      <svg><use href="#i-plugins"/></svg>
+    </span>
+
+    <span class="menu-label">Плагины</span>
+
+    <svg style="width:15px;height:15px">
+      <path d="m9 6 6 6-6 6"/>
+    </svg>
+
+  </button>
+
+  <button class="menu-row" id="thinkButton"
+    aria-pressed="false">
+
+    <span class="menu-icon">
+      <svg><use href="#i-think"/></svg>
+    </span>
+
+    <span class="menu-label">
+      Думай усерднее
+    </span>
+
+    <span class="menu-check"
+      id="thinkCheck"></span>
+
+  </button>
+
+</section>
+
+<!-- PLUGINS MENU -->
+
+<section class="plus-menu" id="pluginsMenu"
+aria-label="Инструменты Веи" hidden>
+
+  <div class="menu-heading">
+    Инструменты Веи
+  </div>
+
+  <button class="menu-row" data-mode="search">
+
+    <span class="menu-icon">
+      <svg><use href="#i-globe"/></svg>
+    </span>
+
+    <span class="menu-label">
+      Поиск в интернете
+    </span>
+
+    <span class="menu-check"
+      data-check="search"></span>
+
+  </button>
+
+  <button class="menu-row" data-mode="deep">
+
+    <span class="menu-icon">
+      <svg><use href="#i-think"/></svg>
+    </span>
+
+    <span class="menu-label">
+      Глубокий анализ
+    </span>
+
+    <span class="menu-check"
+      data-check="deep"></span>
+
+  </button>
+
+  <button class="menu-row" data-mode="fast">
+
+    <span class="menu-icon">
+      <svg><use href="#i-bolt"/></svg>
+    </span>
+
+    <span class="menu-label">
+      Быстрый ответ
+    </span>
+
+    <span class="menu-check"
+      data-check="fast"></span>
+
+  </button>
+
+  <div class="menu-divider"></div>
+
+  <button class="menu-row" id="backToPlus">
+    <span class="menu-label">← Назад</span>
+  </button>
+
+</section>
 
 <!-- SIDEBAR -->
 
 <div class="overlay" id="overlay" hidden></div>
 
-<aside class="sidebar" id="sidebar" inert
-  aria-label="История и настройки">
+<aside class="sidebar" id="sidebar"
+aria-label="История чатов" inert>
 
   <div class="sidebar-top">
+
     <strong>Вея</strong>
+
     <button class="icon" id="closeMenu"
-      aria-label="Закрыть меню">✕</button>
+      aria-label="Закрыть">✕</button>
+
   </div>
 
   <button class="sidebar-button" id="sidebarNew">
-    <svg viewBox="0 0 24 24">
-      <path d="M12 5v14M5 12h14"/>
-    </svg>
+    <svg><use href="#i-edit"/></svg>
     Новый чат
   </button>
 
   <div class="search-box">
-    <svg viewBox="0 0 24 24">
-      <circle cx="10" cy="10" r="6"/>
-      <path d="m15 15 5 5"/>
-    </svg>
+
+    <svg><use href="#i-search"/></svg>
+
     <input id="historySearch"
-      placeholder="Поиск чатов"
-      aria-label="Поиск по истории">
+      aria-label="Поиск чатов"
+      placeholder="Поиск">
+
   </div>
 
   <div class="history-title">Твои чаты</div>
@@ -855,176 +1132,91 @@ textarea::placeholder {
   <div class="settings">
 
     <button class="sidebar-button" id="themeButton">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="5"/>
-        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>
-      </svg>
+      <svg><use href="#i-sun"/></svg>
       Сменить тему
     </button>
 
     <button class="sidebar-button" id="clearButton">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>
-      </svg>
+      <svg><use href="#i-trash"/></svg>
       Очистить историю
     </button>
 
     <div class="version">
-      VEYA AI · Minimal 3.0
+      VEYA AI · Minimal 3.1
     </div>
 
   </div>
 
 </aside>
 
-<!-- MODE SELECTOR -->
+<!-- FILE INPUTS -->
 
-<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<input id="photoInput"
+type="file"
+accept="image/jpeg,image/png,image/webp"
+hidden>
 
-<section class="sheet" id="modeSheet" hidden
-  aria-label="Режимы интеллекта">
+<input id="cameraInput"
+type="file"
+accept="image/jpeg,image/png,image/webp"
+capture="environment"
+hidden>
 
-  <div class="handle"></div>
-
-  <h2>Выбери режим</h2>
-
-  <button class="sheet-option" data-select-mode="fast">
-    <svg viewBox="0 0 24 24">
-      <path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/>
-    </svg>
-    <div>
-      <strong>Быстрый</strong>
-      <small>Повседневные вопросы и быстрые ответы</small>
-    </div>
-    <span class="check"></span>
-  </button>
-
-  <button class="sheet-option" data-select-mode="deep">
-    <svg viewBox="0 0 24 24">
-      <path d="m12 2 10 10-10 10L2 12Z"/>
-      <path d="m12 7 5 5-5 5-5-5Z"/>
-    </svg>
-    <div>
-      <strong>Глубокий</strong>
-      <small>Сложные задачи и рассуждения</small>
-    </div>
-    <span class="check"></span>
-  </button>
-
-  <button class="sheet-option" data-select-mode="search">
-    <svg viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9"/>
-      <ellipse cx="12" cy="12" rx="4" ry="9"/>
-      <path d="M3 12h18"/>
-    </svg>
-    <div>
-      <strong>Поиск в интернете</strong>
-      <small>Актуальная информация и источники</small>
-    </div>
-    <span class="check"></span>
-  </button>
-
-</section>
-
-<!-- ATTACHMENT MENU -->
-
-<section class="sheet" id="attachSheet" hidden
-  aria-label="Добавить изображение">
-
-  <div class="handle"></div>
-
-  <h2>Добавить</h2>
-
-  <button class="sheet-option" id="choosePhoto">
-    <svg viewBox="0 0 24 24">
-      <rect x="3" y="3" width="18" height="18" rx="4"/>
-      <circle cx="8" cy="8" r="2"/>
-      <path d="m3 18 6-6 4 4 4-6 4 5"/>
-    </svg>
-    <div>
-      <strong>Фотографии</strong>
-      <small>Выбрать из галереи</small>
-    </div>
-  </button>
-
-  <button class="sheet-option" id="cameraButton">
-    <svg viewBox="0 0 24 24">
-      <path d="M3 6h4l2-3h6l2 3h4v15H3Z"/>
-      <circle cx="12" cy="13" r="4"/>
-    </svg>
-    <div>
-      <strong>Камера</strong>
-      <small>Сделать фотографию</small>
-    </div>
-  </button>
-
-</section>
-
-<input id="file" type="file"
-  accept="image/jpeg,image/png,image/webp" hidden>
-
-<input id="cameraFile" type="file"
-  accept="image/jpeg,image/png,image/webp"
-  capture="environment" hidden>
+<input id="documentInput"
+type="file"
+accept=".txt,.md,.csv,.json,.log,.xml,.html,.js,.py,.css,.sql,.yaml,.yml"
+hidden>
 
 <div class="notice" id="notice"
-  role="status" hidden></div>
+role="status" hidden></div>
 
 <!-- WELCOME SCREEN -->
 
 <template id="welcomeTemplate">
 
-  <section class="welcome">
+<section class="welcome">
 
-    <h1>Чем могу помочь?</h1>
+  <h1>Чем могу помочь?</h1>
 
-    <div class="quick-actions">
+  <div class="quick-actions">
 
-      <button class="quick"
-        data-prompt="Помоги придумать интересную идею">
-        <svg viewBox="0 0 24 24">
-          <path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
-        </svg>
-        Создать идею
-      </button>
+    <button class="quick"
+      data-prompt="Помоги придумать интересную идею">
+      <svg><use href="#i-star"/></svg>
+      Создать идею
+    </button>
 
-      <button class="quick"
-        data-prompt="Помоги написать текст">
-        <svg viewBox="0 0 24 24">
-          <path d="m4 20 5-1 12-12-5-5L4 14Z"/>
-        </svg>
-        Написать текст
-      </button>
+    <button class="quick"
+      data-prompt="Помоги написать текст">
+      <svg><use href="#i-edit"/></svg>
+      Написать текст
+    </button>
 
-      <button class="quick" data-mode="deep"
-        data-prompt="Помоги разобраться в сложном вопросе">
-        <svg viewBox="0 0 24 24">
-          <path d="m12 2 10 10-10 10L2 12Z"/>
-        </svg>
-        Разобраться
-      </button>
+    <button class="quick"
+      data-prompt="Помоги разобраться в сложном вопросе"
+      data-quick-mode="deep">
+      <svg><use href="#i-think"/></svg>
+      Разобраться
+    </button>
 
-      <button class="quick" data-mode="search"
-        data-prompt="Помоги найти актуальную информацию">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9"/>
-          <ellipse cx="12" cy="12" rx="4" ry="9"/>
-          <path d="M3 12h18"/>
-        </svg>
-        Найти информацию
-      </button>
+    <button class="quick"
+      data-prompt="Помоги найти актуальную информацию"
+      data-quick-mode="search">
+      <svg><use href="#i-globe"/></svg>
+      Найти информацию
+    </button>
 
-    </div>
+  </div>
 
-  </section>
+</section>
 
 </template>
 
 <script>
 
-/* =====================================
-   VEYA AI — APPLICATION 3.0
-   ===================================== */
+/* =========================================
+   VEYA AI — APPLICATION 3.1
+   ========================================= */
 
 const API_URL =
   "https://veya-ai.artykartunov.workers.dev";
@@ -1037,18 +1229,86 @@ const chat = $("chat");
 const input = $("input");
 const send = $("send");
 
+/* TELEGRAM INITIALIZATION */
+
 if (tg?.initData) {
+
   document.body.classList.add("telegram");
+
   tg.ready();
   tg.expand();
+
 }
+
+/* =========================================
+   DISABLE PINCH ZOOM
+   ========================================= */
+
+function preventZoom(event) {
+
+  if (event.cancelable) {
+    event.preventDefault();
+  }
+
+}
+
+document.addEventListener(
+  "gesturestart",
+  preventZoom,
+  { passive: false }
+);
+
+document.addEventListener(
+  "gesturechange",
+  preventZoom,
+  { passive: false }
+);
+
+document.addEventListener(
+  "gestureend",
+  preventZoom,
+  { passive: false }
+);
+
+document.addEventListener(
+  "touchmove",
+  event => {
+
+    if (event.touches.length > 1) {
+      preventZoom(event);
+    }
+
+  },
+  { passive: false }
+);
+
+document.addEventListener(
+  "wheel",
+  event => {
+
+    if (event.ctrlKey) {
+      preventZoom(event);
+    }
+
+  },
+  { passive: false }
+);
+
+/* =========================================
+   STORAGE AND VARIABLES
+   ========================================= */
 
 const userId =
   tg?.initDataUnsafe?.user?.id || "browser";
 
-const storageKey = "veya_chats_v2_" + userId;
-const oldStorageKey = "veya_chats_v1_" + userId;
-const modeKey = "veya_mode_" + userId;
+const storageKey =
+  "veya_chats_v2_" + userId;
+
+const oldStorageKey =
+  "veya_chats_v1_" + userId;
+
+const modeKey =
+  "veya_mode_" + userId;
 
 const modes = {
   fast: "Быстрый",
@@ -1056,19 +1316,30 @@ const modes = {
   search: "Поиск"
 };
 
+const hasMode = mode =>
+  Object.prototype.hasOwnProperty.call(modes, mode);
+
 let chats = [];
 let activeId = null;
 let currentMode = "fast";
+
 let pending = false;
+let readingAttachment = false;
+
 let photo = null;
-let readingPhoto = false;
-let photoVersion = 0;
+let documentAttachment = null;
+let attachmentVersion = 0;
+
 let noticeTimer;
 let recognition = null;
 
-/* HISTORY STORAGE */
+let activePopup = null;
+let popupAnchor = null;
+
+/* HISTORY */
 
 try {
+
   const raw =
     localStorage.getItem(storageKey) ??
     localStorage.getItem(oldStorageKey) ??
@@ -1077,17 +1348,22 @@ try {
   const saved = JSON.parse(raw);
 
   if (Array.isArray(saved)) {
+
     chats = saved.filter(item =>
+
       item &&
       typeof item.id === "string" &&
       typeof item.title === "string" &&
       Array.isArray(item.messages)
+
     );
+
   }
 
-  const savedMode = localStorage.getItem(modeKey);
+  const savedMode =
+    localStorage.getItem(modeKey);
 
-  if (Object.hasOwn(modes, savedMode)) {
+  if (hasMode(savedMode)) {
     currentMode = savedMode;
   }
 
@@ -1096,14 +1372,21 @@ try {
 }
 
 function save() {
+
   try {
+
     const clean = chats.map(item => ({
+
       id: item.id,
       title: item.title,
-      messages: item.messages.map(m => ({
-        role: m.role,
-        content: m.content
+
+      messages: item.messages.map(message => ({
+
+        role: message.role,
+        content: message.content
+
       }))
+
     }));
 
     localStorage.setItem(
@@ -1112,160 +1395,348 @@ function save() {
     );
 
   } catch {
+
     notify("Не удалось сохранить историю.");
+
   }
+
 }
 
 /* NOTIFICATIONS */
 
 function notify(text) {
+
   clearTimeout(noticeTimer);
+
   $("notice").textContent = text;
   $("notice").hidden = false;
 
   noticeTimer = setTimeout(() => {
+
     $("notice").hidden = true;
+
   }, 4000);
+
 }
 
 function haptic() {
+
   try {
+
     tg?.HapticFeedback?.impactOccurred("light");
+
   } catch {}
+
 }
 
-/* MODE MANAGEMENT */
+/* =========================================
+   POPUP POSITIONING
+   ========================================= */
 
-function setMode(mode) {
-  if (!Object.hasOwn(modes, mode) || pending) return;
+function positionPopup() {
 
-  currentMode = mode;
-  $("headerMode").textContent = modes[mode];
+  if (!activePopup || !popupAnchor) return;
 
-  try {
-    localStorage.setItem(modeKey, mode);
-  } catch {}
+  const menu = $(activePopup);
+  const rect = popupAnchor.getBoundingClientRect();
 
-  document.querySelectorAll("[data-select-mode]")
-    .forEach(button => {
-      button.querySelector(".check").textContent =
-        button.dataset.selectMode === mode ? "✓" : "";
-    });
+  const viewport = window.visualViewport;
+
+  const top = viewport?.offsetTop || 0;
+  const left = viewport?.offsetLeft || 0;
+  const width = viewport?.width || window.innerWidth;
+  const height = viewport?.height || window.innerHeight;
+
+  const bottom = top + height;
+
+  const isHeader =
+    popupAnchor.id === "modelButton";
+
+  const available = isHeader
+
+    ? bottom - rect.bottom - 20
+
+    : rect.top - top - 20;
+
+  menu.style.maxHeight =
+    Math.max(100, available) + "px";
+
+  const menuWidth = menu.offsetWidth;
+  const menuHeight = menu.offsetHeight;
+
+  const targetLeft = Math.min(
+
+    Math.max(left + 12, rect.left),
+
+    left + width - menuWidth - 12
+
+  );
+
+  menu.style.left =
+    Math.max(left + 8, targetLeft) + "px";
+
+  const targetTop = isHeader
+
+    ? rect.bottom + 8
+
+    : rect.top - menuHeight - 10;
+
+  menu.style.top = Math.max(
+
+    top + 8,
+
+    Math.min(targetTop, bottom - menuHeight - 8)
+
+  ) + "px";
+
+}
+
+function openPopup(id, anchor) {
+
+  if (pending) return;
+
+  input.blur();
+
+  $("plusMenu").hidden = id !== "plusMenu";
+  $("pluginsMenu").hidden = id !== "pluginsMenu";
+
+  $("popupBackdrop").hidden = false;
+
+  activePopup = id;
+  popupAnchor = anchor;
+
+  $("attachButton").setAttribute(
+    "aria-expanded",
+    "true"
+  );
+
+  $("app").inert = true;
+
+  positionPopup();
+
+  requestAnimationFrame(positionPopup);
 
   haptic();
+
 }
 
-/* SIDEBAR */
+function closePopup() {
+
+  $("plusMenu").hidden = true;
+  $("pluginsMenu").hidden = true;
+  $("popupBackdrop").hidden = true;
+
+  activePopup = null;
+  popupAnchor = null;
+
+  $("attachButton").setAttribute(
+    "aria-expanded",
+    "false"
+  );
+
+  $("app").inert =
+    $("sidebar").classList.contains("open");
+
+}
+
+window.addEventListener("resize", positionPopup);
+
+window.visualViewport?.addEventListener(
+  "resize",
+  positionPopup
+);
+
+window.visualViewport?.addEventListener(
+  "scroll",
+  positionPopup
+);
+
+/* =========================================
+   INTELLIGENCE MODES
+   ========================================= */
+
+function setMode(mode) {
+
+  if (!hasMode(mode) || pending) return;
+
+  currentMode = mode;
+
+  $("headerMode").textContent = modes[mode];
+
+  $("thinkCheck").textContent =
+    mode === "deep" ? "✓" : "";
+
+  $("thinkButton").setAttribute(
+    "aria-pressed",
+    String(mode === "deep")
+  );
+
+  $("activeModeChip").hidden =
+    mode === "fast";
+
+  $("chipText").textContent =
+    mode === "deep"
+      ? "Думай усерднее"
+      : "Поиск";
+
+  $("chipIcon")
+    .querySelector("use")
+    .setAttribute(
+      "href",
+      mode === "deep"
+        ? "#i-think"
+        : "#i-globe"
+    );
+
+  document.querySelectorAll("[data-check]")
+    .forEach(element => {
+
+      element.textContent =
+        element.dataset.check === mode
+          ? "✓"
+          : "";
+
+    });
+
+  try {
+
+    localStorage.setItem(modeKey, mode);
+
+  } catch {}
+
+  haptic();
+
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
 
 function openMenu() {
+
+  closePopup();
+
   $("sidebar").inert = false;
+
   $("sidebar").classList.add("open");
   $("overlay").hidden = false;
   $("app").inert = true;
 
   renderHistory();
   $("closeMenu").focus();
+
   haptic();
+
 }
 
 function closeMenu() {
+
   $("sidebar").classList.remove("open");
   $("sidebar").inert = true;
   $("overlay").hidden = true;
-  $("app").inert = false;
-}
+  $("app").inert = Boolean(activePopup);
 
-/* BOTTOM SHEETS */
-
-function openSheet(id) {
-  if (pending) return;
-
-  input.blur();
-
-  $("modeSheet").hidden = id !== "modeSheet";
-  $("attachSheet").hidden = id !== "attachSheet";
-  $("sheetBackdrop").hidden = false;
-  $("app").inert = true;
-
-  const firstButton = $(id).querySelector("button");
-
-  firstButton?.focus();
-
-  haptic();
-}
-
-function closeSheet() {
-  $("modeSheet").hidden = true;
-  $("attachSheet").hidden = true;
-  $("sheetBackdrop").hidden = true;
-  $("app").inert = false;
 }
 
 /* CHAT MANAGEMENT */
 
 function currentChat() {
-  return chats.find(item => item.id === activeId);
+
+  return chats.find(item =>
+    item.id === activeId
+  );
+
 }
 
 function createChat(text) {
+
   const item = {
+
     id: crypto.randomUUID(),
-    title: (text || "Фотография").slice(0, 50),
+
+    title: (text || "Новый чат")
+      .slice(0, 50),
+
     messages: []
+
   };
 
   chats.unshift(item);
   activeId = item.id;
 
   return item;
+
 }
 
 function newChat() {
+
   if (pending) {
-    notify("Дождись ответа Веи");
+
+    notify("Дождись ответа Веи.");
+
     return;
+
   }
 
   stopRecognition();
+
   activeId = null;
   input.value = "";
 
-  clearPhoto();
+  clearAttachment();
+
   resizeInput();
+  closePopup();
   closeMenu();
   render();
 
   haptic();
+
 }
 
 function renderHistory() {
+
   const list = $("history");
-  const query = $("historySearch").value.toLowerCase();
+
+  const query = $("historySearch")
+    .value.toLowerCase();
 
   list.replaceChildren();
 
   const filtered = chats.filter(item =>
+
     item.title.toLowerCase().includes(query) ||
+
     item.messages.some(message =>
-      String(message.content || "")
+
+      String(message?.content || "")
         .toLowerCase()
         .includes(query)
+
     )
+
   );
 
   if (!filtered.length) {
+
     const empty = document.createElement("div");
 
     empty.className = "empty";
+
     empty.textContent = query
+
       ? "Ничего не найдено"
+
       : "Здесь появятся твои чаты";
 
     list.append(empty);
+
   }
 
   filtered.forEach(item => {
-    const button = document.createElement("button");
+
+    const button =
+      document.createElement("button");
 
     button.textContent = item.title;
 
@@ -1274,34 +1745,47 @@ function renderHistory() {
     }
 
     button.onclick = () => {
+
       if (pending) {
-        notify("Дождись ответа Веи");
+
+        notify("Дождись ответа Веи.");
+
         return;
+
       }
 
       stopRecognition();
+
       activeId = item.id;
       input.value = "";
 
-      clearPhoto();
+      clearAttachment();
+
       resizeInput();
       closeMenu();
       render();
+
     };
 
     list.append(button);
+
   });
+
 }
 
-/* SAFE TEXT FORMATTING */
+/* =========================================
+   SAFE MESSAGE FORMATTING
+   ========================================= */
 
 function renderInline(container, text) {
+
   const pattern =
     /(\*\*[^*\n]+\*\*|`[^`\n]+`|https?:\/\/[^\s<>"']+)/g;
 
   let last = 0;
 
   for (const match of text.matchAll(pattern)) {
+
     container.append(
       document.createTextNode(
         text.slice(last, match.index)
@@ -1311,18 +1795,32 @@ function renderInline(container, text) {
     const value = match[0];
 
     if (value.startsWith("**")) {
-      const strong = document.createElement("strong");
-      strong.textContent = value.slice(2, -2);
+
+      const strong =
+        document.createElement("strong");
+
+      strong.textContent =
+        value.slice(2, -2);
+
       container.append(strong);
 
     } else if (value.startsWith("`")) {
-      const code = document.createElement("code");
-      code.textContent = value.slice(1, -1);
+
+      const code =
+        document.createElement("code");
+
+      code.textContent =
+        value.slice(1, -1);
+
       container.append(code);
 
     } else {
-      const url = value.replace(/[.,;!?)\]]+$/, "");
-      const link = document.createElement("a");
+
+      const url =
+        value.replace(/[.,;!?)\]]+$/, "");
+
+      const link =
+        document.createElement("a");
 
       link.href = url;
       link.textContent = url;
@@ -1330,10 +1828,15 @@ function renderInline(container, text) {
       link.rel = "noopener noreferrer";
 
       link.onclick = event => {
+
         if (tg?.initData && tg.openLink) {
+
           event.preventDefault();
+
           tg.openLink(url);
+
         }
+
       };
 
       container.append(link);
@@ -1343,25 +1846,35 @@ function renderInline(container, text) {
           value.slice(url.length)
         )
       );
+
     }
 
     last = match.index + value.length;
+
   }
 
   container.append(
-    document.createTextNode(text.slice(last))
+    document.createTextNode(
+      text.slice(last)
+    )
   );
+
 }
 
 function renderFormatted(container, value) {
-  const text = String(value || "");
-  const parts = text.split("```");
+
+  const parts =
+    String(value || "").split("```");
 
   parts.forEach((part, index) => {
 
     if (index % 2 === 1) {
-      const pre = document.createElement("pre");
-      const code = document.createElement("code");
+
+      const pre =
+        document.createElement("pre");
+
+      const code =
+        document.createElement("code");
 
       code.textContent = part.replace(
         /^[a-zA-Z0-9_+-]+\n/, ""
@@ -1371,6 +1884,7 @@ function renderFormatted(container, value) {
       container.append(pre);
 
       return;
+
     }
 
     part.split("\n").forEach(line => {
@@ -1380,149 +1894,214 @@ function renderFormatted(container, value) {
       let element;
 
       if (/^#{1,2}\s/.test(line)) {
-        element = document.createElement("h2");
+
+        element =
+          document.createElement("h2");
+
         line = line.replace(/^#{1,2}\s+/, "");
 
       } else if (/^#{3,6}\s/.test(line)) {
-        element = document.createElement("h3");
+
+        element =
+          document.createElement("h3");
+
         line = line.replace(/^#{3,6}\s+/, "");
 
       } else {
-        element = document.createElement("p");
+
+        element =
+          document.createElement("p");
+
         line = line.replace(/^[-*]\s+/, "• ");
+
       }
 
       renderInline(element, line);
+
       container.append(element);
+
     });
+
   });
+
 }
 
-/* MESSAGE ACTIONS */
+/* MESSAGE BUTTONS */
 
-const icons = {
-  copy: '<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V3H3v13h5"/>',
+function actionButton(icon, label, handler) {
 
-  audio: '<path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/>',
-
-  share: '<path d="M12 16V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/>'
-};
-
-function actionButton(name, label, handler) {
-  const button = document.createElement("button");
+  const button =
+    document.createElement("button");
 
   button.className = "action";
+
   button.setAttribute("aria-label", label);
+
   button.title = label;
 
-  button.innerHTML =
-    '<svg viewBox="0 0 24 24">' +
-    icons[name] +
-    '</svg>';
+  const svg = document.createElementNS(
+    "http://www.w3.org/2000/svg", "svg"
+  );
+
+  const use = document.createElementNS(
+    "http://www.w3.org/2000/svg", "use"
+  );
+
+  use.setAttribute("href", "#i-" + icon);
+
+  svg.append(use);
+  button.append(svg);
 
   button.onclick = handler;
 
   return button;
+
 }
 
 async function copyText(text) {
+
   try {
+
     await navigator.clipboard.writeText(text);
+
     notify("Скопировано");
+
     haptic();
 
   } catch {
+
     notify("Выдели текст для копирования.");
+
   }
+
 }
 
 function speakText(text) {
+
   if (!("speechSynthesis" in window)) {
-    notify("Озвучивание не поддерживается устройством.");
+
+    notify("Озвучивание недоступно.");
+
     return;
+
   }
 
   if (speechSynthesis.speaking) {
+
     speechSynthesis.cancel();
+
     return;
+
   }
 
-  const speech = new SpeechSynthesisUtterance(text);
+  const speech =
+    new SpeechSynthesisUtterance(text);
 
   speech.lang = "ru-RU";
   speech.rate = .95;
 
   speech.onerror = () => {
+
     notify("Не удалось озвучить ответ.");
+
   };
 
   speechSynthesis.speak(speech);
+
 }
 
 async function shareText(text) {
+
   if (navigator.share) {
+
     try {
+
       await navigator.share({
+
         title: "Ответ Веи",
         text
+
       });
 
       return;
 
     } catch (error) {
+
       if (error.name === "AbortError") return;
+
     }
+
   }
 
   await copyText(text);
+
 }
 
-/* MESSAGE RENDERING */
+/* MESSAGE RENDER */
 
 function renderMessage(message, target) {
-  if (!message ||
-      !["user", "assistant"].includes(message.role)) {
-    return;
-  }
 
-  const row = document.createElement("article");
+  if (
+    !message ||
+    !["user", "assistant"].includes(message.role)
+  ) return;
 
-  row.className = "message " + message.role;
+  const row =
+    document.createElement("article");
 
-  const bubble = document.createElement("div");
+  row.className =
+    "message " + message.role;
+
+  const bubble =
+    document.createElement("div");
+
   bubble.className = "bubble";
 
   if (
     typeof message.image === "string" &&
-    /^data:image\/(jpeg|png|webp);base64,/.test(
-      message.image
-    )
+    /^data:image\/(jpeg|png|webp);base64,/
+      .test(message.image)
   ) {
-    const image = document.createElement("img");
+
+    const image =
+      document.createElement("img");
 
     image.src = message.image;
+
     image.alt = "Прикреплённая фотография";
 
     bubble.append(image);
+
   }
 
   if (message.role === "assistant") {
-    renderFormatted(bubble, message.content);
+
+    renderFormatted(
+      bubble,
+      message.content
+    );
 
   } else {
+
     bubble.append(
-      document.createTextNode(message.content || "")
+      document.createTextNode(
+        message.content || ""
+      )
     );
+
   }
 
   row.append(bubble);
 
   if (message.role === "assistant") {
-    const actions = document.createElement("div");
+
+    const actions =
+      document.createElement("div");
 
     actions.className = "message-actions";
 
     actions.append(
+
       actionButton(
         "copy",
         "Копировать",
@@ -1531,7 +2110,7 @@ function renderMessage(message, target) {
 
       actionButton(
         "audio",
-        "Озвучить или остановить озвучивание",
+        "Озвучить",
         () => speakText(message.content)
       ),
 
@@ -1540,325 +2119,618 @@ function renderMessage(message, target) {
         "Поделиться",
         () => shareText(message.content)
       )
+
     );
 
     row.append(actions);
+
   }
 
   target.append(row);
+
 }
 
 function scrollBottom() {
+
   requestAnimationFrame(() => {
+
     chat.scrollTop = chat.scrollHeight;
+
   });
+
 }
 
 function render() {
+
   chat.replaceChildren();
 
-  const inner = document.createElement("div");
+  const inner =
+    document.createElement("div");
 
   inner.className = "chat-inner";
 
   const item = currentChat();
 
   if (!item || !item.messages.length) {
+
+    inner.classList.add("empty-chat");
+
     inner.append(
-      $("welcomeTemplate").content.cloneNode(true)
+      $("welcomeTemplate")
+        .content.cloneNode(true)
     );
 
-    inner.style.display = "flex";
-    inner.style.flexDirection = "column";
-
-    const welcome = inner.querySelector(".welcome");
-    welcome.style.flex = "1";
-
   } else {
+
     item.messages.forEach(message => {
+
       renderMessage(message, inner);
+
     });
+
   }
 
   chat.append(inner);
+
   renderHistory();
   scrollBottom();
+
 }
 
-/* INPUT */
+/* =========================================
+   INPUT AND CONTROLS
+   ========================================= */
 
 function resizeInput() {
+
   input.style.height = "auto";
 
   input.style.height =
-    Math.min(input.scrollHeight, 160) + "px";
+    Math.min(input.scrollHeight, 150) + "px";
+
 }
 
 function updateControls() {
+
   send.disabled =
-    pending || readingPhoto ||
-    (!input.value.trim() && !photo);
+
+    pending ||
+
+    readingAttachment ||
+
+    (!input.value.trim() &&
+      !photo &&
+      !documentAttachment);
+
+  $("attachButton").disabled =
+    pending || readingAttachment;
 
   $("newButton").disabled = pending;
   $("sidebarNew").disabled = pending;
-  $("attachButton").disabled = pending || readingPhoto;
-  $("micButton").disabled = pending;
-  $("toolsButton").disabled = pending;
   $("modelButton").disabled = pending;
-  $("removePhoto").disabled = pending;
+  $("micButton").disabled = pending;
+  $("activeModeChip").disabled = pending;
+  $("removeAttachment").disabled = pending;
 
   input.disabled = pending;
+
 }
 
-/* IMAGES */
+/* =========================================
+   ATTACHMENTS
+   ========================================= */
 
-function clearPhoto() {
-  photoVersion++;
+function clearAttachment() {
+
+  attachmentVersion++;
+
   photo = null;
-  readingPhoto = false;
+  documentAttachment = null;
 
-  $("file").value = "";
-  $("cameraFile").value = "";
+  readingAttachment = false;
+
+  $("photoInput").value = "";
+  $("cameraInput").value = "";
+  $("documentInput").value = "";
+
   $("preview").removeAttribute("src");
+
+  $("preview").hidden = true;
+  $("fileIcon").hidden = true;
   $("attachment").hidden = true;
 
+  $("attachmentName").textContent = "";
+
   updateControls();
+
 }
 
+function showAttachment() {
+
+  $("attachment").hidden =
+    !photo && !documentAttachment;
+
+  $("preview").hidden = !photo;
+
+  $("fileIcon").hidden =
+    !documentAttachment;
+
+  if (photo) {
+
+    $("preview").src = photo;
+
+    $("attachmentName").textContent =
+      "Фотография прикреплена";
+
+  } else if (documentAttachment) {
+
+    $("attachmentName").textContent =
+      documentAttachment.name;
+
+  }
+
+  updateControls();
+
+}
+
+/* PHOTO READING */
+
 function readPhoto(file) {
+
   if (!file || pending) return;
 
-  clearPhoto();
+  if (
+    !["image/jpeg", "image/png", "image/webp"]
+      .includes(file.type)
+  ) {
 
-  if (!["image/jpeg", "image/png", "image/webp"]
-    .includes(file.type)) {
     notify("Выбери JPG, PNG или WEBP.");
+
     return;
+
   }
 
   if (file.size > 4 * 1024 * 1024) {
+
     notify("Максимальный размер фото — 4 МБ.");
+
     return;
+
   }
 
-  readingPhoto = true;
+  clearAttachment();
+
+  readingAttachment = true;
+
   updateControls();
 
-  const version = photoVersion;
+  const version = attachmentVersion;
+
   const reader = new FileReader();
 
   reader.onload = () => {
-    if (version !== photoVersion) return;
 
-    readingPhoto = false;
+    if (version !== attachmentVersion) return;
+
+    readingAttachment = false;
 
     if (typeof reader.result !== "string") {
-      notify("Не удалось открыть фото.");
+
+      notify("Не удалось открыть фотографию.");
+
       updateControls();
+
       return;
+
     }
 
     photo = reader.result;
 
-    $("preview").src = photo;
-    $("attachment").hidden = false;
+    showAttachment();
 
-    updateControls();
     haptic();
+
   };
 
   reader.onerror = () => {
-    if (version !== photoVersion) return;
 
-    readingPhoto = false;
-    notify("Не удалось открыть фото.");
+    if (version !== attachmentVersion) return;
+
+    readingAttachment = false;
+
     updateControls();
+
+    notify("Не удалось открыть фотографию.");
+
   };
 
   reader.readAsDataURL(file);
+
 }
 
-$("file").onchange = () => {
-  readPhoto($("file").files[0]);
-};
+/* TEXT DOCUMENT READING */
 
-$("cameraFile").onchange = () => {
-  readPhoto($("cameraFile").files[0]);
-};
+async function readDocument(file) {
 
-/* VOICE DICTATION */
+  if (!file || pending) return;
 
-function stopRecognition() {
-  if (!recognition) return;
+  if (
+    !/\.(txt|md|csv|json|log|xml|html|js|py|css|sql|yaml|yml)$/i
+      .test(file.name)
+  ) {
+
+    notify("Пока поддерживаются только текстовые файлы.");
+
+    return;
+
+  }
+
+  if (file.size > 32000) {
+
+    notify("Файл слишком большой. Выбери небольшой текстовый файл.");
+
+    return;
+
+  }
+
+  clearAttachment();
+
+  readingAttachment = true;
+
+  updateControls();
+
+  const version = attachmentVersion;
 
   try {
-    recognition.abort();
-  } catch {}
+
+    const text = await file.text();
+
+    if (version !== attachmentVersion) return;
+
+    if (!text.trim()) {
+
+      throw new Error("Empty file");
+
+    }
+
+    if (text.length > 6500) {
+
+      notify("Документ должен содержать не более 6500 символов.");
+
+      return;
+
+    }
+
+    documentAttachment = {
+
+      name: file.name.slice(0, 150),
+
+      content: text
+
+    };
+
+    showAttachment();
+
+    haptic();
+
+  } catch {
+
+    if (version === attachmentVersion) {
+
+      notify("Не удалось прочитать файл.");
+
+    }
+
+  } finally {
+
+    if (version === attachmentVersion) {
+
+      readingAttachment = false;
+
+      updateControls();
+
+    }
+
+  }
+
+}
+
+/* =========================================
+   VOICE DICTATION
+   ========================================= */
+
+function stopRecognition() {
+
+  if (!recognition) return;
+
+  const session = recognition;
 
   recognition = null;
 
+  try {
+
+    session.abort();
+
+  } catch {}
+
   $("micButton").style.background = "";
+
 }
 
 function voiceInput() {
+
   if (pending) return;
 
   if (recognition) {
+
     stopRecognition();
+
     return;
+
   }
 
-  const SpeechRecognition =
+  const Recognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
-  if (!SpeechRecognition) {
-    notify(
-      "Используй микрофон на клавиатуре iPhone для диктовки."
-    );
+  if (!Recognition) {
+
+    notify("Используй микрофон на клавиатуре для диктовки.");
 
     input.focus();
+
     return;
+
   }
 
-  const session = new SpeechRecognition();
+  const session = new Recognition();
 
   recognition = session;
 
   session.lang = "ru-RU";
+
   session.interimResults = false;
+
   session.continuous = false;
 
   session.onresult = event => {
-    if (recognition !== session || pending) return;
 
-    const text = event.results[0][0].transcript;
+    if (
+      recognition !== session ||
+      pending
+    ) return;
 
-    input.value = (
-      input.value + " " + text
-    ).trim().slice(0, 8000);
+    const text =
+      event.results[0][0].transcript;
+
+    input.value =
+
+      (input.value + " " + text)
+        .trim()
+        .slice(0, 8000);
 
     resizeInput();
     updateControls();
+
   };
 
   session.onend = () => {
+
     if (recognition === session) {
+
       recognition = null;
+
       $("micButton").style.background = "";
+
     }
+
   };
 
   session.onerror = () => {
+
     if (recognition !== session) return;
 
     recognition = null;
+
     $("micButton").style.background = "";
 
-    notify(
-      "Микрофон недоступен. Используй диктовку клавиатуры."
-    );
+    notify("Микрофон недоступен. Используй диктовку клавиатуры.");
+
   };
 
   try {
+
     session.start();
-    $("micButton").style.background = "var(--hover)";
+
+    $("micButton").style.background =
+      "var(--hover)";
 
   } catch {
+
     stopRecognition();
+
     notify("Не удалось включить микрофон.");
+
   }
+
 }
 
-/* SERVER ERRORS */
+/* =========================================
+   SERVER CONNECTION
+   ========================================= */
 
 function errorText(status, data) {
+
   if (status === 401) {
+
     return "Закрой и заново открой Вею через Telegram.";
+
   }
 
   if (status === 403) {
+
     return data?.error === "Private beta"
+
       ? "Доступ только для владельцев Веи."
+
       : "Сервер отклонил подключение.";
+
   }
 
   if (status === 413) {
-    return "Изображение слишком большое.";
+
+    return "Вложение слишком большое.";
+
   }
 
   if (status === 429) {
+
     return "Слишком много запросов.";
+
+  }
+
+  if (status === 400) {
+
+    return "Проверь сообщение или вложение.";
+
   }
 
   if (status >= 500) {
+
     return "Сервер Веи не смог обработать запрос.";
+
   }
 
   return "Не удалось получить ответ.";
+
 }
 
 /* SEND MESSAGE */
 
 async function sendMessage() {
+
   const text = input.value.trim();
 
-  if (pending || readingPhoto || (!text && !photo)) {
-    return;
-  }
+  if (
+    pending ||
+    readingAttachment ||
+    (!text && !photo && !documentAttachment)
+  ) return;
 
   if (!tg?.initData) {
+
     notify("Открой Вею через Telegram.");
+
     return;
+
   }
 
-  if (text.length > 8000) {
-    notify("Сообщение слишком длинное.");
+  const requestPhoto = photo;
+
+  const requestDocument =
+    documentAttachment;
+
+  const requestMode = currentMode;
+
+  let content = text;
+
+  if (requestPhoto && !content) {
+
+    content = "Проанализируй фотографию";
+
+  }
+
+  if (requestDocument) {
+
+    content =
+
+      (text || "Проанализируй документ") +
+
+      "\n\nПрикреплённый файл: " +
+
+      requestDocument.name +
+
+      "\n\nСодержимое файла:\n" +
+
+      requestDocument.content;
+
+  }
+
+  if (content.length > 8000) {
+
+    notify("Сообщение вместе с файлом превышает 8000 символов.");
+
     return;
+
   }
 
   stopRecognition();
 
-  const item = currentChat() || createChat(text);
-  const requestPhoto = photo;
-  const requestMode = currentMode;
+  const item = currentChat() ||
+    createChat(
+      text ||
+      requestDocument?.name ||
+      "Фотография"
+    );
 
   const message = {
+
     role: "user",
-    content: text || "Проанализируй фотографию",
+
+    content: requestDocument
+
+      ? (text || "Проанализируй документ") +
+        "\n📎 " + requestDocument.name
+
+      : content,
+
     image: requestPhoto
+
   };
 
   item.messages.push(message);
 
   pending = true;
+
   input.value = "";
 
-  clearPhoto();
+  clearAttachment();
+
   resizeInput();
   updateControls();
   render();
+
   haptic();
 
-  const thinking = document.createElement("div");
+  const thinking =
+    document.createElement("div");
 
   thinking.className = "thinking";
 
-  const dot = document.createElement("span");
+  const dot =
+    document.createElement("span");
+
   dot.className = "thinking-dot";
 
-  const label = document.createElement("span");
+  const label =
+    document.createElement("span");
 
   label.textContent =
-    requestMode === "search"
-      ? "Поиск в интернете..."
-      : requestMode === "deep"
-        ? "Вея рассуждает..."
+
+    requestMode === "deep"
+
+      ? "Вея рассуждает..."
+
+      : requestMode === "search"
+
+        ? "Поиск в интернете..."
+
         : "Вея думает...";
 
   thinking.append(dot, label);
 
-  chat.querySelector(".chat-inner").append(thinking);
+  chat.querySelector(".chat-inner")
+    .append(thinking);
 
   scrollBottom();
 
@@ -1873,76 +2745,115 @@ async function sendMessage() {
     "Не удалось получить ответ. Попробуй снова.";
 
   try {
+
     const response = await fetch(
+
       API_URL + "/chat",
+
       {
+
         method: "POST",
 
         headers: {
+
           "Content-Type": "application/json"
+
         },
 
         signal: controller.signal,
 
         body: JSON.stringify({
+
           initData: tg.initData,
+
           chatId: item.id,
-          message: message.content,
+
+          message: content,
+
           image: requestPhoto,
+
           mode: requestMode
+
         })
+
       }
+
     );
 
-    const data = await response.json()
+    const data = await response
+      .json()
       .catch(() => null);
 
     if (!response.ok) {
-      failure = errorText(response.status, data);
+
+      failure = errorText(
+        response.status,
+        data
+      );
+
       throw new Error("Request failed");
+
     }
 
     if (
       typeof data?.reply !== "string" ||
       !data.reply.trim()
     ) {
+
       throw new Error("Empty response");
+
     }
 
     item.messages.push({
+
       role: "assistant",
+
       content: data.reply
+
     });
 
     save();
+
     haptic();
 
   } catch (error) {
+
     item.messages.pop();
 
     if (!item.messages.length) {
-      chats = chats.filter(c => c.id !== item.id);
+
+      chats = chats.filter(c =>
+
+        c.id !== item.id
+
+      );
 
       if (activeId === item.id) {
+
         activeId = null;
+
       }
+
     }
 
     if (error.name === "AbortError") {
+
       failure = "Время ожидания ответа истекло.";
+
     }
 
     input.value = text;
 
-    if (requestPhoto) {
-      photo = requestPhoto;
-      $("preview").src = photo;
-      $("attachment").hidden = false;
-    }
+    photo = requestPhoto;
+
+    documentAttachment = requestDocument;
+
+    showAttachment();
 
     notify(failure);
 
   } finally {
+
     clearTimeout(timeout);
 
     pending = false;
@@ -1950,168 +2861,341 @@ async function sendMessage() {
     updateControls();
     resizeInput();
     render();
+
   }
+
 }
 
-/* THEME */
+/* =========================================
+   LIGHT AND DARK THEME
+   ========================================= */
 
 function applyTheme(light) {
-  document.body.classList.toggle("light", light);
 
-  const color = light ? "#ffffff" : "#000000";
+  document.body.classList.toggle(
+    "light", light
+  );
 
-  document.querySelector('meta[name="theme-color"]')
-    .setAttribute("content", color);
+  const color =
+    light ? "#ffffff" : "#000000";
+
+  document.querySelector(
+    'meta[name="theme-color"]'
+  ).setAttribute("content", color);
 
   try {
+
     tg?.setHeaderColor(color);
+
     tg?.setBackgroundColor(color);
+
     tg?.setBottomBarColor?.(color);
 
   } catch {}
 
   try {
+
     localStorage.setItem(
+
       "veya_theme",
+
       light ? "light" : "dark"
+
     );
 
   } catch {}
+
 }
 
 try {
+
   applyTheme(
+
     localStorage.getItem("veya_theme") === "light"
+
   );
 
 } catch {
+
   applyTheme(false);
+
 }
 
-/* BUTTON EVENTS */
+/* =========================================
+   BUTTON EVENTS
+   ========================================= */
 
 $("menuButton").onclick = openMenu;
+
 $("closeMenu").onclick = closeMenu;
+
 $("overlay").onclick = closeMenu;
 
 $("newButton").onclick = newChat;
+
 $("sidebarNew").onclick = newChat;
 
 $("historySearch").oninput = renderHistory;
 
-$("modelButton").onclick = () => {
-  openSheet("modeSheet");
-};
-
-$("toolsButton").onclick = () => {
-  openSheet("modeSheet");
-};
+/* PLUS MENU */
 
 $("attachButton").onclick = () => {
-  openSheet("attachSheet");
+
+  if (activePopup) {
+
+    closePopup();
+
+    return;
+
+  }
+
+  openPopup(
+    "plusMenu",
+    $("attachButton")
+  );
+
 };
 
-$("sheetBackdrop").onclick = closeSheet;
+$("popupBackdrop").onclick = closePopup;
 
-$("choosePhoto").onclick = () => {
-  closeSheet();
-  $("file").click();
+$("pluginsButton").onclick = () => {
+
+  openPopup(
+    "pluginsMenu",
+    $("attachButton")
+  );
+
 };
+
+$("backToPlus").onclick = () => {
+
+  openPopup(
+    "plusMenu",
+    $("attachButton")
+  );
+
+};
+
+$("modelButton").onclick = () => {
+
+  openPopup(
+    "pluginsMenu",
+    $("modelButton")
+  );
+
+};
+
+$("thinkButton").onclick = () => {
+
+  setMode(
+
+    currentMode === "deep"
+      ? "fast"
+      : "deep"
+
+  );
+
+  closePopup();
+
+};
+
+$("activeModeChip").onclick = () => {
+
+  setMode("fast");
+
+};
+
+document.querySelectorAll("[data-mode]")
+  .forEach(button => {
+
+    button.onclick = () => {
+
+      setMode(button.dataset.mode);
+
+      closePopup();
+
+    };
+
+  });
+
+/* CAMERA AND FILES */
 
 $("cameraButton").onclick = () => {
-  closeSheet();
-  $("cameraFile").click();
+
+  closePopup();
+
+  $("cameraInput").click();
+
 };
 
-$("removePhoto").onclick = clearPhoto;
+$("photoButton").onclick = () => {
+
+  closePopup();
+
+  $("photoInput").click();
+
+};
+
+$("fileButton").onclick = () => {
+
+  closePopup();
+
+  $("documentInput").click();
+
+};
+
+$("photoInput").onchange = () => {
+
+  readPhoto($("photoInput").files[0]);
+
+};
+
+$("cameraInput").onchange = () => {
+
+  readPhoto($("cameraInput").files[0]);
+
+};
+
+$("documentInput").onchange = () => {
+
+  readDocument($("documentInput").files[0]);
+
+};
+
+$("removeAttachment").onclick =
+  clearAttachment;
+
+/* VOICE */
 
 $("micButton").onclick = voiceInput;
 
-document.querySelectorAll("[data-select-mode]")
-  .forEach(button => {
-    button.onclick = () => {
-      setMode(button.dataset.selectMode);
-      closeSheet();
-    };
-  });
+/* SETTINGS */
 
 $("themeButton").onclick = () => {
+
   applyTheme(
+
     !document.body.classList.contains("light")
+
   );
 
   haptic();
+
 };
 
 $("clearButton").onclick = () => {
+
   if (pending) {
-    notify("Дождись завершения запроса.");
+
+    notify("Дождись ответа Веи.");
+
     return;
+
   }
 
   if (!confirm(
+
     "Удалить локальную историю? " +
+
     "Сообщения в серверной базе останутся."
-  )) {
-    return;
-  }
+
+  )) return;
 
   chats = [];
+
   activeId = null;
 
   save();
+
   newChat();
 
   notify("Локальная история очищена.");
+
 };
+
+/* SEND */
 
 send.onclick = sendMessage;
 
 input.addEventListener("input", () => {
+
   resizeInput();
+
   updateControls();
+
 });
 
 input.addEventListener("keydown", event => {
+
   if (
+
     event.key === "Enter" &&
+
     !event.shiftKey &&
+
     !event.isComposing &&
+
     !matchMedia("(pointer: coarse)").matches
+
   ) {
+
     event.preventDefault();
+
     sendMessage();
+
   }
+
 });
 
+/* QUICK ACTIONS */
+
 chat.addEventListener("click", event => {
-  const button = event.target.closest("[data-prompt]");
+
+  const button =
+    event.target.closest("[data-prompt]");
 
   if (!button || pending) return;
 
-  if (button.dataset.mode) {
-    setMode(button.dataset.mode);
+  if (button.dataset.quickMode) {
+
+    setMode(button.dataset.quickMode);
+
   }
 
   input.value = button.dataset.prompt;
 
   resizeInput();
+
   updateControls();
+
   input.focus();
+
   haptic();
+
 });
+
+/* CLOSE MENUS */
 
 document.addEventListener("keydown", event => {
+
   if (event.key === "Escape") {
+
+    closePopup();
+
     closeMenu();
-    closeSheet();
+
   }
+
 });
 
-/* APPLICATION START */
+/* =========================================
+   APPLICATION START
+   ========================================= */
 
 setMode(currentMode);
+
 updateControls();
+
 render();
 
 </script>
