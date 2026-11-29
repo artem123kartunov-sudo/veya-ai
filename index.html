@@ -1,12 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 
 <title>Вея — VEYA AI</title>
@@ -15,742 +11,1159 @@ content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale
 
 <style>
 
-/* =========================================
-   VEYA AI 3.1 — MINIMAL EDITION
-   ========================================= */
+/* VEYA AI 3.3 — DESIGN SYSTEM */
 
 :root {
-  --bg: #000000;
-  --panel: #171717;
-  --hover: #292929;
-  --text: #f5f5f5;
-  --muted: #a6a6a6;
-  --border: #303030;
-  --bubble: #292929;
-  --button: #ffffff;
-  --button-text: #000000;
-  --glass: rgba(23,23,23,.87);
-  --link: #8ab4ff;
+  --bg:#000000;
+  --panel:#191919;
+  --hover:#292929;
+  --text:#f5f5f5;
+  --muted:#a6a6a6;
+  --border:#303030;
+  --bubble:#303030;
+  --button:#ffffff;
+  --button-text:#000000;
+  --glass:rgba(23,23,23,.90);
+  --accent:#baa7ff;
+  --danger:#ff6262;
+  --link:#8ab4ff;
+  --font-size:16px;
 }
 
 body.light {
-  --bg: #ffffff;
-  --panel: #f4f4f4;
-  --hover: #e7e7e7;
-  --text: #171717;
-  --muted: #626262;
-  --border: #dedede;
-  --bubble: #eeeeee;
-  --button: #171717;
-  --button-text: #ffffff;
-  --glass: rgba(248,248,248,.92);
-  --link: #2457b8;
+  --bg:#ffffff;
+  --panel:#f4f4f4;
+  --hover:#e8e8e8;
+  --text:#171717;
+  --muted:#626262;
+  --border:#dddddd;
+  --bubble:#eeeeee;
+  --button:#171717;
+  --button-text:#ffffff;
+  --glass:rgba(250,250,250,.94);
+  --accent:#6748ce;
+  --danger:#bd2525;
+  --link:#2457b8;
 }
 
 * {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: pan-x pan-y;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
 }
 
-html, body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
-  -webkit-text-size-adjust: 100%;
+html,body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  touch-action:pan-x pan-y;
+  overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,
+  "Segoe UI",sans-serif;
 }
 
-button, input, textarea {
-  font: inherit;
+button,input,textarea,select {
+  font:inherit;
 }
 
 button {
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  min-height: 44px;
-  border-radius: 14px;
-  touch-action: manipulation;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  min-height:44px;
+  border-radius:14px;
 }
 
 button:active {
-  transform: scale(.96);
+  opacity:.7;
 }
 
 button:disabled {
-  opacity: .4;
-  cursor: default;
+  opacity:.4;
+  cursor:default;
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline:2px solid var(--accent);
+  outline-offset:2px;
 }
 
 svg {
-  width: 23px;
-  height: 23px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width:23px;
+  height:23px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
 }
 
 [hidden] {
-  display: none !important;
+  display:none!important;
 }
 
 /* APPLICATION */
 
 .app {
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
 }
 
 body.telegram .app {
-  height: var(--tg-viewport-height, 100dvh);
+  height:var(--tg-viewport-height,100dvh);
 }
 
 /* HEADER */
 
 header {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  padding-top: max(8px, env(safe-area-inset-top));
-  background: var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 12px;
+  flex-shrink:0;
+  background:var(--bg);
 }
 
 .icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
 }
 
-.icon:hover {
-  background: var(--hover);
-}
-
-.header-button {
-  border-radius: 50%;
-  background: var(--panel);
-  border: 1px solid var(--border);
+.header-icon {
+  border-radius:50%;
+  background:var(--panel);
+  border:1px solid var(--border);
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 10px;
-  font-size: 19px;
-  font-weight: 600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:-.5px;
 }
 
 .brand small {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--muted);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:400;
 }
 
 .brand svg {
-  width: 14px;
-  height: 14px;
-  color: var(--muted);
+  width:15px;
+  height:15px;
 }
 
 /* CHAT */
 
 .chat {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 16px 17px;
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:16px 17px;
 }
 
 .chat-inner {
-  max-width: 760px;
-  margin: auto;
-  min-height: 100%;
+  max-width:760px;
+  min-height:100%;
+  margin:auto;
 }
 
 .chat-inner.empty-chat {
-  display: flex;
-  flex-direction: column;
+  display:flex;
+  flex-direction:column;
 }
 
 .welcome {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px 0;
-  animation: appear .25s ease;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px 0;
 }
 
 .welcome h1 {
-  text-align: center;
-  margin: 0 0 24px;
-  font-size: clamp(26px, 7vw, 36px);
-  font-weight: 600;
-  letter-spacing: -1px;
+  margin:0 0 24px;
+  font-size:clamp(26px,7vw,36px);
+  font-weight:600;
+  letter-spacing:-1.2px;
+  text-align:center;
 }
 
 .quick-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-width: 440px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  max-width:450px;
 }
 
 .quick {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 24px;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.quick:hover {
-  background: var(--panel);
-  color: var(--text);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:25px;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .quick svg {
-  width: 18px;
-  height: 18px;
+  width:18px;
+  height:18px;
 }
 
 /* MESSAGES */
 
 .message {
-  margin: 18px 0 24px;
-  font-size: 16px;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
+  margin:18px 0 26px;
+  font-size:var(--font-size);
+  line-height:1.65;
+  overflow-wrap:anywhere;
 }
 
 .message.user {
-  display: flex;
-  justify-content: flex-end;
+  display:flex;
+  justify-content:flex-end;
 }
 
 .user .bubble {
-  max-width: 87%;
-  padding: 11px 16px;
-  border-radius: 23px;
-  background: var(--bubble);
-  white-space: pre-wrap;
+  max-width:88%;
+  background:var(--bubble);
+  padding:12px 16px;
+  border-radius:24px;
+  white-space:pre-wrap;
 }
 
 .assistant .bubble {
-  width: 100%;
+  width:100%;
 }
 
 .bubble p {
-  margin: 0 0 12px;
+  margin:0 0 12px;
 }
 
 .bubble h2 {
-  font-size: 21px;
-  line-height: 1.35;
-  margin: 18px 0 10px;
+  font-size:1.3em;
+  line-height:1.35;
+  margin:20px 0 12px;
 }
 
 .bubble h3 {
-  font-size: 18px;
-  margin: 15px 0 8px;
+  font-size:1.15em;
 }
 
 .bubble a {
-  color: var(--link);
-  text-decoration: underline;
+  color:var(--link);
+  text-decoration:underline;
 }
 
 .bubble pre {
-  overflow-x: auto;
-  padding: 14px;
-  border-radius: 15px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  white-space: pre;
+  overflow-x:auto;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:14px;
+  font-size:13px;
+  white-space:pre;
 }
 
 .bubble code {
-  font-family: ui-monospace, monospace;
-  font-size: .9em;
+  font-family:ui-monospace,monospace;
+  font-size:.9em;
 }
 
 .bubble img {
-  display: block;
-  max-width: 100%;
-  max-height: 280px;
-  object-fit: contain;
-  border-radius: 14px;
-  margin-bottom: 8px;
+  display:block;
+  max-width:100%;
+  max-height:280px;
+  object-fit:contain;
+  border-radius:14px;
+  margin-bottom:8px;
 }
 
 .message-actions {
-  display: flex;
-  align-items: center;
-  gap: 1px;
-  margin-top: 6px;
+  display:flex;
+  align-items:center;
+  gap:2px;
+  margin-top:8px;
 }
 
 .action {
-  width: 44px;
-  height: 44px;
-  color: var(--muted);
-  display: grid;
-  place-items: center;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
 }
 
 .action svg {
-  width: 19px;
-  height: 19px;
+  width:19px;
+  height:19px;
 }
 
 .action:hover {
-  color: var(--text);
-  background: var(--hover);
+  background:var(--hover);
+  color:var(--text);
 }
 
 .thinking {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 14px;
-  margin: 18px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size:14px;
+  margin:18px 0;
 }
 
 .thinking-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--text);
-  animation: pulse .8s infinite alternate;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--text);
+  animation:pulse .8s infinite alternate;
 }
 
 /* COMPOSER */
 
 footer {
-  flex-shrink: 0;
-  padding: 8px 12px;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
-  background: var(--bg);
-}
-
-.composer-wrap {
-  max-width: 760px;
-  margin: auto;
+  flex-shrink:0;
+  padding:8px 12px;
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+  background:var(--bg);
 }
 
 .composer {
-  border-radius: 28px;
-  padding: 8px;
-  background: var(--panel);
-  border: 1px solid var(--border);
+  max-width:760px;
+  margin:auto;
+  padding:8px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:30px;
 }
 
 textarea {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  max-height: 150px;
-  resize: none;
-  background: transparent;
-  border: 0;
-  outline: none;
-  color: var(--text);
-  padding: 10px 12px;
-  font-size: 16px;
-  line-height: 1.5;
+  width:100%;
+  display:block;
+  min-height:45px;
+  max-height:150px;
+  resize:none;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  padding:10px 12px;
+  font-size:16px;
+  line-height:1.5;
 }
 
 textarea::placeholder {
-  color: var(--muted);
+  color:var(--muted);
 }
 
 .toolbar {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  display:flex;
+  align-items:center;
+  gap:4px;
 }
 
 .tool {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
 }
 
-.tool:hover {
-  background: var(--hover);
+.tool.active {
+  background:var(--hover);
+  color:var(--accent);
 }
 
-.plus-button {
-  background: var(--hover);
-  border: 1px solid var(--border);
+.mode-tag {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 8px;
+  color:var(--accent);
+  font-size:12px;
 }
 
-.mode-chip {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 10px;
-  border-radius: 20px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.mode-chip svg {
-  width: 18px;
-  height: 18px;
+.mode-tag svg {
+  width:17px;
+  height:17px;
 }
 
 .spacer {
-  flex: 1;
+  flex:1;
 }
 
 .send {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--button);
-  color: var(--button-text);
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--button);
+  color:var(--button-text);
 }
 
 .disclaimer {
-  margin: 9px 0 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.4;
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  margin:9px 0 0;
+  line-height:1.4;
 }
 
-/* ATTACHMENTS */
-
 .attachment {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px;
 }
 
 .attachment img {
-  width: 55px;
-  height: 55px;
-  border-radius: 12px;
-  object-fit: cover;
-}
-
-.attachment-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  background: var(--hover);
-  display: grid;
-  place-items: center;
+  width:58px;
+  height:58px;
+  border-radius:12px;
+  object-fit:cover;
 }
 
 .attachment span {
-  flex: 1;
-  min-width: 0;
-  font-size: 13px;
-  color: var(--muted);
-  overflow-wrap: anywhere;
+  flex:1;
+  min-width:0;
+  color:var(--muted);
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
 
-/* =========================================
-   NEW PLUS MENU — GLASS STYLE
-   ========================================= */
-
-.popup-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  background: transparent;
-}
-
-.plus-menu {
-  position: fixed;
-  z-index: 31;
-  width: min(290px, calc(100vw - 28px));
-  overflow-y: auto;
-  padding: 9px;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(30px) saturate(140%);
-  backdrop-filter: blur(30px) saturate(140%);
-  box-shadow: 0 15px 50px rgba(0,0,0,.28);
-  transform-origin: bottom left;
-  animation: popupOpen .18s ease;
-}
-
-.menu-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  min-height: 64px;
-  padding: 8px 12px;
-  text-align: left;
-  border-radius: 20px;
-}
-
-.menu-row:hover {
-  background: var(--hover);
-}
-
-.menu-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  background: var(--hover);
-}
-
-.menu-icon svg {
-  width: 23px;
-  height: 23px;
-}
-
-.menu-label {
-  flex: 1;
-  font-size: 17px;
-  line-height: 1.3;
-}
-
-.menu-check {
-  width: 20px;
-  text-align: center;
-  font-size: 20px;
-}
-
-.menu-divider {
-  height: 1px;
-  margin: 5px 13px;
-  background: var(--border);
-}
-
-.menu-heading {
-  padding: 8px 14px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* SIDEBAR */
+/* =====================================
+   NEW VEYA SIDEBAR
+   ===================================== */
 
 .overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  background: #0008;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#0008;
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
 }
 
 .sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: min(85%, 330px);
-  z-index: 21;
-  display: flex;
-  flex-direction: column;
-  padding: 14px;
-  padding-top: max(14px, env(safe-area-inset-top));
-  padding-bottom: max(14px, env(safe-area-inset-bottom));
-  background: var(--panel);
-  border-right: 1px solid var(--border);
-  transform: translateX(-105%);
-  transition: transform .22s ease;
+  position:fixed;
+  inset:0 auto 0 0;
+  width:min(85%,350px);
+  z-index:21;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  padding:15px 12px;
+  padding-top:max(15px,env(safe-area-inset-top));
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+  background:var(--bg);
+  border-right:1px solid var(--border);
+  border-radius:0 28px 28px 0;
+  transform:translateX(-105%);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1);
 }
 
 .sidebar.open {
-  transform: translateX(0);
+  transform:translateX(0);
 }
 
 .sidebar-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 3px;
+  margin-bottom:14px;
 }
 
-.sidebar-top strong {
-  font-size: 23px;
+.sidebar-brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1;
+  min-width:0;
+}
+
+.veya-logo {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  background:var(--panel);
+  color:var(--accent);
+  border-radius:13px;
+  font-size:25px;
+}
+
+.brand-name strong {
+  display:block;
+  font-size:23px;
+  font-weight:650;
+  letter-spacing:-.8px;
+}
+
+.brand-name small {
+  display:block;
+  margin-top:2px;
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.sidebar-top .icon {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:50%;
 }
 
 .sidebar-button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 10px 12px;
-  text-align: left;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 13px;
+  width:100%;
+  min-height:48px;
+  font-size:15px;
+  text-align:left;
+  border-radius:16px;
 }
 
 .sidebar-button:hover {
-  background: var(--hover);
+  background:var(--panel);
+}
+
+.new-chat-button {
+  background:var(--panel);
+  font-weight:600;
+}
+
+.new-chat-button .new-label {
+  flex:1;
 }
 
 .search-box {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid var(--border);
-  padding: 0 12px;
-  border-radius: 14px;
-  margin: 12px 0 20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 13px;
+  margin:13px 0;
+  border-radius:18px;
+  background:var(--panel);
 }
 
 .search-box svg {
-  width: 18px;
-  color: var(--muted);
+  width:19px;
+  color:var(--muted);
 }
 
 .search-box input {
-  width: 100%;
-  min-width: 0;
-  height: 44px;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 16px;
+  width:100%;
+  min-width:0;
+  height:48px;
+  background:transparent;
+  color:var(--text);
+  outline:0;
+  border:0;
+  font-size:16px;
+}
+
+.search-box input::placeholder {
+  color:var(--muted);
+}
+
+.archive-count {
+  margin-left:auto;
+  color:var(--muted);
+  font-size:12px;
 }
 
 .history-title {
-  margin: 0 12px 8px;
-  font-size: 12px;
-  color: var(--muted);
+  font-size:12px;
+  color:var(--muted);
+  padding:18px 12px 9px;
 }
 
 .history {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  touch-action:pan-y;
+  overscroll-behavior:contain;
 }
 
-.history button {
-  width: 100%;
-  display: block;
-  padding: 12px;
-  text-align: left;
-  font-size: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.history-group {
+  padding:12px 12px 6px;
+  color:var(--muted);
+  font-size:11px;
 }
 
-.history button.active,
-.history button:hover {
-  background: var(--hover);
+.chat-row {
+  display:flex;
+  align-items:center;
+  min-height:48px;
+  border-radius:15px;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+
+.chat-row.active {
+  background:var(--panel);
+}
+
+.chat-row:hover {
+  background:var(--panel);
+}
+
+.chat-title {
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 12px;
+  font-size:14px;
+  text-align:left;
+  touch-action:pan-y;
+}
+
+.chat-title span {
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.chat-title svg {
+  width:16px;
+  height:16px;
+  color:var(--muted);
+}
+
+.chat-more {
+  width:44px;
+  height:44px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+}
+
+.chat-more svg {
+  width:19px;
 }
 
 .empty {
-  padding: 12px;
-  color: var(--muted);
-  font-size: 13px;
+  color:var(--muted);
+  padding:14px 12px;
+  font-size:13px;
+  line-height:1.5;
 }
 
-.settings {
-  border-top: 1px solid var(--border);
-  padding-top: 10px;
+/* PROFILE AND SETTINGS */
+
+.sidebar-bottom {
+  flex-shrink:0;
+  padding-top:10px;
+  margin-top:8px;
+  border-top:1px solid var(--border);
 }
 
-.version {
-  padding: 12px;
-  font-size: 11px;
-  color: var(--muted);
+.profile {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:8px 3px;
 }
 
-/* NOTICE */
+.profile-avatar {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:50%;
+  background:var(--panel);
+  color:var(--accent);
+  font-weight:600;
+  font-size:17px;
+  overflow:hidden;
+}
+
+.profile-info {
+  flex:1;
+  min-width:0;
+}
+
+.profile-info strong {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:14px;
+  font-weight:600;
+}
+
+.profile-info small {
+  display:block;
+  margin-top:4px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.settings-button {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:50%;
+}
+
+.settings-button svg {
+  width:22px;
+  height:22px;
+}
+
+.settings-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  margin-top:5px;
+  width:100%;
+  font-size:14px;
+  text-align:left;
+  color:var(--muted);
+}
+
+/* GLASS POPUP MENU */
+
+.menu-overlay {
+  position:fixed;
+  inset:0;
+  z-index:30;
+}
+
+.popover {
+  position:fixed;
+  z-index:31;
+  width:min(285px,calc(100vw - 24px));
+  max-height:75dvh;
+  overflow-y:auto;
+  padding:9px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(28px) saturate(140%);
+  backdrop-filter:blur(28px) saturate(140%);
+  border:1px solid var(--border);
+  border-radius:30px;
+  box-shadow:0 15px 40px #0005;
+  animation:menuAppear .18s ease;
+}
+
+.menu-item {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:64px;
+  width:100%;
+  padding:8px 12px;
+  text-align:left;
+  font-size:17px;
+  border-radius:19px;
+}
+
+.menu-item:hover {
+  background:var(--hover);
+}
+
+.menu-icon {
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:50%;
+  background:var(--hover);
+}
+
+.menu-label {
+  flex:1;
+  min-width:0;
+}
+
+.menu-label small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.menu-check {
+  width:20px;
+  color:var(--text);
+  font-size:20px;
+}
+
+/* =====================================
+   SETTINGS WINDOW
+   ===================================== */
+
+dialog {
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:28px;
+  width:min(94%,420px);
+  max-height:86dvh;
+  padding:16px;
+  overflow-y:auto;
+  box-shadow:0 15px 50px #0005;
+}
+
+dialog::backdrop {
+  background:#0009;
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+}
+
+.settings-dialog,
+.context-dialog {
+  position:fixed;
+  inset:auto 0 max(12px,env(safe-area-inset-bottom));
+  margin:auto;
+}
+
+dialog[open] {
+  animation:menuAppear .2s ease;
+}
+
+.dialog-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.dialog-header h2 {
+  margin:0;
+  font-size:22px;
+  font-weight:650;
+  letter-spacing:-.5px;
+}
+
+.dialog-header .icon {
+  background:var(--hover);
+  border-radius:50%;
+}
+
+.settings-section {
+  margin:20px 10px 7px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:500;
+}
+
+.settings-card {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:4px;
+}
+
+.setting-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  min-height:54px;
+  padding:10px 12px;
+  text-align:left;
+  border-radius:15px;
+  font-size:15px;
+}
+
+.setting-row:hover {
+  background:var(--hover);
+}
+
+.setting-row span {
+  flex:1;
+  min-width:0;
+}
+
+.setting-row small {
+  color:var(--muted);
+  font-size:12px;
+  text-align:right;
+}
+
+.setting-row.danger {
+  color:var(--danger);
+}
+
+.settings-footer {
+  text-align:center;
+  padding:20px 6px 5px;
+}
+
+.settings-footer .mark {
+  color:var(--accent);
+  font-size:28px;
+}
+
+.settings-footer strong {
+  display:block;
+  margin:5px 0;
+  font-size:15px;
+}
+
+.settings-footer small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+.theme-options {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  padding:8px;
+}
+
+.theme-option {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:10px 4px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.theme-option.selected {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.theme-preview {
+  width:100%;
+  height:64px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:7px;
+}
+
+.theme-preview.dark {
+  background:#080808;
+}
+
+.theme-preview.light {
+  background:#ffffff;
+}
+
+.theme-preview.auto {
+  background:linear-gradient(110deg,#111 50%,#fff 50%);
+}
+
+.theme-line {
+  width:70%;
+  height:5px;
+  margin-bottom:7px;
+  background:#888;
+  border-radius:4px;
+}
+
+.theme-line.short {
+  width:40%;
+}
+
+.font-controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px;
+  gap:10px;
+}
+
+.font-controls button {
+  width:48px;
+  height:48px;
+  border-radius:15px;
+  background:var(--hover);
+  font-size:20px;
+}
+
+.font-example {
+  flex:1;
+  text-align:center;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+
+.font-example small {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* CHAT CONTEXT MENU */
+
+.context-preview {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:23px;
+  padding:16px;
+  max-height:35dvh;
+  overflow-y:auto;
+  margin-bottom:12px;
+}
+
+.context-preview strong {
+  display:block;
+  font-size:14px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+  margin-bottom:15px;
+}
+
+.preview-message {
+  font-size:14px;
+  line-height:1.6;
+  margin:10px 0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.preview-message.user {
+  width:fit-content;
+  max-width:90%;
+  margin-left:auto;
+  padding:10px 13px;
+  border-radius:18px;
+  background:var(--bubble);
+}
+
+.context-actions {
+  border:1px solid var(--border);
+  background:var(--glass);
+  border-radius:22px;
+  padding:5px;
+}
+
+/* FORMS */
+
+.form-dialog h2 {
+  font-size:21px;
+  margin:0 0 12px;
+}
+
+.description {
+  font-size:13px;
+  line-height:1.6;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.form-dialog label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin:12px 0 6px;
+}
+
+.form-input {
+  min-height:48px;
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:16px;
+}
+
+.dialog-actions {
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+}
+
+.dialog-actions button {
+  flex:1;
+  min-height:46px;
+  background:var(--hover);
+  border-radius:14px;
+}
+
+.dialog-actions .primary {
+  background:var(--button);
+  color:var(--button-text);
+  font-weight:600;
+}
 
 .notice {
-  position: fixed;
-  z-index: 50;
-  left: 50%;
-  bottom: 145px;
-  transform: translateX(-50%);
-  max-width: 90%;
-  width: max-content;
-  padding: 14px 18px;
-  border-radius: 15px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  text-align: center;
-}
-
-@keyframes popupOpen {
-  from {
-    opacity: 0;
-    transform: scale(.94) translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  position:fixed;
+  bottom:145px;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:90%;
+  z-index:100;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:14px 18px;
+  font-size:13px;
+  text-align:center;
 }
 
 @keyframes pulse {
-  from { opacity: .2; }
-  to { opacity: 1; }
+  from {opacity:.25}
+  to {opacity:1}
 }
 
-@media (max-width: 360px) {
-  .mode-chip {
-    padding: 0 5px;
-  }
-
-  .toolbar {
-    gap: 0;
-  }
-
-  .brand small {
-    display: none;
-  }
+@keyframes menuAppear {
+  from {opacity:0;transform:translateY(7px) scale(.97)}
+  to {opacity:1;transform:none}
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+@media(max-width:360px) {
+  .brand small {display:none}
+  .mode-tag {padding:0 5px}
+  .toolbar {gap:0}
+  .brand-name small {display:none}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
   }
 }
 
@@ -759,454 +1172,480 @@ textarea::placeholder {
 
 <body>
 
-<!-- SVG ICONS -->
-
-<svg xmlns="http://www.w3.org/2000/svg"
-style="position:absolute;width:0;height:0"
-aria-hidden="true">
-
-<symbol id="i-menu" viewBox="0 0 24 24">
-  <path d="M4 8h16M4 15h10"/>
-</symbol>
-
-<symbol id="i-edit" viewBox="0 0 24 24">
-  <path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8"/>
-  <path d="m11 13 2-5 6-6 3 3-6 6-5 2Z"/>
-</symbol>
-
-<symbol id="i-plus" viewBox="0 0 24 24">
-  <path d="M12 5v14M5 12h14"/>
-</symbol>
-
-<symbol id="i-arrow" viewBox="0 0 24 24">
-  <path d="M12 19V5M5 12l7-7 7 7"/>
-</symbol>
-
-<symbol id="i-down" viewBox="0 0 24 24">
-  <path d="m6 9 6 6 6-6"/>
-</symbol>
-
-<symbol id="i-camera" viewBox="0 0 24 24">
-  <path d="M3 6h4l2-3h6l2 3h4v15H3Z"/>
-  <circle cx="12" cy="13" r="4"/>
-</symbol>
-
-<symbol id="i-photo" viewBox="0 0 24 24">
-  <rect x="3" y="3" width="18" height="18" rx="4"/>
-  <circle cx="8" cy="8" r="2"/>
-  <path d="m3 18 6-6 4 4 4-6 4 5"/>
-</symbol>
-
-<symbol id="i-file" viewBox="0 0 24 24">
-  <path d="M8 12v6a4 4 0 0 0 8 0V6a4 4 0 0 0-8 0v10a2 2 0 0 0 4 0V7"/>
-</symbol>
-
-<symbol id="i-plugins" viewBox="0 0 24 24">
-  <path d="M7 3v5M12 3v5M4 8h11v3a5 5 0 0 1-5 5H9v3a2 2 0 0 0 2 2h6"/>
-  <path d="M18 14v7M15 17h6"/>
-</symbol>
-
-<symbol id="i-think" viewBox="0 0 24 24">
-  <path d="M5 19a9 9 0 1 1 14 0M12 12l5-5"/>
-  <circle cx="12" cy="12" r="2"/>
-  <path d="M5 12h2M12 5v2M18 12h2"/>
-</symbol>
-
-<symbol id="i-globe" viewBox="0 0 24 24">
-  <circle cx="12" cy="12" r="9"/>
-  <ellipse cx="12" cy="12" rx="4" ry="9"/>
-  <path d="M3 12h18"/>
-</symbol>
-
-<symbol id="i-mic" viewBox="0 0 24 24">
-  <rect x="9" y="2" width="6" height="13" rx="3"/>
-  <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/>
-</symbol>
-
-<symbol id="i-copy" viewBox="0 0 24 24">
-  <rect x="8" y="8" width="13" height="13" rx="3"/>
-  <path d="M16 8V3H3v13h5"/>
-</symbol>
-
-<symbol id="i-audio" viewBox="0 0 24 24">
-  <path d="M3 9h4l5-5v16l-5-5H3Z"/>
-  <path d="M16 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/>
-</symbol>
-
-<symbol id="i-share" viewBox="0 0 24 24">
-  <path d="M12 16V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/>
-</symbol>
-
-<symbol id="i-search" viewBox="0 0 24 24">
-  <circle cx="10" cy="10" r="6"/>
-  <path d="m15 15 5 5"/>
-</symbol>
-
-<symbol id="i-sun" viewBox="0 0 24 24">
-  <circle cx="12" cy="12" r="5"/>
-  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>
-</symbol>
-
-<symbol id="i-trash" viewBox="0 0 24 24">
-  <path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>
-</symbol>
-
-<symbol id="i-bolt" viewBox="0 0 24 24">
-  <path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/>
-</symbol>
-
-<symbol id="i-star" viewBox="0 0 24 24">
-  <path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
-</symbol>
-
-</svg>
-
 <div class="app" id="app">
 
 <header>
 
-  <button class="icon header-button"
-    id="menuButton"
-    aria-label="Меню">
-    <svg><use href="#i-menu"/></svg>
-  </button>
+<button class="icon header-icon"
+id="menuButton" aria-label="Меню"></button>
 
-  <button class="brand" id="modelButton"
-    aria-label="Режим интеллекта">
-    Вея
-    <small id="headerMode">Быстрый</small>
-    <svg><use href="#i-down"/></svg>
-  </button>
+<button class="brand" id="modelButton"
+aria-label="Выбор режима">
+  Вея
+  <small id="headerMode">Быстрый</small>
+  <span>⌄</span>
+</button>
 
-  <button class="icon header-button"
-    id="newButton"
-    aria-label="Новый чат">
-    <svg><use href="#i-edit"/></svg>
-  </button>
+<button class="icon header-icon"
+id="newButton" aria-label="Новый чат"></button>
 
 </header>
 
 <main class="chat" id="chat"
-  aria-live="polite"></main>
+aria-live="polite"></main>
 
 <footer>
 
-<div class="composer-wrap">
+<div class="composer">
 
-  <div class="composer">
+  <div class="attachment" id="attachment" hidden>
 
-    <div class="attachment" id="attachment" hidden>
+    <img id="preview" alt="Вложение" hidden>
 
-      <img id="preview" alt="Фотография" hidden>
+    <span id="attachmentName"></span>
 
-      <div class="attachment-icon"
-        id="fileIcon" hidden>
-        <svg><use href="#i-file"/></svg>
-      </div>
-
-      <span id="attachmentName"></span>
-
-      <button class="icon" id="removeAttachment"
-        aria-label="Удалить вложение">✕</button>
-
-    </div>
-
-    <textarea id="input"
-      rows="1"
-      maxlength="8000"
-      aria-label="Сообщение Вее"
-      placeholder="Спроси Вею"></textarea>
-
-    <div class="toolbar">
-
-      <button class="tool plus-button"
-        id="attachButton"
-        aria-label="Добавить"
-        aria-expanded="false">
-        <svg><use href="#i-plus"/></svg>
-      </button>
-
-      <button class="mode-chip"
-        id="activeModeChip" hidden>
-        <svg id="chipIcon">
-          <use href="#i-think"/>
-        </svg>
-        <span id="chipText">Думай усерднее</span>
-      </button>
-
-      <div class="spacer"></div>
-
-      <button class="tool" id="micButton"
-        aria-label="Голосовой ввод">
-        <svg><use href="#i-mic"/></svg>
-      </button>
-
-      <button class="send" id="send"
-        aria-label="Отправить">
-        <svg><use href="#i-arrow"/></svg>
-      </button>
-
-    </div>
+    <button class="icon" id="removeAttachment"
+    aria-label="Удалить вложение">×</button>
 
   </div>
 
-  <p class="disclaimer">
-    Вея может ошибаться. Проверяйте важную информацию.
-  </p>
+  <textarea id="input" rows="1"
+  maxlength="8000"
+  aria-label="Сообщение Вее"
+  placeholder="Спроси Вею"></textarea>
+
+  <div class="toolbar">
+
+    <button class="tool" id="attachButton"
+    aria-label="Добавить"
+    aria-expanded="false"></button>
+
+    <button class="mode-tag" id="modeTag" hidden>
+      <span id="modeTagIcon"></span>
+      <span id="modeTagText"></span>
+    </button>
+
+    <div class="spacer"></div>
+
+    <button class="tool" id="micButton"
+    aria-label="Микрофон"></button>
+
+    <button class="send" id="send"
+    aria-label="Отправить"></button>
+
+  </div>
 
 </div>
+
+<p class="disclaimer">
+Вея может ошибаться. Проверяйте важную информацию.
+</p>
 
 </footer>
 
 </div>
-
-<!-- =====================================
-     PLUS POPUP MENU
-     ===================================== -->
-
-<div class="popup-backdrop"
-id="popupBackdrop" hidden></div>
-
-<section class="plus-menu" id="plusMenu"
-aria-label="Добавить и выбрать инструменты" hidden>
-
-  <button class="menu-row" id="cameraButton">
-
-    <span class="menu-icon">
-      <svg><use href="#i-camera"/></svg>
-    </span>
-
-    <span class="menu-label">Камера</span>
-
-  </button>
-
-  <button class="menu-row" id="photoButton">
-
-    <span class="menu-icon">
-      <svg><use href="#i-photo"/></svg>
-    </span>
-
-    <span class="menu-label">Фото</span>
-
-  </button>
-
-  <button class="menu-row" id="fileButton">
-
-    <span class="menu-icon">
-      <svg><use href="#i-file"/></svg>
-    </span>
-
-    <span class="menu-label">Файлы</span>
-
-  </button>
-
-  <button class="menu-row" id="pluginsButton">
-
-    <span class="menu-icon">
-      <svg><use href="#i-plugins"/></svg>
-    </span>
-
-    <span class="menu-label">Плагины</span>
-
-    <svg style="width:15px;height:15px">
-      <path d="m9 6 6 6-6 6"/>
-    </svg>
-
-  </button>
-
-  <button class="menu-row" id="thinkButton"
-    aria-pressed="false">
-
-    <span class="menu-icon">
-      <svg><use href="#i-think"/></svg>
-    </span>
-
-    <span class="menu-label">
-      Думай усерднее
-    </span>
-
-    <span class="menu-check"
-      id="thinkCheck"></span>
-
-  </button>
-
-</section>
-
-<!-- PLUGINS MENU -->
-
-<section class="plus-menu" id="pluginsMenu"
-aria-label="Инструменты Веи" hidden>
-
-  <div class="menu-heading">
-    Инструменты Веи
-  </div>
-
-  <button class="menu-row" data-mode="search">
-
-    <span class="menu-icon">
-      <svg><use href="#i-globe"/></svg>
-    </span>
-
-    <span class="menu-label">
-      Поиск в интернете
-    </span>
-
-    <span class="menu-check"
-      data-check="search"></span>
-
-  </button>
-
-  <button class="menu-row" data-mode="deep">
-
-    <span class="menu-icon">
-      <svg><use href="#i-think"/></svg>
-    </span>
-
-    <span class="menu-label">
-      Глубокий анализ
-    </span>
-
-    <span class="menu-check"
-      data-check="deep"></span>
-
-  </button>
-
-  <button class="menu-row" data-mode="fast">
-
-    <span class="menu-icon">
-      <svg><use href="#i-bolt"/></svg>
-    </span>
-
-    <span class="menu-label">
-      Быстрый ответ
-    </span>
-
-    <span class="menu-check"
-      data-check="fast"></span>
-
-  </button>
-
-  <div class="menu-divider"></div>
-
-  <button class="menu-row" id="backToPlus">
-    <span class="menu-label">← Назад</span>
-  </button>
-
-</section>
 
 <!-- SIDEBAR -->
 
 <div class="overlay" id="overlay" hidden></div>
 
 <aside class="sidebar" id="sidebar"
-aria-label="История чатов" inert>
+aria-label="История и настройки" inert>
 
-  <div class="sidebar-top">
+<div class="sidebar-top">
 
-    <strong>Вея</strong>
+  <div class="sidebar-brand">
 
-    <button class="icon" id="closeMenu"
-      aria-label="Закрыть">✕</button>
+    <div class="veya-logo">✦</div>
 
-  </div>
-
-  <button class="sidebar-button" id="sidebarNew">
-    <svg><use href="#i-edit"/></svg>
-    Новый чат
-  </button>
-
-  <div class="search-box">
-
-    <svg><use href="#i-search"/></svg>
-
-    <input id="historySearch"
-      aria-label="Поиск чатов"
-      placeholder="Поиск">
-
-  </div>
-
-  <div class="history-title">Твои чаты</div>
-
-  <div class="history" id="history"></div>
-
-  <div class="settings">
-
-    <button class="sidebar-button" id="themeButton">
-      <svg><use href="#i-sun"/></svg>
-      Сменить тему
-    </button>
-
-    <button class="sidebar-button" id="clearButton">
-      <svg><use href="#i-trash"/></svg>
-      Очистить историю
-    </button>
-
-    <div class="version">
-      VEYA AI · Minimal 3.1
+    <div class="brand-name">
+      <strong>Вея</strong>
+      <small>VEYA AI</small>
     </div>
 
   </div>
 
+  <button class="icon" id="searchButton"
+  aria-label="Поиск"></button>
+
+  <button class="icon" id="closeMenu"
+  aria-label="Закрыть">×</button>
+
+</div>
+
+<button class="sidebar-button new-chat-button"
+id="sidebarNew">
+
+  <span id="newIcon"></span>
+
+  <span class="new-label">Новый чат</span>
+
+  <span>+</span>
+
+</button>
+
+<div class="search-box">
+
+  <span id="searchIcon"></span>
+
+  <input id="historySearch"
+  aria-label="Поиск по чатам"
+  placeholder="Найти чат">
+
+</div>
+
+<button class="sidebar-button"
+id="archiveButton" aria-pressed="false">
+
+  <span id="archiveIcon"></span>
+
+  <span id="archiveLabel">Архив</span>
+
+  <span class="archive-count"
+  id="archiveCount">0</span>
+
+</button>
+
+<div class="history-title" id="historyTitle">
+  Твои чаты
+</div>
+
+<div class="history" id="history"></div>
+
+<div class="sidebar-bottom">
+
+  <div class="profile">
+
+    <div class="profile-avatar"
+    id="profileAvatar">В</div>
+
+    <div class="profile-info">
+
+      <strong id="profileName">Твой аккаунт</strong>
+
+      <small>Личное пространство</small>
+
+    </div>
+
+    <button class="icon settings-button"
+    id="settingsButton"
+    aria-label="Настройки"></button>
+
+  </div>
+
+  <button class="settings-link"
+  id="settingsTextButton">
+
+    <span>Настройки</span>
+
+    <span class="spacer"></span>
+
+    <span>›</span>
+
+  </button>
+
+</div>
+
 </aside>
+
+<!-- SETTINGS -->
+
+<dialog class="settings-dialog"
+id="settingsDialog">
+
+<div class="dialog-header">
+
+  <h2>Настройки</h2>
+
+  <button class="icon"
+  id="closeSettings"
+  aria-label="Закрыть настройки">×</button>
+
+</div>
+
+<div class="settings-section">
+  Внешний вид
+</div>
+
+<div class="settings-card">
+
+  <div class="setting-row">
+
+    <span id="themeIcon"></span>
+
+    <span>Оформление</span>
+
+    <small id="themeValue">Тёмная</small>
+
+  </div>
+
+  <div class="theme-options">
+
+    <button class="theme-option"
+    data-theme="dark">
+
+      <div class="theme-preview dark">
+        <div class="theme-line"></div>
+        <div class="theme-line short"></div>
+        <div class="theme-line"></div>
+      </div>
+
+      Тёмная
+
+    </button>
+
+    <button class="theme-option"
+    data-theme="light">
+
+      <div class="theme-preview light">
+        <div class="theme-line"></div>
+        <div class="theme-line short"></div>
+        <div class="theme-line"></div>
+      </div>
+
+      Светлая
+
+    </button>
+
+    <button class="theme-option"
+    data-theme="auto">
+
+      <div class="theme-preview auto">
+        <div class="theme-line"></div>
+        <div class="theme-line short"></div>
+        <div class="theme-line"></div>
+      </div>
+
+      Системная
+
+    </button>
+
+  </div>
+
+</div>
+
+<div class="settings-section">
+  Размер текста
+</div>
+
+<div class="settings-card">
+
+  <div class="font-controls">
+
+    <button id="fontMinus"
+    aria-label="Уменьшить текст">−</button>
+
+    <div class="font-example" id="fontExample">
+
+      Aa
+
+      <small id="fontValue">16 px</small>
+
+    </div>
+
+    <button id="fontPlus"
+    aria-label="Увеличить текст">+</button>
+
+  </div>
+
+</div>
+
+<div class="settings-section">
+  Персонализация
+</div>
+
+<div class="settings-card">
+
+  <button class="setting-row"
+  id="defaultMode">
+
+    <span id="defaultModeIcon"></span>
+
+    <span>Режим интеллекта</span>
+
+    <small id="defaultModeValue">Быстрый</small>
+
+  </button>
+
+  <button class="setting-row"
+  id="hapticButton">
+
+    <span id="hapticIcon"></span>
+
+    <span>Вибрация</span>
+
+    <small id="hapticValue">Включена</small>
+
+  </button>
+
+</div>
+
+<div class="settings-section">
+  Управление данными
+</div>
+
+<div class="settings-card">
+
+  <button class="setting-row"
+  id="settingsArchive">
+
+    <span id="settingsArchiveIcon"></span>
+
+    <span>Архив чатов</span>
+
+    <small>›</small>
+
+  </button>
+
+  <button class="setting-row danger"
+  id="clearButton">
+
+    <span id="clearIcon"></span>
+
+    <span>Очистить историю</span>
+
+  </button>
+
+</div>
+
+<div class="settings-footer">
+
+  <div class="mark">✦</div>
+
+  <strong>VEYA AI</strong>
+
+  <small>
+    Minimal 3.3<br>
+    Твоё пространство интеллекта
+  </small>
+
+</div>
+
+</dialog>
+
+<!-- PLUS MENU -->
+
+<div class="menu-overlay"
+id="menuOverlay" hidden></div>
+
+<section class="popover"
+id="plusMenu"
+aria-label="Добавить" hidden></section>
+
+<section class="popover"
+id="pluginsMenu"
+aria-label="Инструменты" hidden></section>
+
+<section class="popover"
+id="modelMenu"
+aria-label="Режимы" hidden></section>
+
+<!-- CHAT MANAGEMENT -->
+
+<dialog class="context-dialog"
+id="contextDialog"
+aria-label="Управление чатом">
+
+  <div class="context-preview"
+  id="contextPreview"></div>
+
+  <div class="context-actions"
+  id="contextActions"></div>
+
+  <button class="setting-row"
+  id="closeContext">Закрыть</button>
+
+</dialog>
+
+<!-- FORM WINDOW -->
+
+<dialog class="form-dialog"
+id="formDialog">
+
+<form id="formBody">
+
+  <h2 id="formTitle"></h2>
+
+  <p class="description"
+  id="formDescription"></p>
+
+  <label for="formInput"
+  id="formLabel"></label>
+
+  <input class="form-input"
+  id="formInput"
+  autocomplete="off">
+
+  <div class="dialog-actions">
+
+    <button type="button"
+    id="formCancel">Отмена</button>
+
+    <button type="submit"
+    id="formConfirm"
+    class="primary">Готово</button>
+
+  </div>
+
+</form>
+
+</dialog>
 
 <!-- FILE INPUTS -->
 
-<input id="photoInput"
+<input id="photoFile"
 type="file"
+aria-label="Выбрать фото"
 accept="image/jpeg,image/png,image/webp"
 hidden>
 
-<input id="cameraInput"
+<input id="cameraFile"
 type="file"
+aria-label="Сделать фото"
 accept="image/jpeg,image/png,image/webp"
 capture="environment"
 hidden>
 
-<input id="documentInput"
+<input id="documentFile"
 type="file"
-accept=".txt,.md,.csv,.json,.log,.xml,.html,.js,.py,.css,.sql,.yaml,.yml"
+aria-label="Выбрать документ"
+accept=".txt,.md,.csv,.json,.xml,.html,.css,.js,.py,.sql,.log,.yaml,.yml"
 hidden>
 
 <div class="notice" id="notice"
 role="status" hidden></div>
 
-<!-- WELCOME SCREEN -->
-
 <template id="welcomeTemplate">
 
 <section class="welcome">
 
-  <h1>Чем могу помочь?</h1>
+<h1>Чем могу помочь?</h1>
 
-  <div class="quick-actions">
+<div class="quick-actions">
 
-    <button class="quick"
-      data-prompt="Помоги придумать интересную идею">
-      <svg><use href="#i-star"/></svg>
-      Создать идею
-    </button>
+  <button class="quick"
+  data-prompt="Помоги придумать интересную идею">
+    ✧ Создать идею
+  </button>
 
-    <button class="quick"
-      data-prompt="Помоги написать текст">
-      <svg><use href="#i-edit"/></svg>
-      Написать текст
-    </button>
+  <button class="quick"
+  data-prompt="Помоги написать текст">
+    Написать текст
+  </button>
 
-    <button class="quick"
-      data-prompt="Помоги разобраться в сложном вопросе"
-      data-quick-mode="deep">
-      <svg><use href="#i-think"/></svg>
-      Разобраться
-    </button>
+  <button class="quick"
+  data-mode="deep"
+  data-prompt="Помоги разобраться в сложном вопросе">
+    ◇ Разобраться
+  </button>
 
-    <button class="quick"
-      data-prompt="Помоги найти актуальную информацию"
-      data-quick-mode="search">
-      <svg><use href="#i-globe"/></svg>
-      Найти информацию
-    </button>
+  <button class="quick"
+  data-mode="search"
+  data-prompt="Помоги найти актуальную информацию">
+    Найти информацию
+  </button>
 
-  </div>
+</div>
 
 </section>
 
@@ -1214,9 +1653,9 @@ role="status" hidden></div>
 
 <script>
 
-/* =========================================
-   VEYA AI — APPLICATION 3.1
-   ========================================= */
+/* =====================================
+   VEYA AI 3.3 — APPLICATION
+   ===================================== */
 
 const API_URL =
   "https://veya-ai.artykartunov.workers.dev";
@@ -1229,114 +1668,234 @@ const chat = $("chat");
 const input = $("input");
 const send = $("send");
 
-/* TELEGRAM INITIALIZATION */
-
 if (tg?.initData) {
-
   document.body.classList.add("telegram");
-
   tg.ready();
   tg.expand();
-
 }
 
-/* =========================================
-   DISABLE PINCH ZOOM
-   ========================================= */
+/* DISABLE PINCH ZOOM */
 
-function preventZoom(event) {
+["gesturestart","gesturechange","gestureend"]
+.forEach(name => {
 
-  if (event.cancelable) {
+  document.addEventListener(name,event => {
+
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+
+  },{passive:false});
+
+});
+
+document.addEventListener("touchmove",event => {
+
+  if (event.touches.length > 1 &&
+      event.cancelable) {
     event.preventDefault();
   }
 
+},{passive:false});
+
+document.addEventListener("wheel",event => {
+
+  if (event.ctrlKey && event.cancelable) {
+    event.preventDefault();
+  }
+
+},{passive:false});
+
+/* ICON LIBRARY */
+
+const icons = {
+
+menu:
+'<path d="M4 8h16M4 15h10"/>',
+
+edit:
+'<path d="M13 4H5v16h15v-8M11 13l2-5 6-6 3 3-6 6-5 2Z"/>',
+
+plus:
+'<path d="M12 5v14M5 12h14"/>',
+
+arrow:
+'<path d="M12 19V5M5 12l7-7 7 7"/>',
+
+search:
+'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+
+more:
+'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+
+settings:
+'<circle cx="12" cy="12" r="3"/><path d="m9 3 6 0 1 3 3 1 2 4-2 2v2l2 2-2 4-3-1-1 2H9l-1-2-3 1-2-4 2-2v-2l-2-2 2-4 3-1Z"/>',
+
+pin:
+'<path d="m15 3 6 6-4 2-3 3v4l-2 2-8-8 2-2h4l3-3ZM8 16l-5 5"/>',
+
+rename:
+'<path d="m4 20 5-1L21 7l-5-5L4 14Z"/>',
+
+lock:
+'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+
+unlock:
+'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8-1M12 14v3"/>',
+
+archive:
+'<rect x="3" y="3" width="18" height="5" rx="2"/><path d="M5 8v13h14V8M10 12h4"/>',
+
+trash:
+'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>',
+
+camera:
+'<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/>',
+
+photo:
+'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="2"/><path d="m3 18 6-6 4 4 4-6 4 5"/>',
+
+file:
+'<path d="M8 6v11a4 4 0 0 0 8 0V5a3 3 0 0 0-6 0v11a1 1 0 0 0 2 0V7"/>',
+
+plugins:
+'<path d="M7 3v5M12 3v5M4 8h11v3a5 5 0 0 1-5 5H9v3a2 2 0 0 0 2 2h6M18 14v7M15 17h6"/>',
+
+think:
+'<path d="M4 19a10 10 0 1 1 16 0"/><circle cx="12" cy="13" r="2"/><path d="m13 12 5-5"/>',
+
+web:
+'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+
+fast:
+'<path d="m13 2-9 12h7l-1 8 10-13h-7Z"/>',
+
+mic:
+'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/>',
+
+copy:
+'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V3H3v13h5"/>',
+
+audio:
+'<path d="M3 9h4l5-5v16l-5-5H3ZM16 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/>',
+
+share:
+'<path d="M12 16V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/>',
+
+theme:
+'<circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+
+vibration:
+'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 6v12M2 9v6M20 6v12M22 9v6"/>'
+
+};
+
+function svg(name) {
+
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+
+    (icons[name] || "")+
+    '</svg>';
 }
 
-document.addEventListener(
-  "gesturestart",
-  preventZoom,
-  { passive: false }
-);
+const iconTargets = {
 
-document.addEventListener(
-  "gesturechange",
-  preventZoom,
-  { passive: false }
-);
+  menuButton:"menu",
+  newButton:"edit",
+  attachButton:"plus",
+  micButton:"mic",
+  send:"arrow",
+  newIcon:"edit",
+  searchButton:"search",
+  searchIcon:"search",
+  archiveIcon:"archive",
+  settingsButton:"settings",
+  themeIcon:"theme",
+  defaultModeIcon:"think",
+  hapticIcon:"vibration",
+  settingsArchiveIcon:"archive",
+  clearIcon:"trash"
 
-document.addEventListener(
-  "gestureend",
-  preventZoom,
-  { passive: false }
-);
+};
 
-document.addEventListener(
-  "touchmove",
-  event => {
+Object.entries(iconTargets)
+.forEach(([id,name]) => {
 
-    if (event.touches.length > 1) {
-      preventZoom(event);
-    }
+  $(id).innerHTML = svg(name);
 
-  },
-  { passive: false }
-);
+});
 
-document.addEventListener(
-  "wheel",
-  event => {
-
-    if (event.ctrlKey) {
-      preventZoom(event);
-    }
-
-  },
-  { passive: false }
-);
-
-/* =========================================
-   STORAGE AND VARIABLES
-   ========================================= */
+/* STORAGE */
 
 const userId =
   tg?.initDataUnsafe?.user?.id || "browser";
 
-const storageKey =
-  "veya_chats_v2_" + userId;
-
-const oldStorageKey =
-  "veya_chats_v1_" + userId;
-
-const modeKey =
-  "veya_mode_" + userId;
+const storageKey = "veya_chats_v2_"+userId;
+const oldStorageKey = "veya_chats_v1_"+userId;
+const modeKey = "veya_mode_"+userId;
 
 const modes = {
-  fast: "Быстрый",
-  deep: "Глубокий",
-  search: "Поиск"
-};
 
-const hasMode = mode =>
-  Object.prototype.hasOwnProperty.call(modes, mode);
+  fast:"Быстрый",
+  deep:"Глубокий",
+  search:"Поиск"
+
+};
 
 let chats = [];
 let activeId = null;
 let currentMode = "fast";
-
+let archiveView = false;
 let pending = false;
-let readingAttachment = false;
-
-let photo = null;
-let documentAttachment = null;
-let attachmentVersion = 0;
-
-let noticeTimer;
+let managing = false;
+let attachment = null;
+let readingFile = false;
+let fileVersion = 0;
 let recognition = null;
+let noticeTimer;
+let openedMenu = null;
+let menuAnchor = null;
+let fontSize = 16;
+let themeMode = "dark";
+let hapticEnabled = true;
+let unlocked = null;
+let relockRequested = false;
+let storageBroken = false;
 
-let activePopup = null;
-let popupAnchor = null;
+function busy() {
+  return pending || managing;
+}
 
-/* HISTORY */
+function getLocal(key,fallback) {
+
+  try {
+    return localStorage.getItem(key) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function setLocal(key,value) {
+
+  try {
+    localStorage.setItem(key,value);
+  } catch {}
+}
+
+function cleanMessages(messages) {
+
+  return messages.filter(m =>
+
+    m &&
+    ["user","assistant"].includes(m.role)
+
+  ).map(m => ({
+
+    role:m.role,
+
+    content:String(m.content || "")
+
+  }));
+}
 
 try {
 
@@ -1347,59 +1906,150 @@ try {
 
   const saved = JSON.parse(raw);
 
-  if (Array.isArray(saved)) {
-
-    chats = saved.filter(item =>
-
-      item &&
-      typeof item.id === "string" &&
-      typeof item.title === "string" &&
-      Array.isArray(item.messages)
-
-    );
-
+  if (!Array.isArray(saved)) {
+    throw new Error("Invalid storage");
   }
 
-  const savedMode =
-    localStorage.getItem(modeKey);
+  chats = saved.filter(c =>
 
-  if (hasMode(savedMode)) {
-    currentMode = savedMode;
-  }
+    c &&
+    typeof c.id === "string" &&
+    typeof c.title === "string" &&
+    Array.isArray(c.messages)
+
+  ).map(c => ({
+
+    id:c.id,
+
+    title:(c.vault || c.locked)
+      ? "Заблокированный чат"
+      : c.title,
+
+    messages:(c.vault || c.locked)
+      ? []
+      : cleanMessages(c.messages),
+
+    pinned:!!c.pinned,
+
+    archived:!!c.archived,
+
+    vault:c.vault || null,
+
+    locked:c.locked || null
+
+  }));
 
 } catch {
-  chats = [];
+
+  storageBroken = true;
+
 }
+
+const savedMode = getLocal(modeKey,"fast");
+
+if (Object.hasOwn(modes,savedMode)) {
+  currentMode = savedMode;
+}
+
+const savedFont = Number(
+  getLocal("veya_font","16")
+);
+
+if ([16,18,20,24,32].includes(savedFont)) {
+  fontSize = savedFont;
+}
+
+const savedTheme = getLocal(
+  "veya_theme","dark"
+);
+
+if (["dark","light","auto"].includes(savedTheme)) {
+  themeMode = savedTheme;
+}
+
+hapticEnabled =
+  getLocal("veya_haptic","true") !== "false";
+
+function isLocked(item) {
+
+  return Boolean(item.vault || item.locked);
+
+}
+
+/* SAVE HISTORY */
 
 function save() {
 
+  if (storageBroken) {
+
+    notify("История недоступна. Старые данные не перезаписаны.");
+
+    return false;
+  }
+
   try {
 
-    const clean = chats.map(item => ({
+    const records = chats.map(item => ({
 
-      id: item.id,
-      title: item.title,
+      id:item.id,
 
-      messages: item.messages.map(message => ({
+      title:isLocked(item)
+        ? "Заблокированный чат"
+        : item.title,
 
-        role: message.role,
-        content: message.content
+      messages:isLocked(item)
+        ? []
+        : cleanMessages(item.messages),
 
-      }))
+      pinned:!!item.pinned,
+
+      archived:!!item.archived,
+
+      vault:item.vault || null,
+
+      locked:item.locked || null
 
     }));
 
     localStorage.setItem(
       storageKey,
-      JSON.stringify(clean)
+      JSON.stringify(records)
     );
+
+    return true;
 
   } catch {
 
     notify("Не удалось сохранить историю.");
 
+    return false;
   }
+}
 
+function removeLegacy(id) {
+
+  try {
+
+    const raw = localStorage.getItem(oldStorageKey);
+
+    if (!raw) return true;
+
+    const records = JSON.parse(raw);
+
+    if (!Array.isArray(records)) return false;
+
+    localStorage.setItem(
+      oldStorageKey,
+      JSON.stringify(
+        records.filter(c => c?.id !== id)
+      )
+    );
+
+    return true;
+
+  } catch {
+    return false;
+  }
 }
 
 /* NOTIFICATIONS */
@@ -1409,221 +2059,573 @@ function notify(text) {
   clearTimeout(noticeTimer);
 
   $("notice").textContent = text;
+
   $("notice").hidden = false;
 
   noticeTimer = setTimeout(() => {
 
     $("notice").hidden = true;
 
-  }, 4000);
-
+  },4500);
 }
 
 function haptic() {
+
+  if (!hapticEnabled) return;
 
   try {
 
     tg?.HapticFeedback?.impactOccurred("light");
 
   } catch {}
-
 }
 
-/* =========================================
-   POPUP POSITIONING
-   ========================================= */
+/* TELEGRAM PROFILE */
 
-function positionPopup() {
+const profile = tg?.initDataUnsafe?.user;
 
-  if (!activePopup || !popupAnchor) return;
+if (profile) {
 
-  const menu = $(activePopup);
-  const rect = popupAnchor.getBoundingClientRect();
+  const name = [
 
-  const viewport = window.visualViewport;
+    profile.first_name,
+    profile.last_name
 
-  const top = viewport?.offsetTop || 0;
-  const left = viewport?.offsetLeft || 0;
-  const width = viewport?.width || window.innerWidth;
-  const height = viewport?.height || window.innerHeight;
+  ].filter(Boolean).join(" ").trim();
 
-  const bottom = top + height;
+  if (name) {
 
-  const isHeader =
-    popupAnchor.id === "modelButton";
+    $("profileName").textContent = name;
 
-  const available = isHeader
+    $("profileAvatar").textContent =
+      Array.from(name)[0].toUpperCase();
 
-    ? bottom - rect.bottom - 20
-
-    : rect.top - top - 20;
-
-  menu.style.maxHeight =
-    Math.max(100, available) + "px";
-
-  const menuWidth = menu.offsetWidth;
-  const menuHeight = menu.offsetHeight;
-
-  const targetLeft = Math.min(
-
-    Math.max(left + 12, rect.left),
-
-    left + width - menuWidth - 12
-
-  );
-
-  menu.style.left =
-    Math.max(left + 8, targetLeft) + "px";
-
-  const targetTop = isHeader
-
-    ? rect.bottom + 8
-
-    : rect.top - menuHeight - 10;
-
-  menu.style.top = Math.max(
-
-    top + 8,
-
-    Math.min(targetTop, bottom - menuHeight - 8)
-
-  ) + "px";
-
+  }
 }
 
-function openPopup(id, anchor) {
+/* DIALOG SYSTEM */
 
-  if (pending) return;
+function askDialog(options) {
 
-  input.blur();
+  const dialog = $("formDialog");
 
-  $("plusMenu").hidden = id !== "plusMenu";
-  $("pluginsMenu").hidden = id !== "pluginsMenu";
+  const field = $("formInput");
 
-  $("popupBackdrop").hidden = false;
+  const hasField = Boolean(options.type);
 
-  activePopup = id;
-  popupAnchor = anchor;
+  $("formTitle").textContent =
+    options.title;
 
-  $("attachButton").setAttribute(
-    "aria-expanded",
-    "true"
-  );
+  $("formDescription").textContent =
+    options.description || "";
 
-  $("app").inert = true;
+  $("formConfirm").textContent =
+    options.confirm || "Готово";
 
-  positionPopup();
+  $("formLabel").hidden = !hasField;
 
-  requestAnimationFrame(positionPopup);
+  $("formLabel").textContent =
+    options.type === "password"
+      ? "Пароль"
+      : "Название";
 
-  haptic();
+  field.hidden = !hasField;
+  field.disabled = !hasField;
+  field.required = hasField;
+  field.type = options.type || "text";
+  field.value = options.value || "";
 
+  field.minLength = options.min || 0;
+
+  field.maxLength =
+    options.type === "password"
+      ? 256 : 100;
+
+  field.autocomplete =
+    options.type === "password"
+      ? "new-password"
+      : "off";
+
+  return new Promise(resolve => {
+
+    let result = null;
+
+    $("formBody").onsubmit = event => {
+
+      event.preventDefault();
+
+      if (hasField && !field.value.trim()) {
+        return;
+      }
+
+      result = hasField
+        ? field.value : true;
+
+      dialog.close();
+
+    };
+
+    $("formCancel").onclick = () =>
+      dialog.close();
+
+    dialog.addEventListener("close",() => {
+
+      field.value = "";
+
+      resolve(result);
+
+    },{once:true});
+
+    dialog.showModal();
+
+    if (hasField) field.focus();
+
+  });
 }
 
-function closePopup() {
+/* =====================================
+   LOCAL CHAT ENCRYPTION
+   ===================================== */
 
-  $("plusMenu").hidden = true;
-  $("pluginsMenu").hidden = true;
-  $("popupBackdrop").hidden = true;
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
 
-  activePopup = null;
-  popupAnchor = null;
+function encode64(bytes) {
 
-  $("attachButton").setAttribute(
-    "aria-expanded",
-    "false"
-  );
+  let result = "";
 
-  $("app").inert =
-    $("sidebar").classList.contains("open");
+  for (let i=0;i<bytes.length;i+=8192) {
 
-}
-
-window.addEventListener("resize", positionPopup);
-
-window.visualViewport?.addEventListener(
-  "resize",
-  positionPopup
-);
-
-window.visualViewport?.addEventListener(
-  "scroll",
-  positionPopup
-);
-
-/* =========================================
-   INTELLIGENCE MODES
-   ========================================= */
-
-function setMode(mode) {
-
-  if (!hasMode(mode) || pending) return;
-
-  currentMode = mode;
-
-  $("headerMode").textContent = modes[mode];
-
-  $("thinkCheck").textContent =
-    mode === "deep" ? "✓" : "";
-
-  $("thinkButton").setAttribute(
-    "aria-pressed",
-    String(mode === "deep")
-  );
-
-  $("activeModeChip").hidden =
-    mode === "fast";
-
-  $("chipText").textContent =
-    mode === "deep"
-      ? "Думай усерднее"
-      : "Поиск";
-
-  $("chipIcon")
-    .querySelector("use")
-    .setAttribute(
-      "href",
-      mode === "deep"
-        ? "#i-think"
-        : "#i-globe"
+    result += String.fromCharCode(
+      ...bytes.subarray(i,i+8192)
     );
 
-  document.querySelectorAll("[data-check]")
-    .forEach(element => {
+  }
 
-      element.textContent =
-        element.dataset.check === mode
-          ? "✓"
-          : "";
+  return btoa(result);
+}
 
-    });
+function decode64(value) {
+
+  return Uint8Array.from(
+    atob(value),
+    char => char.charCodeAt(0)
+  );
+
+}
+
+async function deriveKey(password,salt) {
+
+  const material = await crypto.subtle.importKey(
+
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+
+  );
+
+  return crypto.subtle.deriveKey({
+
+    name:"PBKDF2",
+
+    salt,
+
+    iterations:600000,
+
+    hash:"SHA-256"
+
+  },material,{
+
+    name:"AES-GCM",
+
+    length:256
+
+  },false,["encrypt","decrypt"]);
+}
+
+async function encryptChat(item,key,salt) {
+
+  const iv = crypto.getRandomValues(
+    new Uint8Array(12)
+  );
+
+  const data = encoder.encode(
+    JSON.stringify({
+
+      title:item.title,
+
+      messages:cleanMessages(item.messages)
+
+    })
+  );
+
+  const encrypted = await crypto.subtle.encrypt({
+
+    name:"AES-GCM",
+
+    iv,
+
+    additionalData:encoder.encode(item.id)
+
+  },key,data);
+
+  return {
+
+    version:1,
+
+    salt:encode64(salt),
+
+    iv:encode64(iv),
+
+    data:encode64(new Uint8Array(encrypted))
+
+  };
+}
+
+async function decryptChat(item,password) {
+
+  const vault = item.vault || item.locked;
+
+  if (!vault) throw new Error("No vault");
+
+  const salt = decode64(vault.salt);
+
+  const key = await deriveKey(password,salt);
+
+  const options = {
+
+    name:"AES-GCM",
+
+    iv:decode64(vault.iv)
+
+  };
+
+  if (item.vault) {
+
+    options.additionalData =
+      encoder.encode(item.id);
+
+  }
+
+  const plaintext = await crypto.subtle.decrypt(
+
+    options,
+
+    key,
+
+    decode64(vault.data)
+
+  );
+
+  const data = JSON.parse(
+    decoder.decode(plaintext)
+  );
+
+  if (
+
+    typeof data.title !== "string" ||
+
+    !Array.isArray(data.messages)
+
+  ) throw new Error("Invalid chat");
+
+  return {
+
+    key,
+
+    salt,
+
+    title:data.title,
+
+    messages:cleanMessages(data.messages)
+
+  };
+}
+
+async function persistChat(item) {
+
+  const oldVault = item.vault;
+
+  const oldLocked = item.locked;
 
   try {
 
-    localStorage.setItem(modeKey, mode);
+    if (
 
-  } catch {}
+      isLocked(item) &&
 
-  haptic();
+      unlocked?.id === item.id
+
+    ) {
+
+      item.vault = await encryptChat(
+
+        item,
+
+        unlocked.key,
+
+        unlocked.salt
+
+      );
+
+      item.locked = null;
+
+    }
+
+    if (!save()) {
+
+      item.vault = oldVault;
+
+      item.locked = oldLocked;
+
+      return false;
+
+    }
+
+    return true;
+
+  } catch {
+
+    item.vault = oldVault;
+
+    item.locked = oldLocked;
+
+    notify("Не удалось сохранить защищённый чат.");
+
+    return false;
+
+  }
+}
+
+/* CHAT MANAGEMENT */
+
+function currentChat() {
+
+  return chats.find(c => c.id === activeId);
 
 }
 
-/* =========================================
-   SIDEBAR
-   ========================================= */
+function createChat(text) {
+
+  const item = {
+
+    id:crypto.randomUUID(),
+
+    title:(text || "Новый чат").slice(0,50),
+
+    messages:[],
+
+    pinned:false,
+
+    archived:false,
+
+    vault:null,
+
+    locked:null
+
+  };
+
+  chats.unshift(item);
+
+  activeId = item.id;
+
+  return item;
+}
+
+function resetComposer() {
+
+  stopRecognition();
+
+  input.value = "";
+
+  clearAttachment();
+
+  resizeInput();
+
+}
+
+async function relockCurrent() {
+
+  if (!unlocked) return true;
+
+  const item = chats.find(
+    c => c.id === unlocked.id
+  );
+
+  if (item && isLocked(item)) {
+
+    if (!await persistChat(item)) return false;
+
+    item.title = "Заблокированный чат";
+
+    item.messages = [];
+
+  }
+
+  unlocked = null;
+
+  try {
+    window.speechSynthesis?.cancel();
+  } catch {}
+
+  return true;
+}
+
+async function newChat() {
+
+  if (busy()) return;
+
+  managing = true;
+
+  updateControls();
+
+  try {
+
+    if (!await relockCurrent()) return;
+
+    activeId = null;
+
+    archiveView = false;
+
+    resetComposer();
+
+    closePopover();
+
+    closeMenu();
+
+    render();
+
+    haptic();
+
+  } finally {
+
+    managing = false;
+
+    updateControls();
+  }
+}
+
+async function selectChat(item) {
+
+  if (busy()) return;
+
+  managing = true;
+
+  updateControls();
+
+  try {
+
+    if (activeId !== item.id) {
+
+      if (!await relockCurrent()) return;
+
+      activeId = null;
+
+      resetComposer();
+
+      render();
+
+    }
+
+    if (
+
+      isLocked(item) &&
+
+      unlocked?.id !== item.id
+
+    ) {
+
+      const password = await askDialog({
+
+        title:"Заблокированный чат",
+
+        description:
+          "Введи пароль для открытия переписки.",
+
+        type:"password",
+
+        confirm:"Открыть"
+
+      });
+
+      if (password === null) return;
+
+      try {
+
+        const result =
+          await decryptChat(item,password);
+
+        item.title = result.title;
+
+        item.messages = result.messages;
+
+        unlocked = {
+
+          id:item.id,
+
+          key:result.key,
+
+          salt:result.salt
+
+        };
+
+      } catch {
+
+        notify("Неверный пароль или повреждённые данные.");
+
+        return;
+
+      }
+    }
+
+    activeId = item.id;
+
+    resetComposer();
+
+    closeMenu();
+
+    render();
+
+  } finally {
+
+    managing = false;
+
+    updateControls();
+
+    await handleRelock();
+
+  }
+}
+
+/* SIDEBAR */
+
+function syncInert() {
+
+  $("app").inert =
+
+    $("sidebar").classList.contains("open") ||
+
+    Boolean(openedMenu);
+
+}
 
 function openMenu() {
 
-  closePopup();
+  closePopover();
+
+  input.blur();
 
   $("sidebar").inert = false;
 
   $("sidebar").classList.add("open");
+
   $("overlay").hidden = false;
-  $("app").inert = true;
+
+  syncInert();
 
   renderHistory();
-  $("closeMenu").focus();
 
   haptic();
 
@@ -1632,88 +2634,80 @@ function openMenu() {
 function closeMenu() {
 
   $("sidebar").classList.remove("open");
+
   $("sidebar").inert = true;
+
   $("overlay").hidden = true;
-  $("app").inert = Boolean(activePopup);
 
+  syncInert();
 }
 
-/* CHAT MANAGEMENT */
+function showArchive(value) {
 
-function currentChat() {
+  archiveView = value;
 
-  return chats.find(item =>
-    item.id === activeId
-  );
+  $("historySearch").value = "";
 
-}
-
-function createChat(text) {
-
-  const item = {
-
-    id: crypto.randomUUID(),
-
-    title: (text || "Новый чат")
-      .slice(0, 50),
-
-    messages: []
-
-  };
-
-  chats.unshift(item);
-  activeId = item.id;
-
-  return item;
-
-}
-
-function newChat() {
-
-  if (pending) {
-
-    notify("Дождись ответа Веи.");
-
-    return;
-
-  }
-
-  stopRecognition();
-
-  activeId = null;
-  input.value = "";
-
-  clearAttachment();
-
-  resizeInput();
-  closePopup();
-  closeMenu();
-  render();
+  renderHistory();
 
   haptic();
-
 }
+
+/* HISTORY LIST */
 
 function renderHistory() {
 
   const list = $("history");
 
-  const query = $("historySearch")
-    .value.toLowerCase();
+  const query =
+    $("historySearch").value.toLowerCase().trim();
 
   list.replaceChildren();
 
-  const filtered = chats.filter(item =>
+  $("historyTitle").textContent =
 
-    item.title.toLowerCase().includes(query) ||
+    archiveView
+      ? "Архивные чаты"
+      : "Твои чаты";
 
-    item.messages.some(message =>
+  $("archiveLabel").textContent =
 
-      String(message?.content || "")
+    archiveView
+      ? "← Все чаты"
+      : "Архив";
+
+  $("archiveButton").setAttribute(
+    "aria-pressed",
+    String(archiveView)
+  );
+
+  $("archiveCount").textContent =
+
+    chats.filter(c => c.archived).length;
+
+  const filtered = chats.filter(item => {
+
+    if (!!item.archived !== archiveView) {
+      return false;
+    }
+
+    if (item.title.toLowerCase().includes(query)) {
+      return true;
+    }
+
+    if (isLocked(item)) return false;
+
+    return item.messages.some(m =>
+
+      String(m.content || "")
         .toLowerCase()
         .includes(query)
 
-    )
+    );
+
+  }).sort((a,b) =>
+
+    Number(b.pinned)-Number(a.pinned)
 
   );
 
@@ -1727,57 +2721,1140 @@ function renderHistory() {
 
       ? "Ничего не найдено"
 
-      : "Здесь появятся твои чаты";
+      : archiveView
+
+        ? "Архив пока пуст"
+
+        : "Здесь появятся твои разговоры с Веей.";
 
     list.append(empty);
 
+    return;
   }
+
+  let pinnedHeading = false;
+
+  let normalHeading = false;
 
   filtered.forEach(item => {
 
-    const button =
-      document.createElement("button");
+    if (!archiveView && item.pinned && !pinnedHeading) {
 
-    button.textContent = item.title;
+      const heading = document.createElement("div");
 
-    if (item.id === activeId) {
-      button.classList.add("active");
+      heading.className = "history-group";
+
+      heading.textContent = "Закреплённые";
+
+      list.append(heading);
+
+      pinnedHeading = true;
+
     }
 
-    button.onclick = () => {
+    if (!archiveView &&
+        !item.pinned &&
+        !normalHeading &&
+        pinnedHeading) {
 
-      if (pending) {
+      const heading = document.createElement("div");
 
-        notify("Дождись ответа Веи.");
+      heading.className = "history-group";
+
+      heading.textContent = "Недавние";
+
+      list.append(heading);
+
+      normalHeading = true;
+
+    }
+
+    const row = document.createElement("div");
+
+    row.className = "chat-row";
+
+    if (item.id === activeId) {
+      row.classList.add("active");
+    }
+
+    const button = document.createElement("button");
+
+    button.className = "chat-title";
+
+    if (item.pinned) {
+
+      const pin = document.createElement("div");
+
+      pin.innerHTML = svg("pin");
+
+      button.append(pin);
+
+    }
+
+    if (isLocked(item)) {
+
+      const lock = document.createElement("div");
+
+      lock.innerHTML = svg("lock");
+
+      button.append(lock);
+
+    }
+
+    const title = document.createElement("span");
+
+    title.textContent = item.title;
+
+    button.append(title);
+
+    const more = document.createElement("button");
+
+    more.className = "chat-more";
+
+    more.innerHTML = svg("more");
+
+    more.setAttribute(
+      "aria-label",
+      "Управление чатом: "+item.title
+    );
+
+    more.onclick = () =>
+      openContext(item);
+
+    bindLongPress(button,item);
+
+    row.append(button,more);
+
+    list.append(row);
+
+  });
+}
+
+/* LONG PRESS */
+
+function bindLongPress(button,item) {
+
+  let timer = null;
+
+  let pressed = false;
+
+  let startX = 0;
+
+  let startY = 0;
+
+  function cancel() {
+
+    clearTimeout(timer);
+
+    timer = null;
+
+  }
+
+  button.addEventListener("pointerdown",event => {
+
+    if (event.button !== 0) return;
+
+    cancel();
+
+    pressed = false;
+
+    startX = event.clientX;
+
+    startY = event.clientY;
+
+    timer = setTimeout(() => {
+
+      pressed = true;
+
+      openContext(item);
+
+    },480);
+
+  });
+
+  button.addEventListener("pointermove",event => {
+
+    if (
+
+      Math.abs(event.clientX-startX)>12 ||
+
+      Math.abs(event.clientY-startY)>12
+
+    ) cancel();
+
+  });
+
+  ["pointerup","pointercancel","pointerleave"]
+  .forEach(name => {
+
+    button.addEventListener(name,cancel);
+
+  });
+
+  button.addEventListener("contextmenu",event => {
+
+    event.preventDefault();
+
+    cancel();
+
+    pressed = true;
+
+    openContext(item);
+
+  });
+
+  button.onclick = () => {
+
+    if (pressed) {
+
+      pressed = false;
+
+      return;
+
+    }
+
+    selectChat(item);
+
+  };
+
+  button.addEventListener("keydown",event => {
+
+    if (
+
+      event.key === "ContextMenu" ||
+
+      (event.shiftKey && event.key === "F10")
+
+    ) {
+
+      event.preventDefault();
+
+      openContext(item);
+
+    }
+
+  });
+}
+
+/* CHAT CONTEXT MENU */
+
+function contextOption(
+  icon,label,handler,danger=false
+) {
+
+  const button = document.createElement("button");
+
+  button.className = "setting-row";
+
+  if (danger) button.classList.add("danger");
+
+  button.innerHTML = svg(icon);
+
+  const span = document.createElement("span");
+
+  span.textContent = label;
+
+  button.append(span);
+
+  button.onclick = () => {
+
+    $("contextDialog").close();
+
+    handler();
+
+  };
+
+  $("contextActions").append(button);
+
+}
+
+function openContext(item) {
+
+  if (busy() || $("contextDialog").open) {
+    return;
+  }
+
+  const preview = $("contextPreview");
+
+  preview.replaceChildren();
+
+  $("contextActions").replaceChildren();
+
+  const title = document.createElement("strong");
+
+  title.textContent = isLocked(item)
+    ? "Заблокированный чат"
+    : item.title;
+
+  preview.append(title);
+
+  if (isLocked(item)) {
+
+    const label = document.createElement("p");
+
+    label.className = "description";
+
+    label.textContent =
+      "Переписка защищена локальным паролем.";
+
+    preview.append(label);
+
+  } else {
+
+    item.messages.slice(-4).forEach(m => {
+
+      const message = document.createElement("div");
+
+      message.className =
+        "preview-message "+m.role;
+
+      message.textContent =
+        String(m.content || "").slice(0,850);
+
+      preview.append(message);
+
+    });
+  }
+
+  contextOption(
+
+    "pin",
+
+    item.pinned ? "Открепить" : "Закрепить",
+
+    () => manageChat("pin",item)
+
+  );
+
+  contextOption(
+
+    "rename",
+
+    "Переименовать",
+
+    () => manageChat("rename",item)
+
+  );
+
+  contextOption(
+
+    isLocked(item) ? "unlock" : "lock",
+
+    isLocked(item)
+      ? "Снять блокировку"
+      : "Заблокировать чат",
+
+    () => manageChat("lock",item)
+
+  );
+
+  contextOption(
+
+    "archive",
+
+    item.archived
+      ? "Вернуть из архива"
+      : "Архивировать",
+
+    () => manageChat("archive",item)
+
+  );
+
+  contextOption(
+
+    "trash",
+
+    "Удалить",
+
+    () => manageChat("delete",item),
+
+    true
+
+  );
+
+  $("contextDialog").showModal();
+
+  haptic();
+}
+
+/* LOCK CHAT */
+
+async function lockChat(item) {
+
+  if (!crypto.subtle) {
+
+    notify("Шифрование недоступно.");
+
+    return;
+  }
+
+  const password = await askDialog({
+
+    title:"Заблокировать чат",
+
+    description:
+
+      "Придумай надёжный пароль от 8 символов. "+
+      "Шифруется только локальная история. "+
+      "Серверные данные остаются без изменений. "+
+      "Забытый пароль восстановить нельзя.",
+
+    type:"password",
+
+    min:8,
+
+    confirm:"Продолжить"
+
+  });
+
+  if (password === null) return;
+
+  if (password.length < 8) {
+
+    notify("Минимум 8 символов.");
+
+    return;
+  }
+
+  const repeat = await askDialog({
+
+    title:"Повтори пароль",
+
+    description:"Подтверди пароль блокировки.",
+
+    type:"password",
+
+    confirm:"Заблокировать"
+
+  });
+
+  if (repeat === null) return;
+
+  if (repeat !== password) {
+
+    notify("Пароли не совпадают.");
+
+    return;
+  }
+
+  const salt = crypto.getRandomValues(
+    new Uint8Array(16)
+  );
+
+  const key = await deriveKey(password,salt);
+
+  const vault = await encryptChat(item,key,salt);
+
+  const old = {...item};
+
+  item.vault = vault;
+
+  item.locked = null;
+
+  item.title = "Заблокированный чат";
+
+  item.messages = [];
+
+  if (!save()) {
+
+    Object.assign(item,old);
+
+    return;
+  }
+
+  const removed = removeLegacy(item.id);
+
+  if (activeId === item.id) {
+
+    activeId = null;
+
+    resetComposer();
+
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {}
+  }
+
+  render();
+
+  notify(removed
+
+    ? "Чат защищён паролем"
+
+    : "Чат защищён. Старая копия могла сохраниться."
+
+  );
+}
+
+async function unlockPermanently(item) {
+
+  const password = await askDialog({
+
+    title:"Снять блокировку",
+
+    description:
+
+      "После этого локальная переписка "+
+      "будет храниться без парольной защиты.",
+
+    type:"password",
+
+    confirm:"Разблокировать"
+
+  });
+
+  if (password === null) return;
+
+  let result;
+
+  try {
+
+    result = await decryptChat(item,password);
+
+  } catch {
+
+    notify("Неверный пароль.");
+
+    return;
+
+  }
+
+  const old = {...item};
+
+  if (unlocked?.id !== item.id) {
+
+    item.title = result.title;
+
+    item.messages = result.messages;
+
+  }
+
+  item.vault = null;
+
+  item.locked = null;
+
+  if (!save()) {
+
+    Object.assign(item,old);
+
+    return;
+
+  }
+
+  if (unlocked?.id === item.id) {
+    unlocked = null;
+  }
+
+  render();
+
+  notify("Блокировка снята");
+}
+
+/* MANAGE CHAT */
+
+async function manageChat(action,item) {
+
+  if (busy()) return;
+
+  managing = true;
+
+  updateControls();
+
+  try {
+
+    if (action === "pin") {
+
+      if (item.archived) {
+
+        notify("Сначала верни чат из архива.");
 
         return;
 
       }
 
-      stopRecognition();
+      item.pinned = !item.pinned;
 
-      activeId = item.id;
-      input.value = "";
+      if (!save()) {
 
-      clearAttachment();
+        item.pinned = !item.pinned;
 
-      resizeInput();
-      closeMenu();
+        return;
+
+      }
+
+      notify(item.pinned
+        ? "Чат закреплён"
+        : "Чат откреплён");
+
+    }
+
+    else if (action === "rename") {
+
+      if (isLocked(item) &&
+          unlocked?.id !== item.id) {
+
+        notify("Сначала открой защищённый чат.");
+
+        return;
+
+      }
+
+      const title = await askDialog({
+
+        title:"Переименовать чат",
+
+        description:"Введи новое название.",
+
+        type:"text",
+
+        value:item.title,
+
+        confirm:"Сохранить"
+
+      });
+
+      if (typeof title !== "string" ||
+          !title.trim()) return;
+
+      const oldTitle = item.title;
+
+      item.title = title.trim().slice(0,100);
+
+      if (!await persistChat(item)) {
+
+        item.title = oldTitle;
+
+        return;
+
+      }
+
+      notify("Название изменено");
+
+    }
+
+    else if (action === "lock") {
+
+      if (isLocked(item)) {
+
+        await unlockPermanently(item);
+
+      } else {
+
+        await lockChat(item);
+
+      }
+
+    }
+
+    else if (action === "archive") {
+
+      if (item.id === activeId) {
+
+        if (!await relockCurrent()) return;
+
+      }
+
+      const oldArchived = item.archived;
+
+      const oldPinned = item.pinned;
+
+      item.archived = !item.archived;
+
+      item.pinned = false;
+
+      if (!save()) {
+
+        item.archived = oldArchived;
+
+        item.pinned = oldPinned;
+
+        return;
+
+      }
+
+      if (activeId === item.id) {
+
+        activeId = null;
+
+        resetComposer();
+
+      }
+
       render();
 
-    };
+      notify(item.archived
 
-    list.append(button);
+        ? "Чат перемещён в архив"
 
-  });
+        : "Чат восстановлен"
+
+      );
+
+    }
+
+    else if (action === "delete") {
+
+      const approved = await askDialog({
+
+        title:"Удалить чат?",
+
+        description:
+
+          "Переписка будет удалена с этого "+
+          "устройства. Серверная история останется.",
+
+        confirm:"Удалить"
+
+      });
+
+      if (!approved) return;
+
+      const previous = chats.slice();
+
+      chats = chats.filter(
+        c => c.id !== item.id
+      );
+
+      if (!save()) {
+
+        chats = previous;
+
+        return;
+
+      }
+
+      const removed = removeLegacy(item.id);
+
+      if (unlocked?.id === item.id) {
+
+        unlocked = null;
+
+      }
+
+      if (activeId === item.id) {
+
+        activeId = null;
+
+        resetComposer();
+
+      }
+
+      try {
+        window.speechSynthesis?.cancel();
+      } catch {}
+
+      render();
+
+      notify(removed
+
+        ? "Чат удалён с устройства"
+
+        : "Чат удалён. Старая копия могла сохраниться."
+
+      );
+
+    }
+
+  } catch {
+
+    notify("Не удалось выполнить действие.");
+
+  } finally {
+
+    managing = false;
+
+    updateControls();
+
+    renderHistory();
+
+    await handleRelock();
+
+  }
+}
+
+/* =====================================
+   PLUS MENU
+   ===================================== */
+
+function menuItem(
+  parent,icon,label,handler,description=""
+) {
+
+  const button = document.createElement("button");
+
+  button.className = "menu-item";
+
+  const iconBox = document.createElement("span");
+
+  iconBox.className = "menu-icon";
+
+  iconBox.innerHTML = svg(icon);
+
+  const text = document.createElement("span");
+
+  text.className = "menu-label";
+
+  text.textContent = label;
+
+  if (description) {
+
+    const small = document.createElement("small");
+
+    small.textContent = description;
+
+    text.append(small);
+
+  }
+
+  const check = document.createElement("span");
+
+  check.className = "menu-check";
+
+  button.append(iconBox,text,check);
+
+  button.onclick = handler;
+
+  $(parent).append(button);
+
+  return button;
+}
+
+function pickFile(id) {
+
+  closePopover();
+
+  $(id).value = "";
+
+  $(id).click();
 
 }
 
-/* =========================================
-   SAFE MESSAGE FORMATTING
-   ========================================= */
+menuItem(
 
-function renderInline(container, text) {
+  "plusMenu","camera","Камера",
+
+  () => pickFile("cameraFile")
+
+);
+
+menuItem(
+
+  "plusMenu","photo","Фото",
+
+  () => pickFile("photoFile")
+
+);
+
+menuItem(
+
+  "plusMenu","file","Файлы",
+
+  () => pickFile("documentFile")
+
+);
+
+menuItem(
+
+  "plusMenu","plugins","Плагины",
+
+  () => openPopover(
+    "pluginsMenu",$("attachButton")
+  )
+
+);
+
+const thinkButton = menuItem(
+
+  "plusMenu","think","Думай усерднее",
+
+  () => {
+
+    setMode(
+      currentMode === "deep" ? "fast" : "deep"
+    );
+
+    closePopover();
+
+  }
+
+);
+
+const webButton = menuItem(
+
+  "pluginsMenu","web","Интернет",
+
+  () => {
+
+    setMode("search");
+
+    closePopover();
+
+  },
+
+  "Поиск актуальной информации"
+
+);
+
+menuItem(
+
+  "pluginsMenu","photo","Анализ фото",
+
+  () => pickFile("photoFile"),
+
+  "Распознавание изображений"
+
+);
+
+menuItem(
+
+  "pluginsMenu","plus","Назад",
+
+  () => openPopover(
+    "plusMenu",$("attachButton")
+  )
+
+);
+
+const fastButton = menuItem(
+
+  "modelMenu","fast","Быстрый",
+
+  () => {
+
+    setMode("fast");
+
+    closePopover();
+
+  },
+
+  "Повседневные вопросы"
+
+);
+
+const deepButton = menuItem(
+
+  "modelMenu","think","Глубокий",
+
+  () => {
+
+    setMode("deep");
+
+    closePopover();
+
+  },
+
+  "Сложные задачи"
+
+);
+
+const searchModeButton = menuItem(
+
+  "modelMenu","web","Поиск",
+
+  () => {
+
+    setMode("search");
+
+    closePopover();
+
+  },
+
+  "Интернет и источники"
+
+);
+
+/* MODE */
+
+function setMode(mode) {
+
+  if (!Object.hasOwn(modes,mode) || busy()) {
+    return;
+  }
+
+  currentMode = mode;
+
+  $("headerMode").textContent = modes[mode];
+
+  $("defaultModeValue").textContent =
+    modes[mode];
+
+  $("modeTag").hidden = mode === "fast";
+
+  $("modeTagIcon").innerHTML = svg(
+
+    mode === "deep" ? "think" : "web"
+
+  );
+
+  $("modeTagText").textContent =
+
+    mode === "deep"
+
+      ? "Думай усерднее"
+
+      : "Поиск";
+
+  [
+
+    [thinkButton,"deep"],
+
+    [webButton,"search"],
+
+    [fastButton,"fast"],
+
+    [deepButton,"deep"],
+
+    [searchModeButton,"search"]
+
+  ].forEach(([button,value]) => {
+
+    button.querySelector(".menu-check")
+      .textContent = mode === value ? "✓" : "";
+
+    button.setAttribute(
+      "aria-pressed",
+      String(mode === value)
+    );
+
+  });
+
+  setLocal(modeKey,mode);
+
+  haptic();
+}
+
+/* POPOVER POSITION */
+
+function positionMenu() {
+
+  if (!openedMenu || !menuAnchor) return;
+
+  const panel = $(openedMenu);
+
+  const rect = menuAnchor.getBoundingClientRect();
+
+  const viewport = window.visualViewport;
+
+  const top = viewport?.offsetTop || 0;
+
+  const height =
+    viewport?.height || window.innerHeight;
+
+  const bottom = top+height;
+
+  const below =
+    menuAnchor.id === "modelButton";
+
+  const available = below
+
+    ? bottom-rect.bottom-16
+
+    : rect.top-top-16;
+
+  panel.style.maxHeight =
+
+    Math.max(70,available)+"px";
+
+  panel.style.left = Math.max(
+
+    12,
+
+    Math.min(
+
+      rect.left,
+
+      window.innerWidth-panel.offsetWidth-12
+
+    )
+
+  )+"px";
+
+  panel.style.top = Math.max(
+
+    top+8,
+
+    below
+
+      ? rect.bottom+8
+
+      : rect.top-panel.offsetHeight-10
+
+  )+"px";
+}
+
+function openPopover(id,anchor) {
+
+  if (busy() || readingFile) return;
+
+  input.blur();
+
+  closePopover();
+
+  openedMenu = id;
+
+  menuAnchor = anchor;
+
+  $(id).hidden = false;
+
+  $("menuOverlay").hidden = false;
+
+  $("attachButton").setAttribute(
+    "aria-expanded",
+    String(id !== "modelMenu")
+  );
+
+  syncInert();
+
+  positionMenu();
+
+  requestAnimationFrame(positionMenu);
+
+  haptic();
+}
+
+function closePopover() {
+
+  ["plusMenu","pluginsMenu","modelMenu"]
+  .forEach(id => {
+
+    $(id).hidden = true;
+
+  });
+
+  $("menuOverlay").hidden = true;
+
+  $("attachButton").setAttribute(
+    "aria-expanded","false"
+  );
+
+  openedMenu = null;
+
+  menuAnchor = null;
+
+  syncInert();
+}
+
+window.addEventListener("resize",positionMenu);
+
+window.visualViewport?.addEventListener(
+  "resize",positionMenu
+);
+
+window.visualViewport?.addEventListener(
+  "scroll",positionMenu
+);
+
+try {
+
+  tg?.onEvent("viewportChanged",positionMenu);
+
+} catch {}
+
+/* =====================================
+   SAFE MESSAGE FORMATTING
+   ===================================== */
+
+function renderInline(container,text) {
 
   const pattern =
     /(\*\*[^*\n]+\*\*|`[^`\n]+`|https?:\/\/[^\s<>"']+)/g;
@@ -1787,44 +3864,47 @@ function renderInline(container, text) {
   for (const match of text.matchAll(pattern)) {
 
     container.append(
+
       document.createTextNode(
-        text.slice(last, match.index)
+        text.slice(last,match.index)
       )
+
     );
 
     const value = match[0];
 
     if (value.startsWith("**")) {
 
-      const strong =
-        document.createElement("strong");
+      const strong = document.createElement("strong");
 
-      strong.textContent =
-        value.slice(2, -2);
+      strong.textContent = value.slice(2,-2);
 
       container.append(strong);
 
-    } else if (value.startsWith("`")) {
+    }
 
-      const code =
-        document.createElement("code");
+    else if (value.startsWith("`")) {
 
-      code.textContent =
-        value.slice(1, -1);
+      const code = document.createElement("code");
+
+      code.textContent = value.slice(1,-1);
 
       container.append(code);
 
-    } else {
+    }
 
-      const url =
-        value.replace(/[.,;!?)\]]+$/, "");
+    else {
 
-      const link =
-        document.createElement("a");
+      const url = value.replace(/[.,;!?)\]]+$/,"");
+
+      const link = document.createElement("a");
 
       link.href = url;
+
       link.textContent = url;
+
       link.target = "_blank";
+
       link.rel = "noopener noreferrer";
 
       link.onclick = event => {
@@ -1836,55 +3916,52 @@ function renderInline(container, text) {
           tg.openLink(url);
 
         }
-
       };
 
       container.append(link);
 
       container.append(
+
         document.createTextNode(
           value.slice(url.length)
         )
+
       );
 
     }
 
-    last = match.index + value.length;
-
+    last = match.index+value.length;
   }
 
   container.append(
-    document.createTextNode(
-      text.slice(last)
-    )
-  );
 
+    document.createTextNode(text.slice(last))
+
+  );
 }
 
-function renderFormatted(container, value) {
+function renderFormatted(container,value) {
 
-  const parts =
-    String(value || "").split("```");
+  String(value || "").split("```")
+  .forEach((part,index) => {
 
-  parts.forEach((part, index) => {
+    if (index%2 === 1) {
 
-    if (index % 2 === 1) {
+      const pre = document.createElement("pre");
 
-      const pre =
-        document.createElement("pre");
-
-      const code =
-        document.createElement("code");
+      const code = document.createElement("code");
 
       code.textContent = part.replace(
-        /^[a-zA-Z0-9_+-]+\n/, ""
+
+        /^[a-zA-Z0-9_+-]+\n/,""
+
       );
 
       pre.append(code);
+
       container.append(pre);
 
       return;
-
     }
 
     part.split("\n").forEach(line => {
@@ -1895,68 +3972,38 @@ function renderFormatted(container, value) {
 
       if (/^#{1,2}\s/.test(line)) {
 
-        element =
-          document.createElement("h2");
+        element = document.createElement("h2");
 
-        line = line.replace(/^#{1,2}\s+/, "");
-
-      } else if (/^#{3,6}\s/.test(line)) {
-
-        element =
-          document.createElement("h3");
-
-        line = line.replace(/^#{3,6}\s+/, "");
-
-      } else {
-
-        element =
-          document.createElement("p");
-
-        line = line.replace(/^[-*]\s+/, "• ");
+        line = line.replace(/^#{1,2}\s+/,"");
 
       }
 
-      renderInline(element, line);
+      else if (/^#{3,6}\s/.test(line)) {
+
+        element = document.createElement("h3");
+
+        line = line.replace(/^#{3,6}\s+/,"");
+
+      }
+
+      else {
+
+        element = document.createElement("p");
+
+        line = line.replace(/^[-*]\s+/,"• ");
+
+      }
+
+      renderInline(element,line);
 
       container.append(element);
 
     });
 
   });
-
 }
 
-/* MESSAGE BUTTONS */
-
-function actionButton(icon, label, handler) {
-
-  const button =
-    document.createElement("button");
-
-  button.className = "action";
-
-  button.setAttribute("aria-label", label);
-
-  button.title = label;
-
-  const svg = document.createElementNS(
-    "http://www.w3.org/2000/svg", "svg"
-  );
-
-  const use = document.createElementNS(
-    "http://www.w3.org/2000/svg", "use"
-  );
-
-  use.setAttribute("href", "#i-" + icon);
-
-  svg.append(use);
-  button.append(svg);
-
-  button.onclick = handler;
-
-  return button;
-
-}
+/* RESPONSE ACTIONS */
 
 async function copyText(text) {
 
@@ -1973,7 +4020,6 @@ async function copyText(text) {
     notify("Выдели текст для копирования.");
 
   }
-
 }
 
 function speakText(text) {
@@ -1998,13 +4044,12 @@ function speakText(text) {
     new SpeechSynthesisUtterance(text);
 
   speech.lang = "ru-RU";
+
   speech.rate = .95;
 
-  speech.onerror = () => {
+  speech.onerror = () =>
 
     notify("Не удалось озвучить ответ.");
-
-  };
 
   speechSynthesis.speak(speech);
 
@@ -2018,14 +4063,15 @@ async function shareText(text) {
 
       await navigator.share({
 
-        title: "Ответ Веи",
+        title:"Ответ Веи",
+
         text
 
       });
 
       return;
 
-    } catch (error) {
+    } catch(error) {
 
       if (error.name === "AbortError") return;
 
@@ -2034,41 +4080,57 @@ async function shareText(text) {
   }
 
   await copyText(text);
+}
+
+function actionButton(icon,label,handler) {
+
+  const button = document.createElement("button");
+
+  button.className = "action";
+
+  button.innerHTML = svg(icon);
+
+  button.title = label;
+
+  button.setAttribute("aria-label",label);
+
+  button.onclick = handler;
+
+  return button;
 
 }
 
-/* MESSAGE RENDER */
+/* RENDER */
 
-function renderMessage(message, target) {
+function renderMessage(message,target) {
 
-  if (
-    !message ||
-    !["user", "assistant"].includes(message.role)
-  ) return;
+  if (!message ||
+      !["user","assistant"].includes(message.role)) {
+    return;
+  }
 
-  const row =
-    document.createElement("article");
+  const row = document.createElement("article");
 
-  row.className =
-    "message " + message.role;
+  row.className = "message "+message.role;
 
-  const bubble =
-    document.createElement("div");
+  const bubble = document.createElement("div");
 
   bubble.className = "bubble";
 
   if (
+
     typeof message.image === "string" &&
+
     /^data:image\/(jpeg|png|webp);base64,/
       .test(message.image)
+
   ) {
 
-    const image =
-      document.createElement("img");
+    const image = document.createElement("img");
 
     image.src = message.image;
 
-    image.alt = "Прикреплённая фотография";
+    image.alt = "Фотография";
 
     bubble.append(image);
 
@@ -2076,17 +4138,16 @@ function renderMessage(message, target) {
 
   if (message.role === "assistant") {
 
-    renderFormatted(
-      bubble,
-      message.content
-    );
+    renderFormatted(bubble,message.content);
 
   } else {
 
     bubble.append(
+
       document.createTextNode(
         message.content || ""
       )
+
     );
 
   }
@@ -2095,39 +4156,42 @@ function renderMessage(message, target) {
 
   if (message.role === "assistant") {
 
-    const actions =
-      document.createElement("div");
+    const actions = document.createElement("div");
 
     actions.className = "message-actions";
 
     actions.append(
 
       actionButton(
-        "copy",
-        "Копировать",
+
+        "copy","Копировать",
+
         () => copyText(message.content)
+
       ),
 
       actionButton(
-        "audio",
-        "Озвучить",
+
+        "audio","Озвучить",
+
         () => speakText(message.content)
+
       ),
 
       actionButton(
-        "share",
-        "Поделиться",
+
+        "share","Поделиться",
+
         () => shareText(message.content)
+
       )
 
     );
 
     row.append(actions);
-
   }
 
   target.append(row);
-
 }
 
 function scrollBottom() {
@@ -2137,15 +4201,13 @@ function scrollBottom() {
     chat.scrollTop = chat.scrollHeight;
 
   });
-
 }
 
 function render() {
 
   chat.replaceChildren();
 
-  const inner =
-    document.createElement("div");
+  const inner = document.createElement("div");
 
   inner.className = "chat-inner";
 
@@ -2156,15 +4218,16 @@ function render() {
     inner.classList.add("empty-chat");
 
     inner.append(
-      $("welcomeTemplate")
-        .content.cloneNode(true)
+
+      $("welcomeTemplate").content.cloneNode(true)
+
     );
 
   } else {
 
     item.messages.forEach(message => {
 
-      renderMessage(message, inner);
+      renderMessage(message,inner);
 
     });
 
@@ -2173,20 +4236,19 @@ function render() {
   chat.append(inner);
 
   renderHistory();
-  scrollBottom();
 
+  scrollBottom();
 }
 
-/* =========================================
-   INPUT AND CONTROLS
-   ========================================= */
+/* INPUT */
 
 function resizeInput() {
 
   input.style.height = "auto";
 
   input.style.height =
-    Math.min(input.scrollHeight, 150) + "px";
+
+    Math.min(input.scrollHeight,150)+"px";
 
 }
 
@@ -2194,95 +4256,86 @@ function updateControls() {
 
   send.disabled =
 
-    pending ||
+    busy() ||
 
-    readingAttachment ||
+    readingFile ||
 
-    (!input.value.trim() &&
-      !photo &&
-      !documentAttachment);
+    (!input.value.trim() && !attachment);
 
   $("attachButton").disabled =
-    pending || readingAttachment;
+    busy() || readingFile;
 
-  $("newButton").disabled = pending;
-  $("sidebarNew").disabled = pending;
-  $("modelButton").disabled = pending;
-  $("micButton").disabled = pending;
-  $("activeModeChip").disabled = pending;
-  $("removeAttachment").disabled = pending;
+  $("newButton").disabled = busy();
 
-  input.disabled = pending;
+  $("sidebarNew").disabled = busy();
 
+  $("modelButton").disabled = busy();
+
+  $("modeTag").disabled = busy();
+
+  $("micButton").disabled = busy();
+
+  $("removeAttachment").disabled = busy();
+
+  input.disabled = busy();
 }
 
-/* =========================================
-   ATTACHMENTS
-   ========================================= */
+/* ATTACHMENTS */
 
 function clearAttachment() {
 
-  attachmentVersion++;
+  fileVersion++;
 
-  photo = null;
-  documentAttachment = null;
+  attachment = null;
 
-  readingAttachment = false;
+  readingFile = false;
 
-  $("photoInput").value = "";
-  $("cameraInput").value = "";
-  $("documentInput").value = "";
+  ["photoFile","cameraFile","documentFile"]
+  .forEach(id => {
+
+    $(id).value = "";
+
+  });
 
   $("preview").removeAttribute("src");
 
   $("preview").hidden = true;
-  $("fileIcon").hidden = true;
+
   $("attachment").hidden = true;
 
-  $("attachmentName").textContent = "";
-
   updateControls();
-
 }
 
 function showAttachment() {
 
-  $("attachment").hidden =
-    !photo && !documentAttachment;
+  if (!attachment) return;
 
-  $("preview").hidden = !photo;
+  $("attachment").hidden = false;
 
-  $("fileIcon").hidden =
-    !documentAttachment;
+  $("attachmentName").textContent =
+    attachment.name;
 
-  if (photo) {
+  if (attachment.kind === "image") {
 
-    $("preview").src = photo;
+    $("preview").src = attachment.data;
 
-    $("attachmentName").textContent =
-      "Фотография прикреплена";
+    $("preview").hidden = false;
 
-  } else if (documentAttachment) {
+  } else {
 
-    $("attachmentName").textContent =
-      documentAttachment.name;
+    $("preview").hidden = true;
 
   }
 
   updateControls();
-
 }
-
-/* PHOTO READING */
 
 function readPhoto(file) {
 
-  if (!file || pending) return;
+  if (!file || busy()) return;
 
-  if (
-    !["image/jpeg", "image/png", "image/webp"]
-      .includes(file.type)
-  ) {
+  if (!["image/jpeg","image/png","image/webp"]
+      .includes(file.type)) {
 
     notify("Выбери JPG, PNG или WEBP.");
 
@@ -2290,7 +4343,7 @@ function readPhoto(file) {
 
   }
 
-  if (file.size > 4 * 1024 * 1024) {
+  if (file.size > 4*1024*1024) {
 
     notify("Максимальный размер фото — 4 МБ.");
 
@@ -2300,23 +4353,23 @@ function readPhoto(file) {
 
   clearAttachment();
 
-  readingAttachment = true;
+  readingFile = true;
 
   updateControls();
 
-  const version = attachmentVersion;
+  const version = fileVersion;
 
   const reader = new FileReader();
 
   reader.onload = () => {
 
-    if (version !== attachmentVersion) return;
+    if (version !== fileVersion) return;
 
-    readingAttachment = false;
+    readingFile = false;
 
     if (typeof reader.result !== "string") {
 
-      notify("Не удалось открыть фотографию.");
+      notify("Не удалось открыть фото.");
 
       updateControls();
 
@@ -2324,7 +4377,15 @@ function readPhoto(file) {
 
     }
 
-    photo = reader.result;
+    attachment = {
+
+      kind:"image",
+
+      name:file.name || "Фотография",
+
+      data:reader.result
+
+    };
 
     showAttachment();
 
@@ -2334,40 +4395,39 @@ function readPhoto(file) {
 
   reader.onerror = () => {
 
-    if (version !== attachmentVersion) return;
+    if (version !== fileVersion) return;
 
-    readingAttachment = false;
+    readingFile = false;
 
     updateControls();
 
-    notify("Не удалось открыть фотографию.");
+    notify("Не удалось открыть фото.");
 
   };
 
   reader.readAsDataURL(file);
-
 }
-
-/* TEXT DOCUMENT READING */
 
 async function readDocument(file) {
 
-  if (!file || pending) return;
+  if (!file || busy()) return;
 
   if (
-    !/\.(txt|md|csv|json|log|xml|html|js|py|css|sql|yaml|yml)$/i
+
+    !/\.(txt|md|csv|json|xml|html|css|js|py|sql|log|yaml|yml)$/i
       .test(file.name)
+
   ) {
 
-    notify("Пока поддерживаются только текстовые файлы.");
+    notify("Пока поддерживаются текстовые файлы.");
 
     return;
 
   }
 
-  if (file.size > 32000) {
+  if (file.size > 64000) {
 
-    notify("Файл слишком большой. Выбери небольшой текстовый файл.");
+    notify("Файл слишком большой.");
 
     return;
 
@@ -2375,69 +4435,76 @@ async function readDocument(file) {
 
   clearAttachment();
 
-  readingAttachment = true;
+  readingFile = true;
 
   updateControls();
 
-  const version = attachmentVersion;
+  const version = fileVersion;
 
   try {
 
     const text = await file.text();
 
-    if (version !== attachmentVersion) return;
+    if (version !== fileVersion) return;
 
-    if (!text.trim()) {
+    if (
 
-      throw new Error("Empty file");
+      !text.trim() ||
 
-    }
+      text.includes("\u0000") ||
 
-    if (text.length > 6500) {
+      text.length > 6500
 
-      notify("Документ должен содержать не более 6500 символов.");
+    ) {
+
+      notify("Нужен текстовый файл до 6500 символов.");
 
       return;
 
     }
 
-    documentAttachment = {
+    attachment = {
 
-      name: file.name.slice(0, 150),
+      kind:"text",
 
-      content: text
+      name:file.name.slice(0,150),
+
+      data:text
 
     };
 
     showAttachment();
 
-    haptic();
-
   } catch {
 
-    if (version === attachmentVersion) {
-
-      notify("Не удалось прочитать файл.");
-
-    }
+    notify("Не удалось прочитать файл.");
 
   } finally {
 
-    if (version === attachmentVersion) {
+    if (version === fileVersion) {
 
-      readingAttachment = false;
+      readingFile = false;
 
       updateControls();
 
     }
 
   }
-
 }
 
-/* =========================================
-   VOICE DICTATION
-   ========================================= */
+$("photoFile").onchange = () =>
+
+  readPhoto($("photoFile").files[0]);
+
+$("cameraFile").onchange = () =>
+
+  readPhoto($("cameraFile").files[0]);
+
+$("documentFile").onchange = () =>
+
+  readDocument($("documentFile").files[0]);
+
+/* VOICE INPUT */
 
 function stopRecognition() {
 
@@ -2453,13 +4520,13 @@ function stopRecognition() {
 
   } catch {}
 
-  $("micButton").style.background = "";
+  $("micButton").classList.remove("active");
 
 }
 
 function voiceInput() {
 
-  if (pending) return;
+  if (busy()) return;
 
   if (recognition) {
 
@@ -2470,12 +4537,14 @@ function voiceInput() {
   }
 
   const Recognition =
+
     window.SpeechRecognition ||
+
     window.webkitSpeechRecognition;
 
   if (!Recognition) {
 
-    notify("Используй микрофон на клавиатуре для диктовки.");
+    notify("Используй микрофон клавиатуры iPhone.");
 
     input.focus();
 
@@ -2489,27 +4558,26 @@ function voiceInput() {
 
   session.lang = "ru-RU";
 
-  session.interimResults = false;
-
   session.continuous = false;
+
+  session.interimResults = false;
 
   session.onresult = event => {
 
-    if (
-      recognition !== session ||
-      pending
-    ) return;
+    if (recognition !== session || busy()) {
+      return;
+    }
 
-    const text =
-      event.results[0][0].transcript;
+    input.value = (
 
-    input.value =
+      input.value+" "+
 
-      (input.value + " " + text)
-        .trim()
-        .slice(0, 8000);
+      event.results[0][0].transcript
+
+    ).trim().slice(0,8000);
 
     resizeInput();
+
     updateControls();
 
   };
@@ -2520,7 +4588,7 @@ function voiceInput() {
 
       recognition = null;
 
-      $("micButton").style.background = "";
+      $("micButton").classList.remove("active");
 
     }
 
@@ -2532,9 +4600,9 @@ function voiceInput() {
 
     recognition = null;
 
-    $("micButton").style.background = "";
+    $("micButton").classList.remove("active");
 
-    notify("Микрофон недоступен. Используй диктовку клавиатуры.");
+    notify("Используй диктовку клавиатуры.");
 
   };
 
@@ -2542,8 +4610,7 @@ function voiceInput() {
 
     session.start();
 
-    $("micButton").style.background =
-      "var(--hover)";
+    $("micButton").classList.add("active");
 
   } catch {
 
@@ -2552,18 +4619,17 @@ function voiceInput() {
     notify("Не удалось включить микрофон.");
 
   }
-
 }
 
-/* =========================================
+/* =====================================
    SERVER CONNECTION
-   ========================================= */
+   ===================================== */
 
-function errorText(status, data) {
+function errorText(status,data) {
 
   if (status === 401) {
 
-    return "Закрой и заново открой Вею через Telegram.";
+    return "Заново открой Вею через Telegram.";
 
   }
 
@@ -2573,7 +4639,7 @@ function errorText(status, data) {
 
       ? "Доступ только для владельцев Веи."
 
-      : "Сервер отклонил подключение.";
+      : "Сервер отклонил запрос.";
 
   }
 
@@ -2589,12 +4655,6 @@ function errorText(status, data) {
 
   }
 
-  if (status === 400) {
-
-    return "Проверь сообщение или вложение.";
-
-  }
-
   if (status >= 500) {
 
     return "Сервер Веи не смог обработать запрос.";
@@ -2605,16 +4665,18 @@ function errorText(status, data) {
 
 }
 
-/* SEND MESSAGE */
-
 async function sendMessage() {
 
   const text = input.value.trim();
 
   if (
-    pending ||
-    readingAttachment ||
-    (!text && !photo && !documentAttachment)
+
+    busy() ||
+
+    readingFile ||
+
+    (!text && !attachment)
+
   ) return;
 
   if (!tg?.initData) {
@@ -2625,40 +4687,59 @@ async function sendMessage() {
 
   }
 
-  const requestPhoto = photo;
-
-  const requestDocument =
-    documentAttachment;
+  const requestAttachment = attachment;
 
   const requestMode = currentMode;
 
   let content = text;
 
-  if (requestPhoto && !content) {
+  let image = null;
 
-    content = "Проанализируй фотографию";
+  if (attachment?.kind === "image") {
+
+    image = attachment.data;
+
+    content = text || "Проанализируй фотографию.";
 
   }
 
-  if (requestDocument) {
+  if (attachment?.kind === "text") {
 
     content =
 
-      (text || "Проанализируй документ") +
+      (text || "Проанализируй документ.")+
 
-      "\n\nПрикреплённый файл: " +
+      "\n\nИмя файла: "+attachment.name+
 
-      requestDocument.name +
+      "\n--- Начало документа ---\n"+
 
-      "\n\nСодержимое файла:\n" +
+      attachment.data+
 
-      requestDocument.content;
+      "\n--- Конец документа ---";
 
   }
 
   if (content.length > 8000) {
 
-    notify("Сообщение вместе с файлом превышает 8000 символов.");
+    notify("Сообщение слишком длинное.");
+
+    return;
+
+  }
+
+  const item = currentChat() ||
+
+    createChat(text || attachment?.name);
+
+  if (
+
+    isLocked(item) &&
+
+    unlocked?.id !== item.id
+
+  ) {
+
+    notify("Сначала открой защищённый чат.");
 
     return;
 
@@ -2666,29 +4747,15 @@ async function sendMessage() {
 
   stopRecognition();
 
-  const item = currentChat() ||
-    createChat(
-      text ||
-      requestDocument?.name ||
-      "Фотография"
-    );
+  item.messages.push({
 
-  const message = {
+    role:"user",
 
-    role: "user",
+    content,
 
-    content: requestDocument
+    image
 
-      ? (text || "Проанализируй документ") +
-        "\n📎 " + requestDocument.name
-
-      : content,
-
-    image: requestPhoto
-
-  };
-
-  item.messages.push(message);
+  });
 
   pending = true;
 
@@ -2697,23 +4764,22 @@ async function sendMessage() {
   clearAttachment();
 
   resizeInput();
+
   updateControls();
+
   render();
 
   haptic();
 
-  const thinking =
-    document.createElement("div");
+  const thinking = document.createElement("div");
 
   thinking.className = "thinking";
 
-  const dot =
-    document.createElement("span");
+  const dot = document.createElement("span");
 
   dot.className = "thinking-dot";
 
-  const label =
-    document.createElement("span");
+  const label = document.createElement("span");
 
   label.textContent =
 
@@ -2727,52 +4793,53 @@ async function sendMessage() {
 
         : "Вея думает...";
 
-  thinking.append(dot, label);
+  thinking.append(dot,label);
 
-  chat.querySelector(".chat-inner")
-    .append(thinking);
+  chat.querySelector(".chat-inner").append(thinking);
 
   scrollBottom();
 
   const controller = new AbortController();
 
   const timeout = setTimeout(
+
     () => controller.abort(),
+
     95000
+
   );
 
-  let failure =
-    "Не удалось получить ответ. Попробуй снова.";
+  let failure = "Не удалось получить ответ.";
 
   try {
 
     const response = await fetch(
 
-      API_URL + "/chat",
+      API_URL+"/chat",
 
       {
 
-        method: "POST",
+        method:"POST",
 
-        headers: {
+        headers:{
 
-          "Content-Type": "application/json"
+          "Content-Type":"application/json"
 
         },
 
-        signal: controller.signal,
+        signal:controller.signal,
 
-        body: JSON.stringify({
+        body:JSON.stringify({
 
-          initData: tg.initData,
+          initData:tg.initData,
 
-          chatId: item.id,
+          chatId:item.id,
 
-          message: content,
+          message:content,
 
-          image: requestPhoto,
+          image,
 
-          mode: requestMode
+          mode:requestMode
 
         })
 
@@ -2780,15 +4847,13 @@ async function sendMessage() {
 
     );
 
-    const data = await response
-      .json()
+    const data = await response.json()
       .catch(() => null);
 
     if (!response.ok) {
 
       failure = errorText(
-        response.status,
-        data
+        response.status,data
       );
 
       throw new Error("Request failed");
@@ -2796,8 +4861,11 @@ async function sendMessage() {
     }
 
     if (
+
       typeof data?.reply !== "string" ||
+
       !data.reply.trim()
+
     ) {
 
       throw new Error("Empty response");
@@ -2806,33 +4874,27 @@ async function sendMessage() {
 
     item.messages.push({
 
-      role: "assistant",
+      role:"assistant",
 
-      content: data.reply
+      content:data.reply
 
     });
 
-    save();
+    await persistChat(item);
 
     haptic();
 
-  } catch (error) {
+  } catch(error) {
 
     item.messages.pop();
 
-    if (!item.messages.length) {
+    if (!item.messages.length && !isLocked(item)) {
 
-      chats = chats.filter(c =>
-
-        c.id !== item.id
-
+      chats = chats.filter(
+        c => c.id !== item.id
       );
 
-      if (activeId === item.id) {
-
-        activeId = null;
-
-      }
+      activeId = null;
 
     }
 
@@ -2844,11 +4906,9 @@ async function sendMessage() {
 
     input.value = text;
 
-    photo = requestPhoto;
+    attachment = requestAttachment;
 
-    documentAttachment = requestDocument;
-
-    showAttachment();
+    if (attachment) showAttachment();
 
     notify(failure);
 
@@ -2859,21 +4919,37 @@ async function sendMessage() {
     pending = false;
 
     updateControls();
+
     resizeInput();
+
     render();
 
-  }
+    await handleRelock();
 
+  }
 }
 
-/* =========================================
-   LIGHT AND DARK THEME
-   ========================================= */
+/* =====================================
+   THEME SETTINGS
+   ===================================== */
 
-function applyTheme(light) {
+const systemTheme =
+  matchMedia("(prefers-color-scheme:light)");
+
+function applyTheme(mode) {
+
+  if (!["dark","light","auto"].includes(mode)) {
+    return;
+  }
+
+  themeMode = mode;
+
+  const light = mode === "light" ||
+
+    (mode === "auto" && systemTheme.matches);
 
   document.body.classList.toggle(
-    "light", light
+    "light",light
   );
 
   const color =
@@ -2881,7 +4957,7 @@ function applyTheme(light) {
 
   document.querySelector(
     'meta[name="theme-color"]'
-  ).setAttribute("content", color);
+  ).setAttribute("content",color);
 
   try {
 
@@ -2893,37 +4969,305 @@ function applyTheme(light) {
 
   } catch {}
 
-  try {
+  $("themeValue").textContent =
 
-    localStorage.setItem(
+    mode === "auto"
 
-      "veya_theme",
+      ? "Системная"
 
-      light ? "light" : "dark"
+      : light
 
+        ? "Светлая"
+
+        : "Тёмная";
+
+  document.querySelectorAll("[data-theme]")
+  .forEach(button => {
+
+    const selected =
+      button.dataset.theme === mode;
+
+    button.classList.toggle(
+      "selected",selected
     );
 
-  } catch {}
+    button.setAttribute(
+      "aria-pressed",String(selected)
+    );
+
+  });
+
+  setLocal("veya_theme",mode);
 
 }
 
-try {
+systemTheme.addEventListener?.("change",() => {
 
-  applyTheme(
+  if (themeMode === "auto") {
+    applyTheme("auto");
+  }
 
-    localStorage.getItem("veya_theme") === "light"
+});
+
+/* FONT SETTINGS */
+
+function applyFont() {
+
+  document.documentElement.style.setProperty(
+
+    "--font-size",
+
+    fontSize+"px"
 
   );
 
-} catch {
+  $("fontValue").textContent =
+    fontSize+" px";
 
-  applyTheme(false);
+  $("fontExample").style.fontSize =
+    fontSize+"px";
+
+  $("fontMinus").disabled =
+    fontSize <= 16;
+
+  $("fontPlus").disabled =
+    fontSize >= 32;
+
+  setLocal("veya_font",String(fontSize));
 
 }
 
-/* =========================================
+function changeFont(direction) {
+
+  const sizes = [16,18,20,24,32];
+
+  const index = Math.max(
+
+    0,
+
+    Math.min(
+
+      sizes.length-1,
+
+      sizes.indexOf(fontSize)+direction
+
+    )
+
+  );
+
+  fontSize = sizes[index];
+
+  applyFont();
+
+  haptic();
+
+}
+
+/* SETTINGS */
+
+function updateSettings() {
+
+  $("defaultModeValue").textContent =
+    modes[currentMode];
+
+  $("hapticValue").textContent =
+
+    hapticEnabled
+
+      ? "Включена"
+
+      : "Выключена";
+
+  $("hapticButton").setAttribute(
+
+    "aria-pressed",
+
+    String(hapticEnabled)
+
+  );
+
+  applyFont();
+}
+
+function openSettings() {
+
+  if (busy()) {
+
+    notify("Дождись завершения ответа.");
+
+    return;
+
+  }
+
+  updateSettings();
+
+  $("settingsDialog").showModal();
+
+  haptic();
+}
+
+$("settingsButton").onclick =
+  openSettings;
+
+$("settingsTextButton").onclick =
+  openSettings;
+
+$("closeSettings").onclick = () =>
+
+  $("settingsDialog").close();
+
+document.querySelectorAll("[data-theme]")
+.forEach(button => {
+
+  button.onclick = () => {
+
+    applyTheme(button.dataset.theme);
+
+    haptic();
+
+  };
+
+});
+
+$("fontMinus").onclick = () =>
+  changeFont(-1);
+
+$("fontPlus").onclick = () =>
+  changeFont(1);
+
+$("hapticButton").onclick = () => {
+
+  hapticEnabled = !hapticEnabled;
+
+  setLocal(
+
+    "veya_haptic",
+
+    String(hapticEnabled)
+
+  );
+
+  updateSettings();
+
+  haptic();
+
+};
+
+$("defaultMode").onclick = () => {
+
+  const list = ["fast","deep","search"];
+
+  const next = list[
+
+    (list.indexOf(currentMode)+1)%list.length
+
+  ];
+
+  setMode(next);
+
+  updateSettings();
+
+};
+
+$("settingsArchive").onclick = () => {
+
+  $("settingsDialog").close();
+
+  showArchive(true);
+
+};
+
+/* CLEAR HISTORY */
+
+$("clearButton").onclick = async () => {
+
+  if (busy()) return;
+
+  managing = true;
+
+  updateControls();
+
+  $("settingsDialog").close();
+
+  try {
+
+    const approved = await askDialog({
+
+      title:"Очистить историю?",
+
+      description:
+
+        "Все локальные чаты, включая архив "+
+        "и защищённые переписки, будут удалены. "+
+        "Серверная история останется.",
+
+      confirm:"Удалить всё"
+
+    });
+
+    if (!approved) return;
+
+    const previous = chats;
+
+    const previousUnlocked = unlocked;
+
+    chats = [];
+
+    unlocked = null;
+
+    if (!save()) {
+
+      chats = previous;
+
+      unlocked = previousUnlocked;
+
+      return;
+
+    }
+
+    let removed = true;
+
+    try {
+
+      localStorage.removeItem(oldStorageKey);
+
+    } catch {
+
+      removed = false;
+
+    }
+
+    activeId = null;
+
+    archiveView = false;
+
+    resetComposer();
+
+    closeMenu();
+
+    render();
+
+    notify(removed
+
+      ? "Локальная история очищена"
+
+      : "Старая локальная копия могла сохраниться."
+
+    );
+
+  } finally {
+
+    managing = false;
+
+    updateControls();
+
+  }
+
+};
+
+/* =====================================
    BUTTON EVENTS
-   ========================================= */
+   ===================================== */
 
 $("menuButton").onclick = openMenu;
 
@@ -2935,189 +5279,56 @@ $("newButton").onclick = newChat;
 
 $("sidebarNew").onclick = newChat;
 
-$("historySearch").oninput = renderHistory;
+$("searchButton").onclick = () => {
 
-/* PLUS MENU */
-
-$("attachButton").onclick = () => {
-
-  if (activePopup) {
-
-    closePopup();
-
-    return;
-
-  }
-
-  openPopup(
-    "plusMenu",
-    $("attachButton")
-  );
-
-};
-
-$("popupBackdrop").onclick = closePopup;
-
-$("pluginsButton").onclick = () => {
-
-  openPopup(
-    "pluginsMenu",
-    $("attachButton")
-  );
-
-};
-
-$("backToPlus").onclick = () => {
-
-  openPopup(
-    "plusMenu",
-    $("attachButton")
-  );
-
-};
-
-$("modelButton").onclick = () => {
-
-  openPopup(
-    "pluginsMenu",
-    $("modelButton")
-  );
-
-};
-
-$("thinkButton").onclick = () => {
-
-  setMode(
-
-    currentMode === "deep"
-      ? "fast"
-      : "deep"
-
-  );
-
-  closePopup();
-
-};
-
-$("activeModeChip").onclick = () => {
-
-  setMode("fast");
-
-};
-
-document.querySelectorAll("[data-mode]")
-  .forEach(button => {
-
-    button.onclick = () => {
-
-      setMode(button.dataset.mode);
-
-      closePopup();
-
-    };
-
-  });
-
-/* CAMERA AND FILES */
-
-$("cameraButton").onclick = () => {
-
-  closePopup();
-
-  $("cameraInput").click();
-
-};
-
-$("photoButton").onclick = () => {
-
-  closePopup();
-
-  $("photoInput").click();
-
-};
-
-$("fileButton").onclick = () => {
-
-  closePopup();
-
-  $("documentInput").click();
-
-};
-
-$("photoInput").onchange = () => {
-
-  readPhoto($("photoInput").files[0]);
-
-};
-
-$("cameraInput").onchange = () => {
-
-  readPhoto($("cameraInput").files[0]);
-
-};
-
-$("documentInput").onchange = () => {
-
-  readDocument($("documentInput").files[0]);
-
-};
-
-$("removeAttachment").onclick =
-  clearAttachment;
-
-/* VOICE */
-
-$("micButton").onclick = voiceInput;
-
-/* SETTINGS */
-
-$("themeButton").onclick = () => {
-
-  applyTheme(
-
-    !document.body.classList.contains("light")
-
-  );
+  $("historySearch").focus();
 
   haptic();
 
 };
 
-$("clearButton").onclick = () => {
+$("historySearch").oninput = renderHistory;
 
-  if (pending) {
+$("archiveButton").onclick = () => {
 
-    notify("Дождись ответа Веи.");
-
-    return;
-
-  }
-
-  if (!confirm(
-
-    "Удалить локальную историю? " +
-
-    "Сообщения в серверной базе останутся."
-
-  )) return;
-
-  chats = [];
-
-  activeId = null;
-
-  save();
-
-  newChat();
-
-  notify("Локальная история очищена.");
+  showArchive(!archiveView);
 
 };
 
-/* SEND */
+$("closeContext").onclick = () =>
+
+  $("contextDialog").close();
+
+$("contextDialog").addEventListener("close",() => {
+
+  $("contextPreview").replaceChildren();
+
+  $("contextActions").replaceChildren();
+
+});
+
+$("attachButton").onclick = () =>
+
+  openPopover("plusMenu",$("attachButton"));
+
+$("modelButton").onclick = () =>
+
+  openPopover("modelMenu",$("modelButton"));
+
+$("menuOverlay").onclick = closePopover;
+
+$("modeTag").onclick = () =>
+
+  setMode("fast");
+
+$("micButton").onclick = voiceInput;
+
+$("removeAttachment").onclick =
+  clearAttachment;
 
 send.onclick = sendMessage;
 
-input.addEventListener("input", () => {
+input.addEventListener("input",() => {
 
   resizeInput();
 
@@ -3125,7 +5336,7 @@ input.addEventListener("input", () => {
 
 });
 
-input.addEventListener("keydown", event => {
+input.addEventListener("keydown",event => {
 
   if (
 
@@ -3135,7 +5346,7 @@ input.addEventListener("keydown", event => {
 
     !event.isComposing &&
 
-    !matchMedia("(pointer: coarse)").matches
+    !matchMedia("(pointer:coarse)").matches
 
   ) {
 
@@ -3147,18 +5358,16 @@ input.addEventListener("keydown", event => {
 
 });
 
-/* QUICK ACTIONS */
-
-chat.addEventListener("click", event => {
+chat.addEventListener("click",event => {
 
   const button =
     event.target.closest("[data-prompt]");
 
-  if (!button || pending) return;
+  if (!button || busy()) return;
 
-  if (button.dataset.quickMode) {
+  if (button.dataset.mode) {
 
-    setMode(button.dataset.quickMode);
+    setMode(button.dataset.mode);
 
   }
 
@@ -3174,13 +5383,63 @@ chat.addEventListener("click", event => {
 
 });
 
-/* CLOSE MENUS */
+/* CLOSE DIALOGS */
 
-document.addEventListener("keydown", event => {
+[
+  "settingsDialog",
+  "contextDialog",
+  "formDialog"
+].forEach(id => {
 
-  if (event.key === "Escape") {
+  const dialog = $(id);
 
-    closePopup();
+  dialog.addEventListener("keydown",event => {
+
+    if (event.key === "Escape") {
+
+      event.stopPropagation();
+
+    }
+
+  });
+
+  dialog.addEventListener("click",event => {
+
+    if (event.target !== dialog) return;
+
+    const rect = dialog.getBoundingClientRect();
+
+    if (
+
+      event.clientX < rect.left ||
+
+      event.clientX > rect.right ||
+
+      event.clientY < rect.top ||
+
+      event.clientY > rect.bottom
+
+    ) {
+
+      dialog.close();
+
+    }
+
+  });
+
+});
+
+document.addEventListener("keydown",event => {
+
+  if (
+
+    event.key === "Escape" &&
+
+    !document.querySelector("dialog[open]")
+
+  ) {
+
+    closePopover();
 
     closeMenu();
 
@@ -3188,15 +5447,105 @@ document.addEventListener("keydown", event => {
 
 });
 
-/* =========================================
+/* AUTO RELOCK */
+
+async function handleRelock() {
+
+  if (
+
+    !relockRequested ||
+
+    !unlocked ||
+
+    busy()
+
+  ) return;
+
+  managing = true;
+
+  updateControls();
+
+  try {
+
+    if (await relockCurrent()) {
+
+      activeId = null;
+
+      relockRequested = false;
+
+      resetComposer();
+
+      render();
+
+    }
+
+  } finally {
+
+    managing = false;
+
+    updateControls();
+
+  }
+
+}
+
+document.addEventListener(
+  "visibilitychange",() => {
+
+    if (document.visibilityState === "hidden") {
+
+      stopRecognition();
+
+      try {
+
+        window.speechSynthesis?.cancel();
+
+      } catch {}
+
+      if ($("contextDialog").open) {
+
+        $("contextDialog").close();
+
+      }
+
+      if (unlocked) {
+
+        relockRequested = true;
+
+        handleRelock();
+
+      }
+
+    } else {
+
+      handleRelock();
+
+    }
+
+  }
+);
+
+/* =====================================
    APPLICATION START
-   ========================================= */
+   ===================================== */
+
+applyTheme(themeMode);
+
+applyFont();
 
 setMode(currentMode);
+
+updateSettings();
 
 updateControls();
 
 render();
+
+if (storageBroken) {
+
+  notify("Не удалось прочитать историю. Старые данные сохранены без изменений.");
+
+}
 
 </script>
 
