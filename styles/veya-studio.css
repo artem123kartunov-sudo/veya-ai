@@ -1,0 +1,1351 @@
+
+/* =========================================
+   VEYA STUDIO 6.0
+   Unified interface system
+   ========================================= */
+
+/* 01 — DARK */
+
+:root {
+    --bg: #000000;
+    --panel: #171717;
+    --surface: #111111;
+    --hover: #242424;
+    --text: #f3f3f3;
+    --muted: #a5a5a5;
+    --border: #2c2c2c;
+    --bubble: #242424;
+
+    --button: #f3f3f3;
+    --button-text: #151515;
+
+    --accent: #beaafa;
+    --accent-soft: #282235;
+    --danger: #ff7777;
+    --link: #a2bdff;
+    --glass: #171717;
+
+    --radius-small: 10px;
+    --radius-card: 16px;
+    --radius-large: 22px;
+
+    --content-width: 740px;
+    --control-size: 44px;
+
+    color-scheme: dark;
+}
+
+/* 02 — LIGHT */
+
+body.light {
+    --bg: #ffffff;
+    --panel: #f5f5f5;
+    --surface: #ffffff;
+    --hover: #ececee;
+    --text: #1c1c1e;
+    --muted: #626269;
+    --border: #dddddf;
+    --bubble: #efeff1;
+
+    --button: #202024;
+    --button-text: #ffffff;
+
+    --accent: #6748b8;
+    --accent-soft: #eee9f9;
+    --danger: #b42332;
+    --link: #315db4;
+    --glass: #f5f5f5;
+
+    color-scheme: light;
+}
+
+/* 03 — AURORA */
+
+body.aurora {
+    --bg: #ede6f6;
+    --panel: #f8f4fc;
+    --surface: #f4eef9;
+    --hover: #e4d9ef;
+    --text: #30243e;
+    --muted: #665872;
+    --border: #d4c6e2;
+    --bubble: #e1d5ed;
+
+    --button: #523a7b;
+    --button-text: #ffffff;
+
+    --accent: #6945a0;
+    --accent-soft: #e6daf3;
+    --danger: #a1264c;
+    --link: #58429c;
+    --glass: #f8f4fc;
+
+    background: var(--bg);
+
+    color-scheme: light;
+}
+
+/* =========================================
+   GLOBAL FOUNDATIONS
+   ========================================= */
+
+body {
+    background: var(--bg);
+    color: var(--text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    min-height: var(--control-size);
+    box-shadow: none;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+button:active {
+    opacity: .72;
+}
+
+svg {
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+::selection {
+    background: var(--accent-soft);
+    color: var(--text);
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+#sidebar {
+    width: min(92%, 360px);
+
+    padding: 12px 12px
+        max(12px, env(safe-area-inset-bottom));
+
+    background: var(--surface);
+
+    border-right: 1px solid var(--border);
+    border-radius: 0 22px 22px 0;
+
+    box-shadow: none;
+
+    overflow: hidden;
+}
+
+#sidebar .sidebar-top {
+    min-height: 52px;
+
+    padding: 0 2px;
+    margin: 0 0 12px;
+
+    gap: 6px;
+}
+
+#sidebar .sidebar-brand {
+    flex: 1;
+
+    min-width: 0;
+    padding-left: 9px;
+}
+
+#sidebar .signature-wordmark {
+    font-size: 27px;
+
+    font-weight: 700;
+    letter-spacing: -1.1px;
+
+    color: var(--text);
+}
+
+/* Remove duplicate search shortcut.
+   Existing search field remains available. */
+
+#sidebar #searchButton {
+    display: none;
+}
+
+#sidebar #closeMenu {
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+    border: 0;
+
+    color: var(--muted);
+
+    border-radius: 12px;
+}
+
+/* All navigation rows share one system */
+
+#sidebar #sidebarNew,
+#sidebar #archiveButton,
+#sidebar #veyaSidebarPlan,
+#sidebar #settingsButton {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 9px 11px;
+
+    gap: 12px;
+
+    font-size: 15px;
+    font-weight: 450;
+    letter-spacing: -.15px;
+
+    color: var(--text);
+
+    background: transparent;
+    border: 0;
+    border-radius: 11px;
+
+    margin: 0 0 3px;
+}
+
+/* New chat: no white highlight */
+
+#sidebar #sidebarNew {
+    background: transparent !important;
+    color: var(--text) !important;
+
+    border: 0;
+
+    font-weight: 550;
+
+    margin-bottom: 8px;
+}
+
+#sidebar #sidebarNew > span:last-child {
+    display: inline !important;
+}
+
+#sidebar #sidebarNew #newIcon {
+    color: var(--text);
+}
+
+#sidebar #sidebarNew:active {
+    background: var(--hover) !important;
+}
+
+#sidebar #newIcon,
+#sidebar #archiveIcon,
+#sidebar #searchIcon,
+#sidebar .sidebar-plan-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 23px;
+
+    width: 23px;
+    height: 23px;
+}
+
+#sidebar #newIcon svg,
+#sidebar #archiveIcon svg,
+#sidebar #searchIcon svg,
+#sidebar .sidebar-plan-icon svg,
+#sidebar #settingsButton > svg:first-child {
+    width: 21px;
+    height: 21px;
+
+    stroke-width: 1.65;
+
+    fill: none;
+    stroke: currentColor;
+}
+
+/* Search */
+
+#sidebar .search-box {
+    min-height: 46px;
+
+    flex-shrink: 0;
+
+    margin: 0 0 10px;
+    padding: 0 11px;
+
+    gap: 10px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#sidebar .search-box input {
+    height: 44px;
+
+    font-size: 16px;
+    color: var(--text);
+}
+
+#sidebar .search-box:focus-within {
+    border-color: var(--accent);
+}
+
+#sidebar .search-box svg {
+    color: var(--muted);
+}
+
+/* Archive */
+
+#sidebar #archiveButton[aria-pressed="true"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+#sidebar .archive-count {
+    margin-left: auto;
+
+    font-size: 12px;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--muted);
+}
+
+/* History */
+
+#sidebar .history {
+    flex: 1;
+    min-height: 0;
+
+    margin-top: 7px;
+    padding-top: 5px;
+
+    border-top: 1px solid var(--border);
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+}
+
+#sidebar .history-title,
+#sidebar .history-group {
+    padding: 12px 10px 6px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--muted);
+}
+
+#sidebar .chat-row {
+    min-height: 46px;
+
+    border-radius: 11px;
+}
+
+#sidebar .chat-row.active {
+    background: var(--hover);
+}
+
+#sidebar .chat-title {
+    min-width: 0;
+
+    padding: 10px 11px;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.35;
+}
+
+#sidebar .chat-more {
+    width: 44px;
+    height: 44px;
+
+    color: var(--muted);
+}
+
+#sidebar .empty {
+    padding: 16px 11px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Bottom navigation */
+
+#sidebar .sidebar-bottom {
+    flex-shrink: 0;
+
+    padding: 8px 0 0;
+    margin-top: 8px;
+
+    border-top: 1px solid var(--border);
+}
+
+#sidebar #veyaSidebarPlan,
+#sidebar #settingsButton {
+    margin: 0;
+
+    min-height: 48px;
+}
+
+#sidebar .sidebar-plan-arrow,
+#sidebar .settings-arrow {
+    width: 16px;
+    height: 16px;
+
+    color: var(--muted);
+}
+
+/* =========================================
+   CHAT HEADER
+   ========================================= */
+
+#app > header,
+body.aurora #app > header {
+    min-height: 56px;
+
+    padding: 6px 12px;
+
+    background: var(--bg);
+}
+
+#app .brand {
+    font-size: 20px;
+
+    font-weight: 650;
+    letter-spacing: -.6px;
+}
+
+#app .header-icon {
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 12px;
+}
+
+#app .header-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* =========================================
+   MAIN CHAT
+   ========================================= */
+
+#chat {
+    padding: 12px 16px 20px;
+
+    scrollbar-width: thin;
+}
+
+#chat .chat-inner {
+    max-width: var(--content-width);
+
+    margin-inline: auto;
+}
+
+.message {
+    margin: 16px 0 24px;
+
+    font-size: var(--font-size);
+    line-height: 1.65;
+
+    letter-spacing: -.15px;
+}
+
+.user .bubble {
+    width: fit-content;
+
+    max-width: 86%;
+
+    padding: 11px 15px;
+
+    border-radius: 19px;
+
+    background: var(--bubble);
+
+    box-shadow: none;
+}
+
+.assistant .bubble {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.assistant .bubble p {
+    margin: 0 0 13px;
+}
+
+.bubble h2 {
+    font-size: 1.25em;
+
+    font-weight: 650;
+
+    line-height: 1.35;
+    letter-spacing: -.35px;
+}
+
+.bubble h3 {
+    font-size: 1.12em;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.bubble pre {
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    margin: 14px 0;
+    padding: 14px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    font-size: 13px;
+    line-height: 1.65;
+
+    tab-size: 4;
+}
+
+.bubble pre code {
+    font-family:
+        ui-monospace,
+        "SFMono-Regular",
+        Menlo,
+        monospace;
+}
+
+.bubble a {
+    color: var(--link);
+
+    text-underline-offset: 3px;
+}
+
+.message-actions {
+    gap: 0;
+
+    margin-top: 5px;
+}
+
+.message-actions .action {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 10px;
+
+    color: var(--muted);
+}
+
+.message-actions .action svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* =========================================
+   EMPTY CHAT
+   ========================================= */
+
+.welcome h1 {
+    font-size: clamp(26px, 7vw, 35px);
+
+    font-weight: 550;
+
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.quick-actions {
+    max-width: 440px;
+
+    gap: 7px;
+}
+
+.quick,
+body.aurora .quick {
+    min-height: 44px;
+
+    padding: 10px 13px;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+/* =========================================
+   COMPOSER
+   ========================================= */
+
+#app > footer,
+body.aurora #app > footer {
+    padding: 7px 10px
+        max(9px, env(safe-area-inset-bottom));
+
+    background: var(--bg);
+}
+
+#app .composer,
+body.aurora #app .composer {
+    width: 100%;
+
+    max-width: var(--content-width);
+
+    padding: 6px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: 23px;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+#app .composer:focus-within {
+    border-color: var(--muted);
+}
+
+#app #input {
+    min-height: 48px;
+
+    padding: 10px 11px;
+
+    color: var(--text);
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+#app .toolbar {
+    display: flex;
+    align-items: center;
+
+    gap: 2px;
+
+    min-width: 0;
+}
+
+#app .toolbar .spacer {
+    min-width: 0;
+}
+
+#app .toolbar .tool,
+#app .toolbar .send {
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+#app .toolbar svg {
+    width: 21px;
+    height: 21px;
+}
+
+#app #voiceButton {
+    background: var(--hover);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+}
+
+#app #send {
+    background: var(--button);
+
+    color: var(--button-text);
+
+    box-shadow: none;
+}
+
+#app #send:disabled {
+    opacity: .30;
+}
+
+#app #thinkToggle {
+    min-height: 44px;
+
+    padding-inline: 9px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    border-radius: 16px;
+
+    color: var(--muted);
+}
+
+#app #thinkToggle.active {
+    color: var(--accent);
+
+    background: var(--accent-soft);
+}
+
+#app #modeTag {
+    min-height: 44px;
+
+    padding: 0 5px;
+
+    color: var(--accent);
+}
+
+#app .attachment {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.disclaimer {
+    font-size: 10px;
+
+    line-height: 1.45;
+
+    color: var(--muted);
+}
+
+/* =========================================
+   DIALOGS
+   ========================================= */
+
+dialog:not(#voiceDialog),
+body.aurora dialog:not(#voiceDialog) {
+    color: var(--text);
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: none;
+
+    scrollbar-width: thin;
+
+    overscroll-behavior: contain;
+}
+
+dialog:not(#voiceDialog)::backdrop,
+#veyaPlanDialog::backdrop {
+    background: #0007;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+#settingsDialog,
+#chatgptSettingsDialog,
+#personalityDialog,
+#memoryDialog {
+    width: min(94%, 440px);
+
+    border-radius: 22px;
+
+    padding-inline: 14px;
+}
+
+/* Consistent headings */
+
+#settingsDialog > .dialog-header,
+#chatgptSettingsDialog .cgpt-head,
+#personalityDialog .cgpt-head,
+#memoryDialog .cgpt-head,
+body.aurora #settingsDialog > .dialog-header,
+body.aurora #chatgptSettingsDialog .cgpt-head,
+body.aurora #personalityDialog .cgpt-head,
+body.aurora #memoryDialog .cgpt-head {
+    min-height: 58px;
+
+    background: var(--panel);
+
+    border-bottom: 1px solid var(--border);
+}
+
+#settingsDialog .dialog-header h2,
+#chatgptSettingsDialog .cgpt-head h2,
+#personalityDialog .cgpt-head h2,
+#memoryDialog .cgpt-head h2 {
+    font-size: 19px;
+
+    font-weight: 650;
+
+    letter-spacing: -.5px;
+}
+
+#settingsDialog #closeSettings,
+#chatgptSettingsDialog .cgpt-head .icon,
+#personalityDialog .cgpt-head .icon,
+#memoryDialog .cgpt-head .icon {
+    background: transparent;
+
+    border: 0;
+    border-radius: 12px;
+}
+
+/* Section labels */
+
+#settingsDialog .settings-section,
+#chatgptSettingsDialog .cgpt-title,
+#personalityDialog .cgpt-title,
+#memoryDialog .cgpt-title {
+    margin: 17px 8px 7px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 550;
+
+    letter-spacing: .15px;
+}
+
+/* Settings cards */
+
+.settings-card,
+body.aurora .settings-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    box-shadow: none;
+}
+
+#settingsDialog .settings-card,
+#chatgptSettingsDialog .settings-card,
+#personalityDialog .settings-card,
+#memoryDialog .settings-card {
+    border-radius: 16px;
+}
+
+#settingsDialog .setting-row,
+#chatgptSettingsDialog .cgpt-row {
+    min-height: 50px;
+
+    border-radius: 11px;
+
+    font-size: 15px;
+
+    line-height: 1.4;
+}
+
+/* =========================================
+   THEME SELECTOR
+   ========================================= */
+
+#settingsDialog .theme-option {
+    min-height: 66px;
+
+    border-radius: 11px;
+
+    font-size: 11px;
+}
+
+#settingsDialog .theme-option.selected,
+body.aurora #settingsDialog .theme-option.selected {
+    background: var(--accent-soft);
+
+    border-color: var(--accent);
+
+    color: var(--accent);
+}
+
+#settingsDialog .theme-preview {
+    height: 30px;
+
+    border-radius: 7px;
+}
+
+/* =========================================
+   PERSONALIZATION
+   ========================================= */
+
+#chatgptSettingsDialog .cgpt-trait {
+    min-height: 50px;
+
+    padding: 3px 10px;
+}
+
+#chatgptSettingsDialog .cgpt-trait select {
+    min-height: 44px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--text);
+}
+
+#chatgptSettingsDialog .personal-instructions-card {
+    background: var(--surface);
+
+    border-radius: 16px;
+
+    padding: 9px;
+}
+
+#chatgptSettingsDialog #veyaCustomInstructions,
+.memory-editor,
+.form-input {
+    background: var(--panel);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    font-size: 16px;
+}
+
+#chatgptSettingsDialog #veyaSaveInstructions {
+    background: var(--button);
+
+    color: var(--button-text);
+
+    border-radius: 11px;
+}
+
+/* =========================================
+   MEMORY
+   ========================================= */
+
+#memoryDialog .memory-toggle {
+    min-height: 60px;
+
+    padding: 9px 11px;
+
+    gap: 10px;
+}
+
+#memoryDialog .memory-toggle strong {
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+#memoryDialog .memory-toggle small {
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+#memoryDialog .memory-entry {
+    gap: 4px;
+
+    padding: 10px;
+}
+
+#memoryDialog .memory-entry .icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 10px;
+}
+
+#memoryDialog .memory-add {
+    min-height: 44px;
+
+    border-radius: 11px;
+
+    background: var(--hover);
+
+    color: var(--text);
+}
+
+#memoryDialog #memoryCloudToggle,
+#memoryDialog #memoryAutoToggle {
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+#memoryDialog .memory-clear,
+#settingsDialog .danger {
+    color: var(--danger);
+}
+
+/* =========================================
+   SUBSCRIPTIONS
+   ========================================= */
+
+#veyaPlanDialog {
+    background: var(--panel);
+
+    color: var(--text);
+
+    border-radius: 22px;
+}
+
+#veyaPlanDialog > .dialog-header {
+    background: var(--panel);
+}
+
+.veya-plan-card,
+.veya-usage {
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    background: var(--surface);
+
+    box-shadow: none;
+}
+
+.veya-plan-card.active {
+    border-color: var(--accent);
+}
+
+.veya-plan-head strong {
+    font-size: 19px;
+
+    font-weight: 650;
+
+    letter-spacing: -.3px;
+}
+
+.veya-plan-buy {
+    min-height: 46px;
+
+    border-radius: 11px;
+
+    background: var(--button);
+
+    color: var(--button-text);
+}
+
+.veya-usage-fill {
+    background: var(--accent);
+}
+
+.veya-plan-note,
+.veya-plan-desc {
+    color: var(--muted);
+
+    line-height: 1.5;
+}
+
+/* =========================================
+   MENUS AND ACTION SHEETS
+   ========================================= */
+
+.popover {
+    background: var(--panel);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.menu-item {
+    min-height: 50px;
+
+    padding: 7px 10px;
+
+    gap: 11px;
+
+    border-radius: 11px;
+
+    font-size: 15px;
+}
+
+.menu-icon,
+body.aurora .menu-icon {
+    background: transparent;
+
+    border-radius: 11px;
+
+    width: 36px;
+    height: 36px;
+}
+
+.menu-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.menu-label small {
+    color: var(--muted);
+}
+
+.context-preview,
+body.aurora .context-preview {
+    background: var(--surface);
+
+    border-radius: 14px;
+}
+
+.context-actions {
+    border-radius: 14px;
+
+    background: var(--surface);
+}
+
+.dialog-actions button {
+    min-width: 0;
+
+    min-height: 44px;
+
+    padding: 9px 12px;
+
+    border-radius: 11px;
+}
+
+.dialog-actions .primary {
+    background: var(--button);
+
+    color: var(--button-text);
+}
+
+.overlay,
+.menu-overlay.effort-overlay {
+    background: #0006;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* =========================================
+   VOICE MODE
+   ========================================= */
+
+#voiceDialog {
+    background: var(--bg);
+
+    color: var(--text);
+
+    color-scheme: inherit;
+}
+
+#voiceDialog::backdrop {
+    background: var(--bg);
+}
+
+#voiceDialog .voice-top button,
+#voiceDialog .voice-controls > button {
+    background: var(--panel);
+
+    color: var(--text);
+
+    border-color: var(--border);
+
+    box-shadow: none;
+}
+
+#voiceDialog .voice-composer {
+    background: var(--panel);
+
+    border-color: var(--border);
+}
+
+#voiceDialog .voice-composer input {
+    color: var(--text);
+
+    caret-color: var(--accent);
+}
+
+#voiceDialog .voice-composer input::placeholder,
+#voiceDialog #voiceState,
+#voiceDialog #voiceDetail,
+#voiceDialog .voice-footer {
+    color: var(--muted);
+}
+
+#voiceDialog #voiceEnd {
+    background: var(--button) !important;
+
+    color: var(--button-text) !important;
+
+    border-color: var(--border) !important;
+}
+
+#voiceDialog[data-state="error"] #voiceState {
+    color: var(--danger);
+}
+
+/* =========================================
+   CUSTOM WALLPAPERS
+   ========================================= */
+
+#chat.has-wallpaper .assistant .bubble {
+    background: rgba(12,15,22,.85);
+
+    color: #ffffff;
+
+    padding: 14px 16px;
+}
+
+#chat.has-wallpaper .user .bubble {
+    background: rgba(41,45,56,.94);
+
+    color: #ffffff;
+}
+
+#chat.has-wallpaper .action {
+    color: #ffffff;
+}
+
+#chat.has-wallpaper .quick {
+    background: rgba(12,15,22,.82);
+
+    color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE INTERFACE
+   ========================================= */
+
+@media (max-width: 410px) {
+    #app #modeTag span:last-child {
+        display: none;
+    }
+}
+
+@media (max-width: 370px) {
+
+    #sidebar {
+        padding-inline: 10px;
+    }
+
+    #sidebar .signature-wordmark {
+        font-size: 25px;
+    }
+
+    #app > header {
+        padding-inline: 9px;
+    }
+
+    #chat {
+        padding-inline: 12px;
+    }
+
+    #app > footer {
+        padding-inline: 7px;
+    }
+
+    #app .composer {
+        padding: 5px;
+    }
+
+    #app .toolbar {
+        gap: 0;
+    }
+
+    #app #thinkToggle {
+        min-width: 44px;
+
+        padding: 0 5px;
+    }
+
+    #app #thinkToggle .think-full {
+        display: none;
+    }
+
+    #app #thinkToggle .think-short {
+        display: inline;
+    }
+
+    #app #thinkToggle svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    #settingsDialog,
+    #chatgptSettingsDialog,
+    #personalityDialog,
+    #memoryDialog {
+        padding-inline: 10px;
+    }
+}
+
+@media (max-width: 345px) {
+
+    #app #thinkToggle .think-short {
+        display: none;
+    }
+
+    #app #thinkToggle {
+        justify-content: center;
+    }
+}
+
+/* Desktop and tablets */
+
+@media (min-width: 768px) {
+
+    #app > header {
+        padding-inline: 24px;
+    }
+
+    #chat {
+        padding-inline: 24px;
+    }
+
+    #app > footer {
+        padding-inline: 24px;
+    }
+}
+
+/* Hover only for mouse and trackpad */
+
+@media (hover: hover) {
+
+    #sidebar #sidebarNew:hover {
+        background: var(--hover) !important;
+    }
+
+    #sidebar #veyaSidebarPlan:hover,
+    #sidebar #archiveButton:hover,
+    #sidebar #settingsButton:hover,
+    #app .header-icon:hover {
+        background: var(--hover);
+    }
+}
+
+/* END VEYA STUDIO 6.0 */
