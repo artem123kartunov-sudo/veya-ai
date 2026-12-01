@@ -2575,7 +2575,7 @@ body.aurora .context-preview {
 </style>
 
 <!-- VEYA STUDIO 6.0 -->
-<link rel="stylesheet" href="styles/veya-studio.css?v=6.0.1">
+<link rel="stylesheet" href="styles/veya-studio.css?v=6.0.2">
 </head>
 <body>
 <div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main><footer><div class="composer"><div class="attachment" id="attachment" hidden><img id="preview" alt="Вложение" hidden><span id="attachmentName"></span><button class="icon" id="removeAttachment" aria-label="Убрать вложение">×</button></div><textarea id="input" rows="1" maxlength="8000" aria-label="Сообщение Вее" placeholder="Спроси Вею"></textarea><div class="toolbar"><button class="tool" id="attachButton" aria-label="Добавить" aria-expanded="false"></button><button class="think-toggle" id="thinkToggle" type="button" aria-label="Думай усерднее" aria-expanded="false" aria-pressed="false"><span id="thinkToggleIcon"></span><span class="think-full" id="thinkToggleLabel">Думай усерднее</span><span class="think-short" id="thinkToggleShort">Думай</span></button><button class="mode-tag" id="modeTag" hidden><span id="modeTagIcon"></span><span id="modeTagText"></span></button><div class="spacer"></div><button class="tool" id="micButton" aria-label="Микрофон"></button><button type="button" class="tool" id="voiceButton" aria-label="Голосовой режим"></button><button class="send" id="send" aria-label="Отправить"></button></div></div><p class="disclaimer">Вея может ошибаться. Проверяйте важную информацию.</p></footer></div>
@@ -2809,7 +2809,7 @@ body.aurora .context-preview {
 
         </div>
 
-        <small>Studio 6.0.1</small>
+        <small>Studio 6.0.2</small>
 
     </div>
 
@@ -2988,7 +2988,41 @@ body.aurora .context-preview {
  <button type="button" class="memory-clear" id="memoryClear">Очистить память</button>
  <p class="cgpt-note" style="margin-top:12px">Память хранится локально и, при включённой синхронизации, в облаке Веи. Подходящие записи передаются серверу вместе с запросом. Защищённые чаты не используются. Удаление записей не удаляет историю переписок и ранее отправленные данные. Не сохраняйте пароли и ключи.</p>
 </dialog>
-<dialog class="context-dialog" id="contextDialog" aria-label="Управление чатом"><div class="context-preview" id="contextPreview" tabindex="-1" autofocus></div><div class="context-actions" id="contextActions"></div><button class="setting-row" id="closeContext">Закрыть</button></dialog><dialog class="form-dialog" id="formDialog" aria-labelledby="formTitle"><form id="formBody"><h2 id="formTitle"></h2><p class="description" id="formDescription"></p><label id="formLabel" for="formInput"></label><input id="formInput" class="form-input" autocomplete="off"><div class="dialog-actions"><button type="button" id="formCancel">Отмена</button><button type="submit" class="primary" id="formConfirm">Готово</button></div></form></dialog>
+
+<dialog class="context-dialog"
+        id="contextDialog"
+        aria-label="Управление чатом">
+
+    <div class="studio-context-header">
+
+        <div class="context-preview"
+             id="contextPreview"
+             tabindex="-1"
+             autofocus>
+        </div>
+
+        <button type="button"
+                class="icon"
+                id="closeContext"
+                aria-label="Закрыть меню">
+
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="m6 6 12 12M18 6 6 18"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+    <div class="context-actions"
+         id="contextActions">
+    </div>
+
+</dialog>
+<dialog class="form-dialog" id="formDialog" aria-labelledby="formTitle"><form id="formBody"><h2 id="formTitle"></h2><p class="description" id="formDescription"></p><label id="formLabel" for="formInput"></label><input id="formInput" class="form-input" autocomplete="off"><div class="dialog-actions"><button type="button" id="formCancel">Отмена</button><button type="submit" class="primary" id="formConfirm">Готово</button></div></form></dialog>
 <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" aria-label="Выбрать фото" hidden><input type="file" id="cameraFile" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Сделать фото" hidden><input type="file" id="documentFile" accept=".txt,.md,.csv,.json,.xml,.html,.css,.js,.py,.sql,.log,.yaml,.yml" aria-label="Выбрать файл" hidden><div class="notice" id="notice" role="status" hidden></div>
 <template id="welcomeTemplate"><section class="welcome"><h1>Чем могу помочь?</h1><div class="quick-actions"><button class="quick" data-prompt="Помоги придумать интересную идею">Создать идею</button><button class="quick" data-prompt="Помоги написать текст">Написать текст</button><button class="quick" data-mode="deep" data-prompt="Помоги разобраться в сложном вопросе">Разобраться</button><button class="quick" data-mode="search" data-prompt="Помоги найти актуальную информацию">Найти информацию</button></div></section></template>
 <dialog id="voiceDialog" aria-labelledby="voiceTitle"><h2 id="voiceTitle" class="voice-sr">Голосовой разговор с Веей</h2><div class="voice-top"><button id="voiceChats" type="button" aria-label="Чаты"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 15h10"/></svg></button><button id="voiceSettings" type="button" aria-label="Настройки"><svg viewBox="0 0 24 24"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button></div><div class="voice-center"><button class="voice-orb-wrap" id="voiceOrb" type="button" aria-label="Управление голосовым разговором"><span class="voice-orb" aria-hidden="true"><canvas id="auroraOrbCanvas" width="512" height="512"></canvas></span></button><div class="voice-information"><div id="voiceState" role="status" aria-live="polite">Подключаюсь…</div><p id="voiceDetail"></p></div><div id="voiceTranscript" aria-hidden="true"></div></div><div class="voice-controls"><form class="voice-composer" id="voiceForm"><button type="button" id="voiceAttach" aria-label="Вложения в обычном чате"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><input id="voiceText" aria-label="Сообщение Вее" placeholder="Спросить Вею" maxlength="3000" autocomplete="off" enterkeyhint="send"><button id="voiceSend" type="submit" aria-label="Отправить текст" disabled><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form><button id="voiceMute" type="button" aria-label="Выключить микрофон" aria-pressed="false"></button><button id="voiceEnd" type="button" aria-label="Завершить разговор"></button></div><p class="voice-footer">ИИ-голос · потоковая речь OpenAI Realtime</p><audio id="voiceAudio" playsinline preload="auto"></audio></dialog>
@@ -3073,7 +3107,251 @@ async function selectChat(c){if(busy())return;managing=true;updateControls();try
 function syncInert(){$('app').inert=$('sidebar').classList.contains('open')||!!openedMenu}function openMenu(){closePopover();input.blur();$('sidebar').inert=false;$('sidebar').classList.add('open');$('overlay').hidden=false;syncInert();renderHistory();haptic()}function closeMenu(){$('sidebar').classList.remove('open');$('sidebar').inert=true;$('overlay').hidden=true;syncInert()}function showArchive(v){if(busy())return;archiveView=v;$('historySearch').value='';renderHistory();haptic()}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function renderHistory(){const list=$('history'),q=$('historySearch').value.toLowerCase().trim();list.replaceChildren();$('historyTitle').textContent='Архивные чаты';$('historyTitle').hidden=!archiveView;$('archiveLabel').textContent=archiveView?'← Все чаты':'Архив';$('archiveCount').textContent=chats.filter(c=>c.archived).length;$('archiveButton').setAttribute('aria-pressed',String(archiveView));const filtered=chats.filter(c=>c.archived===archiveView&&(displayTitle(c).toLowerCase().includes(q)||(!isLocked(c)&&c.messages.some(m=>m.content.toLowerCase().includes(q))))).sort((a,b)=>Number(b.pinned)-Number(a.pinned));if(!filtered.length){list.append(el('div','empty',q?'Ничего не найдено':archiveView?'Архив пока пуст':'Здесь появятся чаты'));return}let group=null;filtered.forEach(c=>{const g=c.pinned?'Закреплённые':'Недавние';if(!archiveView&&g!==group){list.append(el('div','history-group',g));group=g}const row=el('div','chat-row'+(c.id===activeId?' active':'')),b=el('button','chat-title'),more=el('button','chat-more');if(c.pinned)b.insertAdjacentHTML('beforeend',svg('pin'));if(isLocked(c))b.insertAdjacentHTML('beforeend',svg('lock'));b.append(el('span','',displayTitle(c)));more.innerHTML=svg('more');more.setAttribute('aria-label','Управление чатом');more.onclick=()=>openContext(c);let timer,pressed=false,x=0,y=0;const cancel=()=>clearTimeout(timer);b.addEventListener('pointerdown',e=>{if(e.button!==0)return;cancel();pressed=false;x=e.clientX;y=e.clientY;timer=setTimeout(()=>{if(!busy()){pressed=true;openContext(c)}},480)});b.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>12)cancel()});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,cancel));b.oncontextmenu=e=>{e.preventDefault();cancel();pressed=true;openContext(c)};b.onclick=()=>{if(pressed){pressed=false;return}selectChat(c)};b.onkeydown=e=>{if(e.key==='ContextMenu'||e.shiftKey&&e.key==='F10'){e.preventDefault();openContext(c)}};row.append(b,more);list.append(row)})}
-function openContext(c){if(busy()||$('contextDialog').open)return;const p=$('contextPreview'),a=$('contextActions');p.replaceChildren(el('strong','',displayTitle(c)));a.replaceChildren();if(isLocked(c))p.append(el('p','description','Переписка защищена локальным паролем.'));else c.messages.slice(-4).forEach(m=>p.append(el('div','preview-message '+m.role,m.content.slice(0,850))));[['pin','pin',c.pinned?'Открепить':'Закрепить'],['rename','rename','Переименовать'],['lock',isLocked(c)?'unlock':'lock',isLocked(c)?'Снять блокировку':'Заблокировать чат'],['archive','archive',c.archived?'Вернуть из архива':'Архивировать'],...(!isLocked(c)?[['wallpaper','photo','Фон чата']]:[]),['delete','trash','Удалить']].forEach(([action,icon,label])=>{const b=el('button','setting-row'+(action==='delete'?' danger':''));b.dataset.action=action;b.innerHTML=svg(icon);b.append(el('span','',label));b.onclick=()=>{$('contextDialog').close();if(action==='wallpaper')openWallpaper(c);else manageChat(action,c)};a.append(b)});$('contextDialog').showModal();p.focus({preventScroll:true});haptic()}
+
+function openContext(c) {
+
+    const dialog = $('contextDialog');
+
+    if (busy() || dialog.open) return;
+
+    const preview = $('contextPreview');
+    const actions = $('contextActions');
+
+    preview.replaceChildren(
+        el('strong', 'studio-context-title',
+            displayTitle(c))
+    );
+
+    actions.replaceChildren();
+
+    const locked = isLocked(c);
+
+    if (locked) {
+
+        preview.append(
+            el(
+                'p',
+                'studio-context-description',
+                'Защищённый чат'
+            )
+        );
+
+    } else {
+
+        const last = c.messages
+            .slice()
+            .reverse()
+            .find(m =>
+                typeof m.content === 'string' &&
+                m.content.trim()
+            );
+
+        const description = last
+            ? last.content
+                .replace(/\s+/g, ' ')
+                .trim()
+                .slice(0, 150)
+            : 'Новый диалог';
+
+        preview.append(
+            el(
+                'p',
+                'studio-context-description',
+                description
+            )
+        );
+    }
+
+
+    // Unified monochrome icons
+
+    const actionIcons = {
+
+        rename: `
+            <path d="M12 5H5a2 2 0 0 0-2 2v12
+                     a2 2 0 0 0 2 2h12
+                     a2 2 0 0 0 2-2v-7"/>
+            <path d="m16 3 5 5M10 14l2-5
+                     6-6 3 3-6 6-5 2Z"/>
+        `,
+
+        pin: `
+            <path d="m15 3 6 6-4 2-3 3v4
+                     l-2 2-8-8 2-2h4l3-3Z"/>
+            <path d="m8 16-5 5"/>
+        `,
+
+        archive: `
+            <rect x="3" y="3.5"
+                  width="18" height="5" rx="1.8"/>
+            <path d="M5 8.5v10
+                     a2 2 0 0 0 2 2h10
+                     a2 2 0 0 0 2-2v-10"/>
+            <path d="M10 12h4"/>
+        `,
+
+        wallpaper: `
+            <rect x="3" y="3"
+                  width="18" height="18" rx="4"/>
+            <circle cx="8" cy="8" r="1.6"/>
+            <path d="m3 17 6-6 4 4 4-5 4 5"/>
+        `,
+
+        lock: `
+            <rect x="5" y="10"
+                  width="14" height="11" rx="3"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            <path d="M12 14v3"/>
+        `,
+
+        unlock: `
+            <rect x="5" y="10"
+                  width="14" height="11" rx="3"/>
+            <path d="M8 10V7a4 4 0 0 1 7-2"/>
+            <path d="M12 14v3"/>
+        `,
+
+        delete: `
+            <path d="M4 6h16M9 6V3h6v3"/>
+            <path d="m6 6 1 13a2 2 0 0 0 2 2h6
+                     a2 2 0 0 0 2-2l1-13"/>
+            <path d="M10 10v7M14 10v7"/>
+        `
+    };
+
+    function actionSVG(name) {
+
+        return `
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.65"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                ${actionIcons[name] || ''}
+
+            </svg>
+        `;
+    }
+
+    function addAction(action, icon, label) {
+
+        const button = el(
+            'button',
+            'setting-row studio-context-row' +
+            (action === 'delete' ? ' danger' : '')
+        );
+
+        button.type = 'button';
+        button.dataset.action = action;
+
+        button.innerHTML = actionSVG(icon);
+
+        button.append(
+            el('span', '', label)
+        );
+
+        button.onclick = () => {
+
+            dialog.close();
+
+            if (action === 'wallpaper') {
+
+                openWallpaper(c);
+
+            } else {
+
+                manageChat(action, c);
+            }
+        };
+
+        actions.append(button);
+    }
+
+    function divider() {
+
+        const line = el(
+            'div',
+            'studio-context-divider'
+        );
+
+        line.setAttribute(
+            'aria-hidden',
+            'true'
+        );
+
+        actions.append(line);
+    }
+
+
+    // MAIN ACTIONS
+
+    addAction(
+        'rename',
+        'rename',
+        'Переименовать'
+    );
+
+    addAction(
+        'pin',
+        'pin',
+        c.pinned
+            ? 'Открепить'
+            : 'Закрепить'
+    );
+
+    divider();
+
+
+    // CHAT MANAGEMENT
+
+    addAction(
+        'archive',
+        'archive',
+        c.archived
+            ? 'Вернуть из архива'
+            : 'Архивировать'
+    );
+
+    if (!locked) {
+
+        addAction(
+            'wallpaper',
+            'wallpaper',
+            'Фон чата'
+        );
+    }
+
+    addAction(
+        'lock',
+        locked ? 'unlock' : 'lock',
+        locked
+            ? 'Снять блокировку'
+            : 'Заблокировать чат'
+    );
+
+    divider();
+
+
+    // DESTRUCTIVE ACTION
+
+    addAction(
+        'delete',
+        'delete',
+        'Удалить чат'
+    );
+
+    dialog.showModal();
+
+    preview.focus({
+        preventScroll: true
+    });
+
+    haptic();
+}
+
 function changeChat(c,changes){const old={...c};Object.assign(c,changes);if(save())return true;Object.assign(c,old);return false}
 async function manageChat(action,c){if(busy())return;managing=true;updateControls();try{if(action==='pin'){if(c.archived){notify('Сначала верни чат из архива.');return}if(changeChat(c,{pinned:!c.pinned}))notify(c.pinned?'Чат закреплён':'Чат откреплён')}
 if(action==='rename'){if(isLocked(c)&&unlocked?.id!==c.id){notify('Сначала открой защищённый чат.');return}const t=await ask({title:'Переименовать чат',type:'text',value:c.title,confirm:'Сохранить'});if(typeof t==='string'&&t.trim()){const old=c.title;c.title=t.trim().slice(0,100);if(!await persistChat(c))c.title=old}}

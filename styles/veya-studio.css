@@ -1411,3 +1411,260 @@ body.aurora .context-preview {
 
 /* END VEYA CLEAN HOME 6.0.1 */
 
+
+
+/* VEYA COMPACT ACTION MENU 6.0.2 */
+
+#contextDialog {
+
+    width: min(calc(100% - 28px), 380px);
+
+    max-height: calc(var(--height) - 28px);
+
+    padding: 9px;
+
+    background: var(--panel);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 23px;
+
+    box-shadow: none;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+
+/* HEADER */
+
+#contextDialog .studio-context-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px 5px 11px 11px;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+#contextDialog #contextPreview {
+
+    flex: 1;
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+
+    overflow: hidden;
+
+    max-height: none;
+}
+
+#contextDialog .studio-context-title {
+
+    display: block;
+
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 17px;
+    font-weight: 650;
+
+    letter-spacing: -.3px;
+    line-height: 1.35;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#contextDialog .studio-context-description {
+
+    margin: 5px 0 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* CLOSE BUTTON */
+
+#contextDialog #closeContext {
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    color: var(--muted);
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 11px;
+
+    padding: 0;
+}
+
+#contextDialog #closeContext svg {
+
+    width: 20px;
+    height: 20px;
+
+    stroke-width: 1.7;
+}
+
+
+/* ACTION GROUPS */
+
+#contextDialog #contextActions {
+
+    padding: 5px 0 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+}
+
+
+/* ACTION ROWS */
+
+#contextDialog .studio-context-row {
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 47px;
+
+    padding: 9px 12px;
+
+    gap: 13px;
+
+    background: transparent;
+    color: var(--text);
+
+    border: 0;
+    border-radius: 11px;
+
+    text-align: left;
+
+    font-size: 15px;
+    font-weight: 450;
+
+    letter-spacing: -.1px;
+    line-height: 1.4;
+
+    box-shadow: none;
+    transition: none;
+}
+
+#contextDialog .studio-context-row svg {
+
+    width: 21px;
+    height: 21px;
+
+    flex: 0 0 21px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+}
+
+#contextDialog .studio-context-row span {
+
+    flex: 1;
+    min-width: 0;
+}
+
+#contextDialog .studio-context-row:active {
+
+    background: var(--hover);
+
+    opacity: 1;
+}
+
+
+/* DIVIDERS */
+
+#contextDialog .studio-context-divider {
+
+    height: 1px;
+
+    margin: 5px 10px;
+
+    background: var(--border);
+}
+
+
+/* DELETE */
+
+#contextDialog .studio-context-row.danger {
+
+    color: var(--danger);
+
+    font-weight: 450;
+}
+
+
+/* HOVER FOR DESKTOP */
+
+@media (hover: hover) {
+
+    #contextDialog .studio-context-row:hover,
+    #contextDialog #closeContext:hover {
+
+        background: var(--hover);
+    }
+}
+
+
+/* SMALL DEVICES */
+
+@media (max-width: 355px) {
+
+    #contextDialog {
+
+        width: calc(100% - 18px);
+    }
+
+    #contextDialog .studio-context-row {
+
+        font-size: 14px;
+
+        padding-inline: 10px;
+
+        gap: 11px;
+    }
+}
+
+/* END VEYA COMPACT ACTION MENU 6.0.2 */
+
