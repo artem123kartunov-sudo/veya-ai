@@ -1349,3 +1349,65 @@ body.aurora .context-preview {
 }
 
 /* END VEYA STUDIO 6.0 */
+
+
+/* VEYA CLEAN HOME 6.0.1 */
+
+.welcome h1 {
+    font-size: clamp(26px, 6.8vw, 34px);
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+}
+
+.welcome .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 340px);
+    gap: 8px;
+}
+
+.welcome .quick-actions .quick {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 8px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.4;
+    text-align: center;
+
+    box-shadow: none;
+    transition: none;
+}
+
+.welcome .quick:active {
+    background: var(--hover);
+}
+
+@media (hover: hover) {
+    .welcome .quick:hover {
+        background: var(--hover);
+    }
+}
+
+#chat.has-wallpaper .welcome .quick {
+    background: rgba(12,15,22,.85);
+    color: #ffffff;
+    border-color: #ffffff38;
+}
+
+/* END VEYA CLEAN HOME 6.0.1 */
+
