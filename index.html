@@ -2341,10 +2341,243 @@ body.aurora .context-preview {
 
 </style>
 
+
+<style>
+
+/* VEYA SIGNATURE SIDEBAR 5.0.1 */
+
+#sidebar .sidebar-top {
+
+    align-items: center;
+
+    min-height: 55px;
+
+    gap: 7px;
+
+    padding: 4px 2px;
+
+    margin-bottom: 14px;
+}
+
+/* PREMIUM WORDMARK */
+
+#sidebar .sidebar-brand {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding-left: 8px;
+}
+
+#sidebar .signature-wordmark {
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 27px;
+
+    font-weight: 700;
+
+    line-height: 1.15;
+
+    letter-spacing: -1.05px;
+
+    color: var(--text);
+
+    white-space: nowrap;
+}
+
+/* HEADER BUTTONS */
+
+#sidebar .sidebar-top .icon {
+
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    color: var(--text);
+
+    box-shadow: none;
+}
+
+#sidebar .sidebar-top .icon svg {
+
+    width: 21px;
+    height: 21px;
+
+    stroke-width: 1.7;
+}
+
+/* ICON ALIGNMENT */
+
+#sidebar #newIcon,
+#sidebar #archiveIcon,
+#sidebar #searchIcon,
+#sidebar .sidebar-plan-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 24px;
+    height: 24px;
+
+    flex: 0 0 24px;
+}
+
+#sidebar #newIcon svg,
+#sidebar #archiveIcon svg,
+#sidebar #searchIcon svg,
+#sidebar .sidebar-plan-icon svg,
+#sidebar #settingsButton > svg:first-child {
+
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* SEARCH */
+
+#sidebar .search-box {
+
+    min-height: 48px;
+
+    border-radius: 14px;
+
+    gap: 10px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+}
+
+/* MAIN ACTIONS */
+
+#sidebar #sidebarNew,
+#sidebar #veyaSidebarPlan,
+#sidebar #archiveButton,
+#sidebar #settingsButton {
+
+    min-height: 48px;
+
+    font-size: 15px;
+
+    letter-spacing: -.15px;
+
+    line-height: 1.4;
+
+    gap: 12px;
+
+    padding: 10px 13px;
+
+    border-radius: 13px;
+
+    box-shadow: none;
+}
+
+/* NEW CHAT */
+
+#sidebar #sidebarNew {
+
+    background: var(--button);
+
+    color: var(--button-text);
+
+    font-weight: 600;
+}
+
+/* SECONDARY ACTIONS */
+
+#sidebar #veyaSidebarPlan,
+#sidebar #archiveButton,
+#sidebar #settingsButton {
+
+    background: transparent;
+
+    color: var(--text);
+
+    font-weight: 450;
+}
+
+#sidebar #veyaSidebarPlan:hover,
+#sidebar #archiveButton:hover,
+#sidebar #settingsButton:hover {
+
+    background: var(--hover);
+}
+
+/* ARROWS */
+
+#sidebar .sidebar-plan-arrow,
+#sidebar .settings-arrow {
+
+    width: 16px;
+    height: 16px;
+
+    stroke-width: 1.7;
+
+    color: var(--muted);
+}
+
+/* HISTORY */
+
+#sidebar .history-title,
+#sidebar .history-group {
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    letter-spacing: .1px;
+
+    color: var(--muted);
+}
+
+/* SMALL SCREENS */
+
+@media(max-width:355px) {
+
+    #sidebar .signature-wordmark {
+
+        font-size: 24px;
+    }
+
+    #sidebar .sidebar-brand {
+
+        padding-left: 3px;
+    }
+
+    #sidebar .sidebar-top {
+
+        gap: 4px;
+    }
+}
+
+/* END VEYA SIGNATURE SIDEBAR 5.0.1 */
+
+</style>
+
 </head>
 <body>
 <div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main><footer><div class="composer"><div class="attachment" id="attachment" hidden><img id="preview" alt="Вложение" hidden><span id="attachmentName"></span><button class="icon" id="removeAttachment" aria-label="Убрать вложение">×</button></div><textarea id="input" rows="1" maxlength="8000" aria-label="Сообщение Вее" placeholder="Спроси Вею"></textarea><div class="toolbar"><button class="tool" id="attachButton" aria-label="Добавить" aria-expanded="false"></button><button class="think-toggle" id="thinkToggle" type="button" aria-label="Думай усерднее" aria-expanded="false" aria-pressed="false"><span id="thinkToggleIcon"></span><span class="think-full" id="thinkToggleLabel">Думай усерднее</span><span class="think-short" id="thinkToggleShort">Думай</span></button><button class="mode-tag" id="modeTag" hidden><span id="modeTagIcon"></span><span id="modeTagText"></span></button><div class="spacer"></div><button class="tool" id="micButton" aria-label="Микрофон"></button><button type="button" class="tool" id="voiceButton" aria-label="Голосовой режим"></button><button class="send" id="send" aria-label="Отправить"></button></div></div><p class="disclaimer">Вея может ошибаться. Проверяйте важную информацию.</p></footer></div>
-<div class="overlay" id="overlay" hidden></div><aside class="sidebar" id="sidebar" inert aria-label="История и настройки"><div class="sidebar-top"><div class="sidebar-brand"><div class="veya-logo">✦</div><div class="brand-name"><strong>Вея</strong><small>VEYA AI</small></div></div><button class="icon" id="searchButton" aria-label="Поиск"></button><button class="icon" id="closeMenu" aria-label="Закрыть">×</button></div><div class="search-box"><span id="searchIcon"></span><input id="historySearch" aria-label="Поиск чатов" placeholder="Поиск"></div><button type="button" class="sidebar-button sidebar-plan-button" id="veyaSidebarPlan" aria-label="Моя подписка"><span class="sidebar-plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M9.2 5.8c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3Z"/><path d="M18 2.5c.4 2.6 1.6 3.8 4.2 4.2-2.6.4-3.8 1.6-4.2 4.2-.4-2.6-1.6-3.8-4.2-4.2 2.6-.4 3.8-1.6 4.2-4.2Z"/></svg></span><span>Моя подписка</span><span class="spacer"></span><svg class="sidebar-plan-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="sidebar-button new-chat-button" id="sidebarNew"><span id="newIcon"></span>Чат<span class="spacer"></span><span>+</span></button><button class="sidebar-button" id="archiveButton"><span id="archiveIcon"></span><span id="archiveLabel">Архив</span><span class="archive-count" id="archiveCount">0</span></button><div class="history-title" id="historyTitle" hidden>Архив</div><div class="history" id="history"></div><div class="sidebar-bottom"><button class="settings-link" id="settingsButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.09a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настроить</span><svg class="settings-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></aside>
+<div class="overlay" id="overlay" hidden></div><aside class="sidebar" id="sidebar" inert aria-label="История и настройки"><div class="sidebar-top"><div class="sidebar-brand"><div class="signature-wordmark">Вея AI</div></div><button class="icon" id="searchButton" aria-label="Поиск"></button><button class="icon" id="closeMenu" aria-label="Закрыть">×</button></div><div class="search-box"><span id="searchIcon"></span><input id="historySearch" aria-label="Поиск чатов" placeholder="Поиск"></div><button type="button" class="sidebar-button sidebar-plan-button" id="veyaSidebarPlan" aria-label="Моя подписка"><span class="sidebar-plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M9.2 5.8c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3Z"/><path d="M18 2.5c.4 2.6 1.6 3.8 4.2 4.2-2.6.4-3.8 1.6-4.2 4.2-.4-2.6-1.6-3.8-4.2-4.2 2.6-.4 3.8-1.6 4.2-4.2Z"/></svg></span><span>Моя подписка</span><span class="spacer"></span><svg class="sidebar-plan-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="sidebar-button new-chat-button" id="sidebarNew"><span id="newIcon"></span><span>Новый чат</span></button><button class="sidebar-button" id="archiveButton"><span id="archiveIcon"></span><span id="archiveLabel">Архив</span><span class="archive-count" id="archiveCount">0</span></button><div class="history-title" id="historyTitle" hidden>Архив</div><div class="history" id="history"></div><div class="sidebar-bottom"><button class="settings-link" id="settingsButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.09a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span><svg class="settings-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></aside>
 
 <dialog class="settings-dialog"
         id="settingsDialog"
@@ -2572,7 +2805,7 @@ body.aurora .context-preview {
 
         </div>
 
-        <small>Signature 5.0</small>
+        <small>Signature 5.0.1</small>
 
     </div>
 
@@ -5169,6 +5402,135 @@ if (syncMeta.enabled) {
 }
 
 /* END VEYA MEMORY CLOUD 1.0 */
+
+
+
+
+/* VEYA SIDEBAR ICON SYSTEM */
+
+{
+
+    const sidebarIcons = {
+
+        search: `
+            <circle cx="11" cy="11" r="6.75"/>
+            <path d="m16 16 4.5 4.5"/>
+        `,
+
+        subscription: `
+            <path d="M12 2.8
+                     20 8
+                     12 21.2
+                     4 8Z"/>
+            <path d="M4 8h16"/>
+            <path d="m9 8 3 13.2L15 8"/>
+            <path d="m9 8 3-5.2L15 8"/>
+        `,
+
+        chat: `
+            <path d="M20.5 11.5
+                     v1.5
+                     a7.5 7.5 0 0 1-7.5 7.5
+                     H8l-5 1.5 1.5-5
+                     V11
+                     A7.5 7.5 0 0 1 12 3.5
+                     h1.5"/>
+            <path d="M18 2.5v8"/>
+            <path d="M14 6.5h8"/>
+        `,
+
+        archive: `
+            <rect x="3" y="3.5"
+                  width="18" height="5" rx="1.8"/>
+            <path d="M5 8.5v10
+                     a2 2 0 0 0 2 2h10
+                     a2 2 0 0 0 2-2v-10"/>
+            <path d="M10 12h4"/>
+        `,
+
+        settings: `
+            <path d="M4 6h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 18h16"/>
+            <circle cx="9" cy="6" r="2.5"
+                    fill="var(--surface)"/>
+            <circle cx="15" cy="12" r="2.5"
+                    fill="var(--surface)"/>
+            <circle cx="10" cy="18" r="2.5"
+                    fill="var(--surface)"/>
+        `,
+
+        close: `
+            <path d="m6 6 12 12"/>
+            <path d="M18 6 6 18"/>
+        `
+
+    };
+
+    function sidebarSVG(name) {
+
+        return `
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                ${sidebarIcons[name]}
+            </svg>
+        `;
+    }
+
+    const replacements = {
+
+        searchButton:'search',
+        searchIcon:'search',
+        newIcon:'chat',
+        archiveIcon:'archive',
+        closeMenu:'close'
+
+    };
+
+    for (
+        const [id, icon]
+        of Object.entries(replacements)
+    ) {
+
+        const node =
+            document.getElementById(id);
+
+        if (node) {
+
+            node.innerHTML =
+                sidebarSVG(icon);
+        }
+    }
+
+    const subscriptionIcon =
+        document.querySelector(
+            '#sidebar .sidebar-plan-icon'
+        );
+
+    if (subscriptionIcon) {
+
+        subscriptionIcon.innerHTML =
+            sidebarSVG('subscription');
+    }
+
+    const settingsIcon =
+        document.querySelector(
+            '#settingsButton > svg:first-child'
+        );
+
+    if (settingsIcon) {
+
+        settingsIcon.outerHTML =
+            sidebarSVG('settings');
+    }
+}
+
+/* END VEYA SIDEBAR ICON SYSTEM */
 
 
 /* APPLICATION START */
