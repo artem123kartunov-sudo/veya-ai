@@ -147,11 +147,595 @@ body.aurora header,body.aurora footer{background:transparent}body.aurora .compos
 .sidebar .history {margin-top:8px;}
 @media(max-height:530px){.sidebar .sidebar-top{margin-bottom:8px;}.sidebar .search-box,.sidebar #veyaSidebarPlan,.sidebar #sidebarNew{margin-bottom:6px;}.sidebar .sidebar-bottom{margin-top:4px;padding-top:4px;}}
 </style>
+
+<style>
+
+/* VEYA MINIMAL SETTINGS 4.8 */
+
+#settingsDialog {
+    width: min(94%, 440px);
+    padding: 0 14px 10px;
+    border-radius: 26px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    box-shadow: none;
+}
+
+#settingsDialog[open] {
+    animation: none;
+}
+
+/* HEADER */
+
+#settingsDialog > .dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    min-height: 62px;
+
+    padding: 9px 2px;
+    margin: 0;
+
+    background: var(--panel);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+body.aurora #settingsDialog > .dialog-header {
+    background: #e5dcf8;
+}
+
+#settingsDialog .dialog-header h2 {
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -.6px;
+}
+
+#settingsDialog #closeSettings {
+    width: 44px;
+    height: 44px;
+
+    font-size: 25px;
+    font-weight: 400;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+}
+
+/* SECTION LABELS */
+
+#settingsDialog .settings-section {
+    margin: 18px 8px 7px;
+
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .05px;
+
+    color: var(--muted);
+}
+
+/* CARDS */
+
+#settingsDialog .settings-card {
+    padding: 3px;
+    border-radius: 18px;
+
+    box-shadow: none;
+    min-width: 0;
+}
+
+/* ROWS */
+
+#settingsDialog .setting-row {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 50px;
+
+    padding: 10px 11px;
+    gap: 11px;
+
+    border-radius: 14px;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+
+    text-align: left;
+}
+
+#settingsDialog .setting-row span {
+    min-width: 0;
+}
+
+#settingsDialog .setting-row .icon-slot {
+    flex: 0 0 23px;
+    width: 23px;
+
+    display: grid;
+    place-items: center;
+}
+
+#settingsDialog .icon-slot svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.7;
+}
+
+#settingsDialog .setting-row small {
+    flex-shrink: 0;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#settingsDialog .settings-chevron {
+    font-size: 22px !important;
+    font-weight: 400;
+    line-height: 1;
+}
+
+#settingsDialog .settings-divider {
+    height: 1px;
+    margin: 1px 9px;
+    background: var(--border);
+}
+
+#settingsDialog .settings-divider.inset {
+    margin-left: 45px;
+}
+
+/* THEME SELECTOR */
+
+#settingsDialog .theme-heading {
+    min-height: 38px;
+    padding-bottom: 4px;
+}
+
+#settingsDialog .theme-heading:hover {
+    background: transparent;
+}
+
+#settingsDialog .theme-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 6px;
+    padding: 5px 7px 12px;
+
+    overflow: visible;
+    scroll-snap-type: none;
+}
+
+#settingsDialog .theme-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 65px;
+
+    padding: 6px 3px;
+    gap: 5px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    font-size: 11px;
+    line-height: 1.2;
+
+    color: var(--muted);
+    background: transparent;
+
+    box-shadow: none;
+    transition: none;
+}
+
+#settingsDialog .theme-option.selected {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+#settingsDialog .theme-preview {
+    width: 100%;
+    height: 30px;
+
+    padding: 4px;
+    border-radius: 7px;
+}
+
+#settingsDialog .theme-line {
+    height: 3px;
+    margin-bottom: 3px;
+    border-radius: 2px;
+}
+
+/* FONT SIZE */
+
+#settingsDialog .settings-font-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 6px;
+
+    min-height: 58px;
+    padding: 5px 7px 5px 11px;
+}
+
+#settingsDialog .settings-font-label {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+#settingsDialog .font-controls {
+    display: flex;
+    align-items: center;
+
+    flex: 0 0 auto;
+
+    padding: 0;
+    gap: 3px;
+}
+
+#settingsDialog .font-controls button {
+    width: 44px;
+    height: 44px;
+
+    background: var(--hover);
+
+    font-size: 21px;
+    font-weight: 400;
+
+    border-radius: 12px;
+}
+
+#settingsDialog .font-example {
+    min-width: 44px;
+    flex: 0 0 auto;
+
+    text-align: center;
+}
+
+#settingsDialog #fontValue {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+    color: var(--text);
+}
+
+/* DANGEROUS ACTIONS */
+
+#settingsDialog .settings-danger-card {
+    margin-top: 9px;
+}
+
+#settingsDialog .setting-row.danger {
+    color: var(--danger);
+}
+
+/* COMPACT FOOTER */
+
+#settingsDialog .settings-footer {
+    padding: 19px 0 6px;
+    text-align: center;
+}
+
+#settingsDialog .settings-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+}
+
+#settingsDialog .settings-footer .mark {
+    font-size: 17px;
+    color: var(--accent);
+}
+
+#settingsDialog .settings-footer strong {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 1px;
+}
+
+#settingsDialog .settings-footer small {
+    display: block;
+    margin-top: 5px;
+
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* SMALL DEVICES */
+
+@media(max-width: 355px) {
+
+    #settingsDialog {
+        padding-inline: 10px;
+    }
+
+    #settingsDialog .theme-options {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    #settingsDialog .setting-row {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    #settingsDialog .settings-font-label {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #settingsDialog,
+    #settingsDialog * {
+        animation: none;
+        transition: none;
+    }
+}
+
+</style>
+
 </head>
 <body>
 <div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main><footer><div class="composer"><div class="attachment" id="attachment" hidden><img id="preview" alt="Вложение" hidden><span id="attachmentName"></span><button class="icon" id="removeAttachment" aria-label="Убрать вложение">×</button></div><textarea id="input" rows="1" maxlength="8000" aria-label="Сообщение Вее" placeholder="Спроси Вею"></textarea><div class="toolbar"><button class="tool" id="attachButton" aria-label="Добавить" aria-expanded="false"></button><button class="think-toggle" id="thinkToggle" type="button" aria-label="Думай усерднее" aria-expanded="false" aria-pressed="false"><span id="thinkToggleIcon"></span><span class="think-full" id="thinkToggleLabel">Думай усерднее</span><span class="think-short" id="thinkToggleShort">Думай</span></button><button class="mode-tag" id="modeTag" hidden><span id="modeTagIcon"></span><span id="modeTagText"></span></button><div class="spacer"></div><button class="tool" id="micButton" aria-label="Микрофон"></button><button type="button" class="tool" id="voiceButton" aria-label="Голосовой режим"></button><button class="send" id="send" aria-label="Отправить"></button></div></div><p class="disclaimer">Вея может ошибаться. Проверяйте важную информацию.</p></footer></div>
 <div class="overlay" id="overlay" hidden></div><aside class="sidebar" id="sidebar" inert aria-label="История и настройки"><div class="sidebar-top"><div class="sidebar-brand"><div class="veya-logo">✦</div><div class="brand-name"><strong>Вея</strong><small>VEYA AI</small></div></div><button class="icon" id="searchButton" aria-label="Поиск"></button><button class="icon" id="closeMenu" aria-label="Закрыть">×</button></div><div class="search-box"><span id="searchIcon"></span><input id="historySearch" aria-label="Поиск чатов" placeholder="Поиск"></div><button type="button" class="sidebar-button sidebar-plan-button" id="veyaSidebarPlan" aria-label="Моя подписка"><span class="sidebar-plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M9.2 5.8c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3Z"/><path d="M18 2.5c.4 2.6 1.6 3.8 4.2 4.2-2.6.4-3.8 1.6-4.2 4.2-.4-2.6-1.6-3.8-4.2-4.2 2.6-.4 3.8-1.6 4.2-4.2Z"/></svg></span><span>Моя подписка</span><span class="spacer"></span><svg class="sidebar-plan-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="sidebar-button new-chat-button" id="sidebarNew"><span id="newIcon"></span>Чат<span class="spacer"></span><span>+</span></button><button class="sidebar-button" id="archiveButton"><span id="archiveIcon"></span><span id="archiveLabel">Архив</span><span class="archive-count" id="archiveCount">0</span></button><div class="history-title" id="historyTitle" hidden>Архив</div><div class="history" id="history"></div><div class="sidebar-bottom"><button class="settings-link" id="settingsButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.09a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настроить</span><svg class="settings-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></aside>
-<dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle"><div class="dialog-header"><h2 id="settingsTitle">Настройки</h2><button class="icon" id="closeSettings" aria-label="Закрыть настройки">×</button></div><div class="settings-section">Аккаунт</div><div class="settings-card"><button class="setting-row" id="veyaPlanOpen"><span class="icon-slot" aria-hidden="true">✦</span><span>Моя подписка</span><small>›</small></button></div><div class="settings-section">Внешний вид</div><div class="settings-card"><div class="setting-row"><span>Оформление</span><small id="themeValue">Тёмная</small></div><div class="theme-options" id="themeOptions" aria-label="Темы оформления"></div><p class="theme-hint">Листай вбок, чтобы увидеть все темы</p></div><div class="settings-section">Размер текста</div><div class="settings-card"><div class="font-controls"><button id="fontMinus" aria-label="Уменьшить текст">−</button><div class="font-example" id="fontExample">Aa <small id="fontValue">16 px</small></div><button id="fontPlus" aria-label="Увеличить текст">+</button></div></div><div class="settings-section">Персонализация</div><div class="settings-card"><button class="setting-row" id="defaultMode"><span class="icon-slot" id="defaultModeIcon"></span><span>Режим интеллекта</span><small id="defaultModeValue">Быстрый</small></button><button class="setting-row" id="hapticButton"><span class="icon-slot" id="hapticIcon"></span><span>Вибрация</span><small id="hapticValue">Включена</small></button><button class="setting-row" id="chatgptSettingsButton"><span class="icon-slot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--bg)"/><circle cx="15" cy="17" r="2.5" fill="var(--bg)"/></svg></span><span>Настройки ChatGPT</span><small>›</small></button></div><div class="settings-section">Управление данными</div><div class="settings-card"><button class="setting-row" id="settingsArchive"><span class="icon-slot" id="settingsArchiveIcon"></span><span>Архив чатов</span><small>›</small></button><button class="setting-row danger" id="clearButton"><span class="icon-slot" id="clearIcon"></span><span>Очистить историю</span></button></div><div class="settings-footer"><div class="mark">✦</div><strong>VEYA AI</strong><small>Minimal 4.7</small></div></dialog>
+
+<dialog class="settings-dialog"
+        id="settingsDialog"
+        aria-labelledby="settingsTitle">
+
+    <div class="dialog-header">
+        <h2 id="settingsTitle">Настройки</h2>
+
+        <button class="icon"
+                id="closeSettings"
+                aria-label="Закрыть настройки">
+            ×
+        </button>
+    </div>
+
+    <!-- ACCOUNT -->
+
+    <div class="settings-section">
+        Аккаунт
+    </div>
+
+    <div class="settings-card">
+
+        <button class="setting-row"
+                id="veyaPlanOpen">
+
+            <span class="icon-slot"
+                  aria-hidden="true">
+                ✦
+            </span>
+
+            <span>Моя подписка</span>
+
+            <small class="settings-chevron">
+                ›
+            </small>
+
+        </button>
+
+    </div>
+
+    <!-- APPEARANCE -->
+
+    <div class="settings-section">
+        Внешний вид
+    </div>
+
+    <div class="settings-card">
+
+        <div class="setting-row theme-heading">
+
+            <span>Оформление</span>
+
+            <small id="themeValue">
+                Тёмная
+            </small>
+
+        </div>
+
+        <div class="theme-options"
+             id="themeOptions"
+             aria-label="Темы оформления">
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="settings-font-row">
+
+            <span class="settings-font-label">
+                Размер текста
+            </span>
+
+            <div class="font-controls">
+
+                <button id="fontMinus"
+                        aria-label="Уменьшить текст">
+                    −
+                </button>
+
+                <div class="font-example"
+                     id="fontExample">
+
+                    <small id="fontValue">
+                        16 px
+                    </small>
+
+                </div>
+
+                <button id="fontPlus"
+                        aria-label="Увеличить текст">
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PERSONALIZATION -->
+
+    <div class="settings-section">
+        Персонализация
+    </div>
+
+    <div class="settings-card">
+
+        <button class="setting-row"
+                id="defaultMode">
+
+            <span class="icon-slot"
+                  id="defaultModeIcon">
+            </span>
+
+            <span>Режим интеллекта</span>
+
+            <small id="defaultModeValue">
+                Быстрый
+            </small>
+
+        </button>
+
+        <div class="settings-divider inset"></div>
+
+        <button class="setting-row"
+                id="chatgptSettingsButton">
+
+            <span class="icon-slot">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M4 7h16M4 17h16"/>
+
+                    <circle cx="9"
+                            cy="7"
+                            r="2.5"
+                            fill="var(--bg)"/>
+
+                    <circle cx="15"
+                            cy="17"
+                            r="2.5"
+                            fill="var(--bg)"/>
+
+                </svg>
+
+            </span>
+
+            <span>Характер и память</span>
+
+            <small class="settings-chevron">
+                ›
+            </small>
+
+        </button>
+
+        <div class="settings-divider inset"></div>
+
+        <button class="setting-row"
+                id="hapticButton">
+
+            <span class="icon-slot"
+                  id="hapticIcon">
+            </span>
+
+            <span>Вибрация</span>
+
+            <small id="hapticValue">
+                Включена
+            </small>
+
+        </button>
+
+    </div>
+
+    <!-- DATA -->
+
+    <div class="settings-section">
+        Управление данными
+    </div>
+
+    <div class="settings-card">
+
+        <button class="setting-row"
+                id="settingsArchive">
+
+            <span class="icon-slot"
+                  id="settingsArchiveIcon">
+            </span>
+
+            <span>Архив чатов</span>
+
+            <small class="settings-chevron">
+                ›
+            </small>
+
+        </button>
+
+    </div>
+
+    <div class="settings-card settings-danger-card">
+
+        <button class="setting-row danger"
+                id="clearButton">
+
+            <span class="icon-slot"
+                  id="clearIcon">
+            </span>
+
+            <span>Очистить историю</span>
+
+        </button>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="settings-footer">
+
+        <div class="settings-brand">
+
+            <span class="mark">✦</span>
+
+            <strong>VEYA AI</strong>
+
+        </div>
+
+        <small>Minimal 4.8</small>
+
+    </div>
+
+</dialog>
+
 <dialog class="wallpaper-dialog" id="wallpaperDialog" aria-labelledby="wallpaperTitle">
 <div class="dialog-header"><h2 id="wallpaperTitle">Фон чата</h2><button type="button" class="icon" id="wallpaperClose" aria-label="Закрыть">×</button></div>
 <p class="description">Выбери изображение для этой переписки.</p>
@@ -165,7 +749,7 @@ body.aurora header,body.aurora footer{background:transparent}body.aurora .compos
 <div class="menu-overlay" id="menuOverlay" hidden></div><section class="popover" id="plusMenu" aria-label="Добавить" hidden></section><section class="popover" id="pluginsMenu" aria-label="Возможности" hidden></section><section class="popover" id="modelMenu" aria-label="Режимы" hidden></section><section class="popover effort-menu" id="effortMenu" aria-labelledby="effortTitle" hidden><h2 class="effort-title" id="effortTitle">Думай усерднее</h2><output class="effort-value" id="effortValue" for="effortRange">Средний</output><div class="effort-track"><input type="range" id="effortRange" min="0" max="2" step="1" value="1" aria-label="Уровень рассуждений" aria-valuetext="Средний"><div class="effort-rail" id="effortRail" aria-hidden="true"><div class="effort-dots"><i></i><i></i><i></i></div><div class="effort-thumb"></div></div></div><div class="effort-labels"><button type="button" data-effort="0">Низкий</button><button type="button" data-effort="1">Средний</button><button type="button" data-effort="2">Высокий</button></div><p class="effort-note" id="effortNote"></p><div class="effort-actions"><button type="button" id="effortOff">Выключить</button><button type="button" class="effort-done" id="effortDone">Готово</button></div></section>
 
 <dialog class="chatgpt-dialog" id="chatgptSettingsDialog" aria-labelledby="chatgptSettingsTitle">
- <div class="cgpt-head"><button class="icon" id="cgptBack" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h2 id="chatgptSettingsTitle">Настройки ChatGPT</h2><button class="icon" id="cgptClose" aria-label="Закрыть">×</button></div>
+ <div class="cgpt-head"><button class="icon" id="cgptBack" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h2 id="chatgptSettingsTitle">Персонализация</h2><button class="icon" id="cgptClose" aria-label="Закрыть">×</button></div>
  <h3 class="cgpt-title">Характер</h3>
  <p class="cgpt-note">Выберите, как Вея будет общаться с вами. Это меняет стиль ответов, а не возможности модели.</p>
  <div class="settings-card"><button class="cgpt-row" id="personalityOpen"><span class="cgpt-label"><strong>Базовый стиль и тон</strong><small id="personalityCurrent">По умолчанию</small></span><svg class="cgpt-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
