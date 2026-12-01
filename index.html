@@ -1160,6 +1160,252 @@ function branchPrompt(base,messages) {
 
 /* ЕДИНЫЙ ДВИЖОК ДИАЛОГА */
 
+
+/* VEYA SMOOTH STREAMING 1.1 */
+
+function createSmoothText(bubble, viewport) {
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const stable = document.createTextNode('');
+
+    let queue = [];
+    let tails = [];
+    let timer = null;
+    let deadline = null;
+    let resolver = null;
+
+    let started = false;
+    let finishing = false;
+    let lastFrame = performance.now();
+
+    function prepare() {
+
+        if (started) return;
+
+        started = true;
+
+        bubble.replaceChildren(stable);
+
+        bubble.style.whiteSpace = 'pre-wrap';
+        bubble.style.overflowWrap = 'anywhere';
+    }
+
+    function nearBottom() {
+
+        return viewport.scrollHeight
+            - viewport.clientHeight
+            - viewport.scrollTop < 100;
+    }
+
+    function appendText(text, animate=true) {
+
+        if (!text) return;
+
+        prepare();
+
+        const follow = nearBottom();
+
+        if (reducedMotion || !animate) {
+
+            for (const span of tails) {
+
+                stable.appendData(span.textContent);
+                span.remove();
+            }
+
+            tails = [];
+
+            stable.appendData(text);
+
+        } else {
+
+            const span = document.createElement('span');
+
+            span.textContent = text;
+
+            bubble.appendChild(span);
+
+            tails.push(span);
+
+            if (typeof span.animate === 'function') {
+
+                span.animate(
+                    [
+                        {opacity:0.22},
+                        {opacity:1}
+                    ],
+                    {
+                        duration:200,
+                        easing:'ease-out',
+                        fill:'both'
+                    }
+                );
+            }
+
+            // Не перегружаем интерфейс iPhone
+
+            while (tails.length > 7) {
+
+                const old = tails.shift();
+
+                stable.appendData(old.textContent);
+
+                old.remove();
+            }
+        }
+
+        if (follow) {
+
+            viewport.scrollTop =
+                viewport.scrollHeight;
+        }
+    }
+
+    function stopTimer() {
+
+        clearInterval(timer);
+
+        timer = null;
+    }
+
+    function settle() {
+
+        stopTimer();
+
+        clearTimeout(deadline);
+
+        if (resolver) {
+
+            const resolve = resolver;
+
+            resolver = null;
+
+            resolve();
+        }
+    }
+
+    function tick() {
+
+        const now = performance.now();
+
+        const dt = Math.min(
+            80,
+            Math.max(16, now-lastFrame)
+        );
+
+        lastFrame = now;
+
+        if (!queue.length) {
+
+            stopTimer();
+
+            if (finishing) settle();
+
+            return;
+        }
+
+        // Адаптивная скорость появления текста
+
+        const speed = Math.min(
+            1800,
+            Math.max(
+                95,
+                queue.length * 2.6
+            )
+        );
+
+        const count = Math.max(
+            1,
+            Math.ceil(speed * dt / 1000)
+        );
+
+        const next = queue
+            .splice(0,count)
+            .join('');
+
+        appendText(next);
+
+        if (!queue.length) {
+
+            stopTimer();
+
+            if (finishing) settle();
+        }
+    }
+
+    function startTimer() {
+
+        if (timer !== null) return;
+
+        lastFrame = performance.now();
+
+        timer = setInterval(tick,32);
+    }
+
+    return {
+
+        push(text) {
+
+            if (!text) return;
+
+            if (reducedMotion) {
+
+                appendText(text,false);
+
+                return;
+            }
+
+            queue.push(...Array.from(text));
+
+            startTimer();
+        },
+
+        finish(immediately=false) {
+
+            finishing = true;
+
+            if (
+                immediately ||
+                reducedMotion ||
+                !queue.length
+            ) {
+
+                appendText(
+                    queue.splice(0).join(''),
+                    false
+                );
+
+                settle();
+
+                return Promise.resolve();
+            }
+
+            return new Promise(resolve=>{
+
+                resolver = resolve;
+
+                startTimer();
+
+                // Не задерживаем готовый ответ
+
+                deadline = setTimeout(()=>{
+
+                    appendText(
+                        queue.splice(0).join(''),
+                        false
+                    );
+
+                    settle();
+
+                },750);
+            });
+        }
+    };
+}
+
 async function runChat(
     text,
     att,
@@ -1296,6 +1542,21 @@ async function runChat(
 
     let answer = '';
 
+    const smoothText = createSmoothText(
+        bubble,
+        chat
+    );
+
+    job.controller.signal.addEventListener(
+        'abort',
+        ()=>{
+            if (job.stopped) {
+                smoothText.finish(true);
+            }
+        },
+        {once:true}
+    );
+
     const timeout = setTimeout(
         ()=>job.controller.abort(),
         95000
@@ -1333,9 +1594,7 @@ async function runChat(
 
             answer += delta;
 
-            bubble.textContent = answer;
-
-            scrollBottom();
+            smoothText.push(delta);
 
         });
 
@@ -1374,6 +1633,8 @@ async function runChat(
 
         clearTimeout(timeout);
 
+        await smoothText.finish(job.stopped);
+
         try {
 
             if (c.messages !== previous) {
@@ -1409,7 +1670,21 @@ async function runChat(
 
             updateControls();
             resizeInput();
+
+            const keepPosition =
+                chat.scrollHeight
+                - chat.clientHeight
+                - chat.scrollTop > 100;
+
+            const previousTop = chat.scrollTop;
+
             render();
+
+            if (keepPosition) {
+                requestAnimationFrame(()=>{
+                    chat.scrollTop = previousTop;
+                });
+            }
 
             await handleRelock();
         }
