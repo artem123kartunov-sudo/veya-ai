@@ -499,6 +499,538 @@ body.aurora #settingsDialog > .dialog-header {
 
 </style>
 
+
+<style>
+
+/* VEYA MINIMAL PERSONALIZATION 4.9 */
+
+/* COMMON DIALOG DESIGN */
+
+#chatgptSettingsDialog,
+#personalityDialog,
+#memoryDialog {
+
+    width: min(94%, 440px);
+
+    padding: 0 14px 12px;
+
+    border-radius: 26px;
+
+    box-shadow: none;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+}
+
+#chatgptSettingsDialog[open],
+#personalityDialog[open],
+#memoryDialog[open] {
+
+    animation: none;
+}
+
+/* STICKY HEADER */
+
+#chatgptSettingsDialog .cgpt-head,
+#personalityDialog .cgpt-head,
+#memoryDialog .cgpt-head {
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    display: grid;
+
+    grid-template-columns:
+        44px minmax(0, 1fr) 44px;
+
+    align-items: center;
+
+    gap: 6px;
+
+    min-height: 62px;
+
+    padding: 9px 0;
+
+    margin: 0 0 12px;
+
+    background: var(--panel);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+body.aurora #chatgptSettingsDialog .cgpt-head,
+body.aurora #personalityDialog .cgpt-head,
+body.aurora #memoryDialog .cgpt-head {
+
+    background: #e5dcf8;
+}
+
+#chatgptSettingsDialog .cgpt-head h2,
+#personalityDialog .cgpt-head h2,
+#memoryDialog .cgpt-head h2 {
+
+    min-width: 0;
+
+    margin: 0;
+
+    font-size: clamp(16px, 4.6vw, 20px);
+
+    font-weight: 650;
+
+    letter-spacing: -.4px;
+
+    text-align: center;
+}
+
+#chatgptSettingsDialog .cgpt-head .icon,
+#personalityDialog .cgpt-head .icon,
+#memoryDialog .cgpt-head .icon {
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 23px;
+}
+
+/* SECTION TITLES */
+
+#chatgptSettingsDialog .cgpt-title,
+#personalityDialog .cgpt-title,
+#memoryDialog .cgpt-title {
+
+    font-size: 12px;
+
+    font-weight: 550;
+
+    letter-spacing: .15px;
+
+    color: var(--muted);
+
+    margin: 18px 8px 8px;
+}
+
+/* CARDS */
+
+#chatgptSettingsDialog .settings-card,
+#personalityDialog .settings-card,
+#memoryDialog .settings-card {
+
+    padding: 3px;
+
+    border-radius: 18px;
+
+    box-shadow: none;
+
+    min-width: 0;
+}
+
+/* MEMORY BUTTON */
+
+#chatgptSettingsDialog #memoryOpen {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    min-height: 62px;
+
+    padding: 10px;
+
+    width: 100%;
+}
+
+#chatgptSettingsDialog .personal-memory-icon {
+
+    width: 22px;
+    height: 22px;
+
+    color: var(--text);
+
+    stroke-width: 1.6;
+
+    flex-shrink: 0;
+}
+
+#chatgptSettingsDialog .memory-state {
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    color: var(--muted);
+}
+
+/* PERSONALITY ROW */
+
+#chatgptSettingsDialog .cgpt-row {
+
+    min-height: 50px;
+
+    padding: 10px 11px;
+
+    gap: 9px;
+
+    border-radius: 14px;
+
+    text-align: left;
+}
+
+#chatgptSettingsDialog .cgpt-row strong {
+
+    font-size: 15px;
+
+    font-weight: 500;
+}
+
+#chatgptSettingsDialog .cgpt-row small {
+
+    margin: 3px 0 0;
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+#chatgptSettingsDialog #personalityCurrent {
+
+    flex-shrink: 0;
+
+    max-width: 48%;
+
+    margin: 0;
+
+    text-align: right;
+}
+
+#chatgptSettingsDialog .cgpt-chevron {
+
+    width: 15px;
+    height: 15px;
+
+    color: var(--muted);
+
+    flex-shrink: 0;
+}
+
+#chatgptSettingsDialog .personal-divider {
+
+    height: 1px;
+
+    margin: 0 10px;
+
+    background: var(--border);
+}
+
+/* COMPACT TRAITS */
+
+#chatgptSettingsDialog .cgpt-trait {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    min-height: 50px;
+
+    padding: 3px 10px;
+
+    gap: 8px;
+}
+
+#chatgptSettingsDialog .cgpt-trait label {
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.35;
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+#chatgptSettingsDialog .cgpt-trait select {
+
+    flex: 0 0 auto;
+
+    width: auto;
+
+    max-width: 55%;
+
+    min-height: 44px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    padding: 5px 3px;
+}
+
+#chatgptSettingsDialog .cgpt-trait select:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: -2px;
+}
+
+#chatgptSettingsDialog .cgpt-trait +
+.cgpt-trait {
+
+    border-top: 1px solid var(--border);
+}
+
+/* DESCRIPTION */
+
+#chatgptSettingsDialog .cgpt-note,
+#personalityDialog .cgpt-note,
+#memoryDialog .cgpt-note {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin: 9px 8px 12px;
+}
+
+/* INDIVIDUAL INSTRUCTIONS */
+
+#chatgptSettingsDialog .personal-instructions {
+
+    margin-top: 16px;
+}
+
+#chatgptSettingsDialog .personal-instructions-card {
+
+    padding: 10px;
+
+    background: var(--bg);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+}
+
+#chatgptSettingsDialog .memory-label {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin: 2px 2px 8px;
+}
+
+#chatgptSettingsDialog #veyaCustomInstructions {
+
+    width: 100%;
+
+    min-height: 105px;
+
+    max-height: 220px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    background: var(--panel);
+
+    color: var(--text);
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    resize: vertical;
+}
+
+#chatgptSettingsDialog #veyaSaveInstructions {
+
+    width: 100%;
+
+    min-height: 44px;
+
+    margin-top: 9px;
+
+    padding: 9px 12px;
+
+    border-radius: 12px;
+
+    background: var(--button);
+
+    color: var(--button-text);
+
+    font-size: 14px;
+
+    font-weight: 550;
+}
+
+/* RESET SETTINGS */
+
+#chatgptSettingsDialog .cgpt-reset {
+
+    min-height: 44px;
+
+    width: 100%;
+
+    margin-top: 14px;
+
+    padding: 9px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+    background: transparent;
+}
+
+/* PERSONALITY CHOICES */
+
+#personalityDialog .cgpt-choice {
+
+    min-height: 57px;
+
+    padding: 10px 11px;
+
+    border-radius: 13px;
+
+    gap: 8px;
+}
+
+#personalityDialog .cgpt-choice strong {
+
+    font-size: 15px;
+
+    font-weight: 500;
+}
+
+#personalityDialog .cgpt-choice small {
+
+    font-size: 12px;
+
+    line-height: 1.45;
+
+    margin-top: 3px;
+}
+
+#personalityDialog .cgpt-choice[aria-checked=true] {
+
+    background: var(--hover);
+}
+
+/* MEMORY CONTROLS */
+
+#memoryDialog .memory-toggle {
+
+    min-height: 60px;
+
+    padding: 10px 11px;
+
+    gap: 10px;
+}
+
+#memoryDialog .memory-toggle strong {
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+#memoryDialog .memory-toggle small {
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    margin-top: 4px;
+}
+
+#memoryDialog .memory-entry {
+
+    padding: 10px 8px 10px 11px;
+
+    gap: 3px;
+}
+
+#memoryDialog .memory-editor {
+
+    border-radius: 13px;
+
+    font-size: 16px;
+}
+
+#memoryDialog .memory-add {
+
+    min-height: 44px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+}
+
+#memoryDialog .memory-clear {
+
+    min-height: 44px;
+
+    color: var(--danger);
+
+    font-size: 14px;
+}
+
+/* SMALL SCREENS */
+
+@media(max-width: 355px) {
+
+    #chatgptSettingsDialog,
+    #personalityDialog,
+    #memoryDialog {
+
+        padding-inline: 10px;
+    }
+
+    #chatgptSettingsDialog .cgpt-trait {
+
+        padding-inline: 8px;
+
+        gap: 5px;
+    }
+
+    #chatgptSettingsDialog .cgpt-trait label {
+
+        font-size: 13px;
+    }
+
+    #chatgptSettingsDialog .cgpt-trait select {
+
+        font-size: 12px;
+    }
+}
+
+</style>
+
 </head>
 <body>
 <div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main><footer><div class="composer"><div class="attachment" id="attachment" hidden><img id="preview" alt="Вложение" hidden><span id="attachmentName"></span><button class="icon" id="removeAttachment" aria-label="Убрать вложение">×</button></div><textarea id="input" rows="1" maxlength="8000" aria-label="Сообщение Вее" placeholder="Спроси Вею"></textarea><div class="toolbar"><button class="tool" id="attachButton" aria-label="Добавить" aria-expanded="false"></button><button class="think-toggle" id="thinkToggle" type="button" aria-label="Думай усерднее" aria-expanded="false" aria-pressed="false"><span id="thinkToggleIcon"></span><span class="think-full" id="thinkToggleLabel">Думай усерднее</span><span class="think-short" id="thinkToggleShort">Думай</span></button><button class="mode-tag" id="modeTag" hidden><span id="modeTagIcon"></span><span id="modeTagText"></span></button><div class="spacer"></div><button class="tool" id="micButton" aria-label="Микрофон"></button><button type="button" class="tool" id="voiceButton" aria-label="Голосовой режим"></button><button class="send" id="send" aria-label="Отправить"></button></div></div><p class="disclaimer">Вея может ошибаться. Проверяйте важную информацию.</p></footer></div>
@@ -730,7 +1262,7 @@ body.aurora #settingsDialog > .dialog-header {
 
         </div>
 
-        <small>Minimal 4.8</small>
+        <small>Minimal 4.9</small>
 
     </div>
 
@@ -748,19 +1280,146 @@ body.aurora #settingsDialog > .dialog-header {
 </dialog>
 <div class="menu-overlay" id="menuOverlay" hidden></div><section class="popover" id="plusMenu" aria-label="Добавить" hidden></section><section class="popover" id="pluginsMenu" aria-label="Возможности" hidden></section><section class="popover" id="modelMenu" aria-label="Режимы" hidden></section><section class="popover effort-menu" id="effortMenu" aria-labelledby="effortTitle" hidden><h2 class="effort-title" id="effortTitle">Думай усерднее</h2><output class="effort-value" id="effortValue" for="effortRange">Средний</output><div class="effort-track"><input type="range" id="effortRange" min="0" max="2" step="1" value="1" aria-label="Уровень рассуждений" aria-valuetext="Средний"><div class="effort-rail" id="effortRail" aria-hidden="true"><div class="effort-dots"><i></i><i></i><i></i></div><div class="effort-thumb"></div></div></div><div class="effort-labels"><button type="button" data-effort="0">Низкий</button><button type="button" data-effort="1">Средний</button><button type="button" data-effort="2">Высокий</button></div><p class="effort-note" id="effortNote"></p><div class="effort-actions"><button type="button" id="effortOff">Выключить</button><button type="button" class="effort-done" id="effortDone">Готово</button></div></section>
 
-<dialog class="chatgpt-dialog" id="chatgptSettingsDialog" aria-labelledby="chatgptSettingsTitle">
- <div class="cgpt-head"><button class="icon" id="cgptBack" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h2 id="chatgptSettingsTitle">Персонализация</h2><button class="icon" id="cgptClose" aria-label="Закрыть">×</button></div>
- <h3 class="cgpt-title">Характер</h3>
- <p class="cgpt-note">Выберите, как Вея будет общаться с вами. Это меняет стиль ответов, а не возможности модели.</p>
- <div class="settings-card"><button class="cgpt-row" id="personalityOpen"><span class="cgpt-label"><strong>Базовый стиль и тон</strong><small id="personalityCurrent">По умолчанию</small></span><svg class="cgpt-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
- <h3 class="cgpt-title">Характеристики</h3>
- <p class="cgpt-note">Тонкая настройка общения в дополнение к выбранному характеру.</p>
- <div class="settings-card" id="cgptTraits"></div>
- <h3 class="cgpt-title">Память</h3>
- <div class="settings-card"><button class="cgpt-row" id="memoryOpen"><svg class="memory-book" viewBox="0 0 32 32" aria-hidden="true"><path fill="#d98143" d="M3 7Q10 3 16 8Q22 3 29 7V27Q22 24 16 29Q10 24 3 27Z"/><path fill="#fff0d8" d="M6 5Q11 2 16 7V25Q11 21 6 24Z"/><path fill="#fff8ea" d="M16 7Q21 2 26 5V24Q21 21 16 25Z"/></svg><span class="cgpt-label"><strong>Память</strong><small>Персонализация между чатами</small></span><span class="memory-state" id="memoryState">Включена</span><svg class="cgpt-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
- <button class="cgpt-reset" id="cgptReset">Сбросить настройки характера</button>
- <p class="cgpt-note">Выбранный стиль применяется к следующим ответам в новых и существующих чатах на этом устройстве.</p>
+
+<dialog class="chatgpt-dialog"
+        id="chatgptSettingsDialog"
+        aria-labelledby="chatgptSettingsTitle">
+
+    <!-- HEADER -->
+
+    <div class="cgpt-head">
+
+        <button class="icon"
+                id="cgptBack"
+                aria-label="Назад">
+
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+                <path d="m15 6-6 6 6 6"/>
+            </svg>
+
+        </button>
+
+        <h2 id="chatgptSettingsTitle">
+            Персонализация
+        </h2>
+
+        <button class="icon"
+                id="cgptClose"
+                aria-label="Закрыть">
+            ×
+        </button>
+
+    </div>
+
+    <!-- MEMORY -->
+
+    <h3 class="cgpt-title">
+        Память
+    </h3>
+
+    <div class="settings-card">
+
+        <button class="cgpt-row"
+                id="memoryOpen">
+
+            <svg class="personal-memory-icon"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="M12 6
+                         C8 3 5 3 3 4
+                         V19
+                         C6 18 9 19 12 21
+                         C15 19 18 18 21 19
+                         V4
+                         C19 3 16 3 12 6Z"/>
+
+                <path d="M12 6v15"/>
+
+            </svg>
+
+            <span class="cgpt-label">
+
+                <strong>Память</strong>
+
+                <small>
+                    Между чатами
+                </small>
+
+            </span>
+
+            <span class="memory-state"
+                  id="memoryState">
+                Включена
+            </span>
+
+            <svg class="cgpt-chevron"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="m9 6 6 6-6 6"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+    <!-- PERSONALITY -->
+
+    <h3 class="cgpt-title">
+        Характер
+    </h3>
+
+    <div class="settings-card personality-card">
+
+        <button class="cgpt-row"
+                id="personalityOpen">
+
+            <span class="cgpt-label">
+
+                <strong>Стиль общения</strong>
+
+            </span>
+
+            <small id="personalityCurrent">
+                По умолчанию
+            </small>
+
+            <svg class="cgpt-chevron"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="m9 6 6 6-6 6"/>
+
+            </svg>
+
+        </button>
+
+        <div class="personal-divider"></div>
+
+        <div id="cgptTraits"></div>
+
+    </div>
+
+    <p class="cgpt-note personal-style-note">
+        Настройки меняют манеру общения,
+        а не возможности Веи.
+    </p>
+
+    <!-- INDIVIDUAL INSTRUCTIONS -->
+    <!-- Existing memory engine inserts its UI -->
+
+    <button class="cgpt-reset"
+            id="cgptReset">
+
+        Сбросить настройки характера
+
+    </button>
+
 </dialog>
+
 <dialog class="chatgpt-dialog personality-dialog" id="personalityDialog" aria-labelledby="personalityTitle">
  <div class="cgpt-head"><button class="icon" id="personalityBack" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h2 id="personalityTitle">Характер</h2><button class="icon" id="personalityClose" aria-label="Закрыть">×</button></div>
  <p class="cgpt-note">Базовый стиль и тон</p><div class="settings-card cgpt-options" id="personalityOptions" role="radiogroup" aria-label="Базовый стиль и тон"></div>
@@ -2915,7 +3574,61 @@ instructionSection.innerHTML = `
     </p>
 `;
 
-$('cgptTraits').after(instructionSection);
+
+instructionSection.classList.add(
+    'personal-instructions'
+);
+
+const personalInstructionCard =
+    el('div','personal-instructions-card');
+
+const personalInstructionLabel =
+    instructionSection.querySelector('label');
+
+const personalInstructionEditor =
+    instructionSection.querySelector('textarea');
+
+const personalInstructionSave =
+    instructionSection.querySelector('button');
+
+if (
+    personalInstructionLabel &&
+    personalInstructionEditor &&
+    personalInstructionSave
+) {
+
+    personalInstructionSave.textContent =
+        'Сохранить инструкции';
+
+    personalInstructionCard.append(
+        personalInstructionLabel,
+        personalInstructionEditor,
+        personalInstructionSave
+    );
+
+    instructionSection
+        .querySelector('h3')
+        .after(personalInstructionCard);
+}
+
+const personalResetButton =
+    $('cgptReset');
+
+personalResetButton.before(
+    instructionSection
+);
+
+const personalStyleNote =
+    document.querySelector(
+        '#chatgptSettingsDialog .personal-style-note'
+    );
+
+if (personalStyleNote) {
+
+    personalStyleNote.textContent =
+        'Характер влияет на стиль ответов.';
+}
+
 
 function renderMemoryExtras() {
 
