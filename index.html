@@ -196,7 +196,7 @@ body.aurora header,body.aurora footer{background:transparent}body.aurora .compos
  <textarea class="memory-editor" id="memoryText" maxlength="400" placeholder="Например: предпочитаю короткие ответы"></textarea>
  <button type="button" class="memory-add" id="memoryAdd">Сохранить</button><button type="button" class="memory-add" id="memoryCancelEdit" hidden>Отменить редактирование</button>
  <button type="button" class="memory-clear" id="memoryClear">Очистить память</button>
- <p class="cgpt-note" style="margin-top:12px">Память хранится на этом устройстве. Подходящие записи передаются серверу вместе с запросом. Защищённые чаты не используются. Удаление записей не удаляет историю переписок и ранее отправленные данные. Не сохраняйте пароли и ключи.</p>
+ <p class="cgpt-note" style="margin-top:12px">Память хранится локально и, при включённой синхронизации, в облаке Веи. Подходящие записи передаются серверу вместе с запросом. Защищённые чаты не используются. Удаление записей не удаляет историю переписок и ранее отправленные данные. Не сохраняйте пароли и ключи.</p>
 </dialog>
 <dialog class="context-dialog" id="contextDialog" aria-label="Управление чатом"><div class="context-preview" id="contextPreview" tabindex="-1" autofocus></div><div class="context-actions" id="contextActions"></div><button class="setting-row" id="closeContext">Закрыть</button></dialog><dialog class="form-dialog" id="formDialog" aria-labelledby="formTitle"><form id="formBody"><h2 id="formTitle"></h2><p class="description" id="formDescription"></p><label id="formLabel" for="formInput"></label><input id="formInput" class="form-input" autocomplete="off"><div class="dialog-actions"><button type="button" id="formCancel">Отмена</button><button type="submit" class="primary" id="formConfirm">Готово</button></div></form></dialog>
 <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" aria-label="Выбрать фото" hidden><input type="file" id="cameraFile" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Сделать фото" hidden><input type="file" id="documentFile" accept=".txt,.md,.csv,.json,.xml,.html,.css,.js,.py,.sql,.log,.yaml,.yml" aria-label="Выбрать файл" hidden><div class="notice" id="notice" role="status" hidden></div>
@@ -1706,6 +1706,862 @@ sendMessage = function(spokenText) {
         isVoice
     );
 };
+
+
+
+/* VEYA MEMORY CLOUD 1.0 */
+
+const cloudMemoryKey =
+    'veya_cloud_memory_'+userId;
+
+const customInstructionsKey =
+    'veya_instructions_'+userId;
+
+const autoMemoryKey =
+    'veya_auto_memory_'+userId;
+
+let customInstructions = getLocal(
+    customInstructionsKey,''
+).slice(0,2000);
+
+let automaticMemory =
+    getLocal(autoMemoryKey,'true') === 'true';
+
+const syncMeta = {
+    enabled:false,
+    revision:0,
+    dirty:false,
+    knownSources:[],
+    remoteNotes:[]
+};
+
+try {
+
+    const saved = JSON.parse(
+        getLocal(cloudMemoryKey,'{}')
+    );
+
+    if (saved && typeof saved === 'object') {
+
+        syncMeta.enabled = saved.enabled === true;
+
+        syncMeta.revision =
+            Number.isSafeInteger(saved.revision)
+            && saved.revision >= 0
+                ? saved.revision
+                : 0;
+
+        syncMeta.dirty = saved.dirty === true;
+
+        syncMeta.knownSources =
+            Array.isArray(saved.knownSources)
+            ? saved.knownSources.filter(
+                x=>typeof x==='string'
+            )
+            : [];
+
+        syncMeta.remoteNotes =
+            Array.isArray(saved.remoteNotes)
+            ? saved.remoteNotes.filter(
+                x=>typeof x==='string'
+            )
+            : [];
+    }
+
+} catch {}
+
+let memorySyncBusy = false;
+let memorySyncConflict = false;
+let applyingCloudMemory = false;
+let memorySyncTimer = null;
+
+function persistSyncMeta() {
+
+    return setLocal(
+        cloudMemoryKey,
+        JSON.stringify(syncMeta)
+    );
+}
+
+
+/* PRESERVE SOURCE PRIVACY */
+
+const previousSourceAllowed = sourceAllowed;
+
+sourceAllowed = function(note) {
+
+    if (note.source === null) return true;
+
+    if (storageBroken) return false;
+
+    const localChat = chats.find(
+        c=>c.id===note.source
+    );
+
+    if (localChat) {
+
+        if (
+            !syncMeta.knownSources
+                .includes(note.source)
+        ) {
+
+            syncMeta.knownSources.push(
+                note.source
+            );
+
+            persistSyncMeta();
+        }
+
+        return !isLocked(localChat);
+    }
+
+    if (
+        syncMeta.knownSources
+            .includes(note.source)
+    ) return false;
+
+    if (
+        syncMeta.remoteNotes
+            .includes(note.id)
+    ) return true;
+
+    return previousSourceAllowed(note);
+};
+
+
+/* CLOUD PROFILE */
+
+function memorySnapshot() {
+
+    return {
+
+        memory:{
+            enabled:memory.enabled,
+            history:memory.history,
+            notes:eligibleNotes()
+                .filter(n=>!containsSecret(n.text))
+        },
+
+        personality,
+
+        instructions:customInstructions,
+
+        auto:automaticMemory
+    };
+}
+
+async function memoryAPI(action,extra={}) {
+
+    if (!tg?.initData) {
+        throw Error('Открой Вею через Telegram.');
+    }
+
+    const response = await fetch(
+        API_URL+'/memory',
+        {
+            method:'POST',
+
+            headers:{
+                'Content-Type':'application/json'
+            },
+
+            signal:AbortSignal.timeout(12000),
+
+            body:JSON.stringify({
+                initData:tg.initData,
+                action,
+                ...extra
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if (response.status===409) {
+
+        memorySyncConflict = true;
+
+        throw Error(
+            'Память изменена на другом устройстве.'
+        );
+    }
+
+    if (!response.ok || !data.ok) {
+        throw Error(
+            'Не удалось синхронизировать память.'
+        );
+    }
+
+    return data;
+}
+
+
+/* SYNC STATUS */
+
+function memoryCloudStatus(text) {
+
+    const node = $('memoryCloudStatus');
+
+    if (node) node.textContent = text;
+}
+
+function refreshCloudControls() {
+
+    const btn = $('memoryCloudToggle');
+
+    if (btn) {
+
+        btn.textContent = syncMeta.enabled
+            ? 'Отключить синхронизацию'
+            : 'Включить синхронизацию';
+
+        btn.disabled = memorySyncBusy;
+    }
+
+    const reload = $('memoryCloudReload');
+
+    if (reload) {
+
+        reload.hidden = !memorySyncConflict;
+        reload.disabled = memorySyncBusy;
+    }
+}
+
+
+/* APPLY REMOTE STATE */
+
+function applyCloudProfile(data) {
+
+    const profile = data.profile;
+
+    if (
+        !profile ||
+        !profile.memory ||
+        !profile.personality ||
+        !Array.isArray(profile.memory.notes) ||
+        typeof profile.instructions!=='string' ||
+        typeof profile.auto!=='boolean' ||
+        !Object.hasOwn(
+            personalityPresets,
+            profile.personality.preset
+        )
+    ) throw Error('Некорректный профиль памяти.');
+
+    applyingCloudMemory = true;
+
+    try {
+
+        syncMeta.remoteNotes =
+            profile.memory.notes.map(n=>n.id);
+
+        syncMeta.revision = data.revision;
+
+        if (!saveMemory(profile.memory)) {
+            throw Error('Ошибка локального сохранения.');
+        }
+
+        personality = profile.personality;
+
+        if (!setLocal(
+            personalityKey,
+            JSON.stringify(personality)
+        )) throw Error('Ошибка сохранения характера.');
+
+        customInstructions =
+            profile.instructions.slice(0,2000);
+
+        automaticMemory = profile.auto;
+
+        if (!setLocal(
+            customInstructionsKey,
+            customInstructions
+        )) throw Error('Ошибка сохранения инструкций.');
+
+        if (!setLocal(
+            autoMemoryKey,
+            String(automaticMemory)
+        )) throw Error('Ошибка сохранения настроек.');
+
+        syncMeta.dirty = false;
+
+        memorySyncConflict = false;
+
+        persistSyncMeta();
+
+        refreshPersonality();
+        renderMemory();
+        resetMemoryEditor();
+        renderMemoryExtras();
+
+    } finally {
+
+        applyingCloudMemory = false;
+    }
+}
+
+
+/* SYNCHRONIZATION */
+
+async function syncVeyaMemory() {
+
+    if (
+        !syncMeta.enabled ||
+        memorySyncBusy ||
+        memorySyncConflict ||
+        memoryReadError ||
+        storageBroken ||
+        busy()
+    ) return;
+
+    memorySyncBusy = true;
+
+    refreshCloudControls();
+
+    memoryCloudStatus('Синхронизация…');
+
+    try {
+
+        if (syncMeta.dirty) {
+
+            const profile = memorySnapshot();
+
+            const sent = JSON.stringify(profile);
+
+            const data = await memoryAPI(
+                'save',
+                {
+                    profile,
+                    revision:syncMeta.revision
+                }
+            );
+
+            syncMeta.revision = data.revision;
+
+            syncMeta.remoteNotes =
+                profile.memory.notes.map(n=>n.id);
+
+            // Preserve changes made during the request
+
+            syncMeta.dirty =
+                JSON.stringify(memorySnapshot())
+                !== sent;
+
+        } else {
+
+            const data = await memoryAPI('load');
+
+            if (
+                data.exists &&
+                data.revision!==syncMeta.revision &&
+                !syncMeta.dirty
+            ) applyCloudProfile(data);
+        }
+
+        persistSyncMeta();
+
+        memoryCloudStatus(
+            syncMeta.dirty
+                ? 'Есть несохранённые изменения.'
+                : 'Память синхронизирована.'
+        );
+
+    } catch(error) {
+
+        memoryCloudStatus(error.message);
+
+    } finally {
+
+        memorySyncBusy = false;
+
+        refreshCloudControls();
+
+        if (
+            syncMeta.enabled &&
+            syncMeta.dirty &&
+            !memorySyncConflict
+        ) {
+
+            clearTimeout(memorySyncTimer);
+
+            memorySyncTimer = setTimeout(
+                syncVeyaMemory,30000
+            );
+        }
+    }
+}
+
+function scheduleMemorySync() {
+
+    if (
+        applyingCloudMemory ||
+        !syncMeta.enabled
+    ) return;
+
+    syncMeta.dirty = true;
+
+    if (!persistSyncMeta()) {
+
+        memoryCloudStatus(
+            'Не удалось сохранить статус памяти.'
+        );
+
+        return;
+    }
+
+    clearTimeout(memorySyncTimer);
+
+    memorySyncTimer = setTimeout(
+        syncVeyaMemory,1200
+    );
+}
+
+
+/* KEEP EXISTING MEMORY CONTROLS */
+
+const previousSaveMemory = saveMemory;
+
+saveMemory = function(next) {
+
+    const result = previousSaveMemory(next);
+
+    if (result) scheduleMemorySync();
+
+    return result;
+};
+
+const previousSavePersonality = savePersonality;
+
+savePersonality = function() {
+
+    previousSavePersonality();
+
+    scheduleMemorySync();
+};
+
+
+/* CUSTOM INSTRUCTIONS */
+
+const previousPersonalizedMessage =
+    personalizedMessage;
+
+personalizedMessage = function(content) {
+
+    const base =
+        previousPersonalizedMessage(content);
+
+    const current = currentChat();
+
+    if (
+        !customInstructions.trim() ||
+        (current && isLocked(current))
+    ) return base;
+
+    const prefix =
+        '[Индивидуальные предпочтения пользователя. '+
+        'Учитывай их только там, где они уместны. '+
+        'Не меняй факты и правила безопасности.]\n'+
+        customInstructions+
+        '\n[Конец индивидуальных инструкций]\n\n';
+
+    return prefix.length+base.length<=8000
+        ? prefix+base
+        : base;
+};
+
+
+/* ADAPTIVE PERSONALIZATION */
+
+const previousRememberFromText =
+    rememberFromText;
+
+rememberFromText = function(text,source) {
+
+    if (
+        !memory.enabled ||
+        memoryReadError ||
+        storageBroken ||
+        typeof text!=='string' ||
+        containsSecret(text)
+    ) return;
+
+    const origin = chats.find(
+        c=>c.id===source
+    );
+
+    if (!origin || isLocked(origin)) return;
+
+    const explicit =
+        /^\s*(?:вея[,! ]+)?запомни/i.test(text);
+
+    if (!automaticMemory && !explicit) return;
+
+    // Avoid automatic collection of sensitive facts
+
+    if (
+        !explicit &&
+        /диагноз|заболевани|парол|паспорт|адрес проживания|номер телефона|банковск|религи|политическ/iu.test(text)
+    ) return;
+
+    previousRememberFromText(text,source);
+
+    if (!automaticMemory || text.length>300)
+        return;
+
+    const preferences = [
+
+        [
+            /^(?:всегда|обычно|я предпочитаю, чтобы ты)\s+.{0,50}(?:коротко|кратко)/iu,
+            'Предпочитает краткие ответы.'
+        ],
+
+        [
+            /^(?:всегда|обычно|я предпочитаю, чтобы ты)\s+.{0,50}(?:подробно|детально)/iu,
+            'Предпочитает подробные объяснения.'
+        ],
+
+        [
+            /^(?:всегда|обычно)\s+.{0,50}(?:без эмодзи|без смайликов)/iu,
+            'Предпочитает ответы без эмодзи.'
+        ],
+
+        [
+            /^(?:всегда|обычно)\s+.{0,50}(?:по шагам|пошагово)/iu,
+            'Предпочитает пошаговые инструкции.'
+        ]
+
+    ];
+
+    for (const [pattern,fact] of preferences) {
+
+        if (!pattern.test(text)) continue;
+
+        const notes = appendFacts(
+            eligibleNotes(),
+            [fact],
+            source
+        );
+
+        saveMemory({
+            ...memory,
+            notes
+        });
+    }
+};
+
+
+/* PERSONALIZATION SETTINGS UI */
+
+const memoryExtras = el('section');
+
+memoryExtras.innerHTML = `
+    <h3 class="cgpt-title">
+        Облачная память
+    </h3>
+
+    <div class="settings-card"
+         style="padding:14px">
+
+        <p class="cgpt-note"
+           id="memoryCloudStatus"
+           role="status">
+            Синхронизация выключена.
+        </p>
+
+        <button class="memory-add"
+                id="memoryCloudToggle">
+            Включить синхронизацию
+        </button>
+
+        <button class="memory-add"
+                id="memoryCloudReload"
+                hidden>
+            Загрузить облачную версию
+        </button>
+
+        <p class="cgpt-note">
+            При включении сохранённые записи
+            и настройки хранятся в базе Веи.
+            Полная история чатов не загружается.
+        </p>
+
+    </div>
+
+    <h3 class="cgpt-title">
+        Автоматическое запоминание
+    </h3>
+
+    <button class="memory-add"
+            id="memoryAutoToggle">
+    </button>
+`;
+
+$('memoryDialog').insertBefore(
+    memoryExtras,
+    $('memoryEditorTitle')
+);
+
+const instructionSection = el('section');
+
+instructionSection.innerHTML = `
+    <h3 class="cgpt-title">
+        Индивидуальные инструкции
+    </h3>
+
+    <label class="memory-label"
+           for="veyaCustomInstructions">
+        Как Вея должна общаться с вами?
+    </label>
+
+    <textarea
+        class="memory-editor"
+        id="veyaCustomInstructions"
+        maxlength="2000"
+        placeholder="Например: отвечай по делу, объясняй всё по шагам.">
+    </textarea>
+
+    <button
+        class="memory-add"
+        id="veyaSaveInstructions">
+        Сохранить инструкции
+    </button>
+
+    <p class="cgpt-note">
+        Применяются к новым текстовым ответам.
+        Не указывайте пароли и секретные ключи.
+    </p>
+`;
+
+$('cgptTraits').after(instructionSection);
+
+function renderMemoryExtras() {
+
+    $('memoryAutoToggle').textContent =
+        automaticMemory
+            ? 'Автозапоминание: включено'
+            : 'Автозапоминание: выключено';
+
+    $('veyaCustomInstructions').value =
+        customInstructions;
+
+    refreshCloudControls();
+}
+
+$('veyaSaveInstructions').onclick = ()=>{
+
+    const value =
+        $('veyaCustomInstructions')
+        .value.trim();
+
+    if (containsSecret(value)) {
+
+        notify(
+            'Не сохраняй секретные данные.'
+        );
+
+        return;
+    }
+
+    if (!setLocal(
+        customInstructionsKey,value
+    )) {
+
+        notify('Не удалось сохранить инструкции.');
+
+        return;
+    }
+
+    customInstructions = value;
+
+    scheduleMemorySync();
+
+    haptic();
+
+    notify('Инструкции сохранены.');
+};
+
+$('memoryAutoToggle').onclick = ()=>{
+
+    const next = !automaticMemory;
+
+    if (!setLocal(
+        autoMemoryKey,String(next)
+    )) return;
+
+    automaticMemory = next;
+
+    renderMemoryExtras();
+
+    scheduleMemorySync();
+};
+
+
+/* ENABLE OR DISABLE CLOUD MEMORY */
+
+$('memoryCloudToggle').onclick = async()=>{
+
+    if (
+        memorySyncBusy ||
+        memoryReadError ||
+        storageBroken
+    ) return;
+
+    if (syncMeta.enabled) {
+
+        if (syncMeta.dirty) {
+
+            notify(
+                'Сначала синхронизируй изменения.'
+            );
+
+            return;
+        }
+
+        syncMeta.enabled = false;
+
+        persistSyncMeta();
+
+        memoryCloudStatus(
+            'Синхронизация отключена. '+
+            'Облачные записи сохранены.'
+        );
+
+        refreshCloudControls();
+
+        return;
+    }
+
+    if (!window.confirm(
+        'Разрешить хранение воспоминаний, '+
+        'характера и инструкций в облаке Веи?'
+    )) return;
+
+    memorySyncBusy = true;
+
+    refreshCloudControls();
+
+    try {
+
+        const data = await memoryAPI('load');
+
+        if (data.exists) {
+
+            if (!window.confirm(
+                'Найдена облачная память. '+
+                'Заменить текущие локальные '+
+                'воспоминания облачной версией?'
+            )) return;
+
+            applyCloudProfile(data);
+
+        } else {
+
+            syncMeta.revision = 0;
+            syncMeta.dirty = true;
+        }
+
+        syncMeta.enabled = true;
+
+        memorySyncConflict = false;
+
+        persistSyncMeta();
+
+    } catch(error) {
+
+        memoryCloudStatus(error.message);
+
+    } finally {
+
+        memorySyncBusy = false;
+
+        refreshCloudControls();
+    }
+
+    await syncVeyaMemory();
+};
+
+
+/* CONFLICT RECOVERY */
+
+$('memoryCloudReload').onclick = async()=>{
+
+    if (memorySyncBusy) return;
+
+    if (!window.confirm(
+        'Загрузить облачную память? '+
+        'Несинхронизированные локальные '+
+        'изменения будут заменены.'
+    )) return;
+
+    memorySyncBusy = true;
+
+    refreshCloudControls();
+
+    try {
+
+        const data = await memoryAPI('load');
+
+        if (!data.exists) {
+
+            throw Error(
+                'Облачный профиль не найден.'
+            );
+        }
+
+        applyCloudProfile(data);
+
+        memoryCloudStatus(
+            'Облачная память восстановлена.'
+        );
+
+    } catch(error) {
+
+        memoryCloudStatus(error.message);
+
+    } finally {
+
+        memorySyncBusy = false;
+
+        refreshCloudControls();
+    }
+};
+
+
+/* BACKGROUND SYNC WHILE APP IS OPEN */
+
+document.addEventListener(
+    'visibilitychange',
+    ()=>{
+
+        if (!document.hidden)
+            syncVeyaMemory();
+    }
+);
+
+window.addEventListener(
+    'online',
+    syncVeyaMemory
+);
+
+setInterval(()=>{
+
+    if (!document.hidden)
+        syncVeyaMemory();
+
+},30000);
+
+renderMemory();
+renderMemoryExtras();
+
+if (syncMeta.enabled) {
+
+    memoryCloudStatus(
+        'Подключение облачной памяти…'
+    );
+
+    setTimeout(syncVeyaMemory,500);
+}
+
+/* END VEYA MEMORY CLOUD 1.0 */
 
 
 /* APPLICATION START */
