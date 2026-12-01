@@ -2575,10 +2575,28 @@ body.aurora .context-preview {
 </style>
 
 <!-- VEYA STUDIO 6.0 -->
-<link rel="stylesheet" href="styles/veya-studio.css?v=6.0.2">
+<link rel="stylesheet" href="styles/veya-studio.css?v=6.0.3">
 </head>
 <body>
-<div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main><footer><div class="composer"><div class="attachment" id="attachment" hidden><img id="preview" alt="Вложение" hidden><span id="attachmentName"></span><button class="icon" id="removeAttachment" aria-label="Убрать вложение">×</button></div><textarea id="input" rows="1" maxlength="8000" aria-label="Сообщение Вее" placeholder="Спроси Вею"></textarea><div class="toolbar"><button class="tool" id="attachButton" aria-label="Добавить" aria-expanded="false"></button><button class="think-toggle" id="thinkToggle" type="button" aria-label="Думай усерднее" aria-expanded="false" aria-pressed="false"><span id="thinkToggleIcon"></span><span class="think-full" id="thinkToggleLabel">Думай усерднее</span><span class="think-short" id="thinkToggleShort">Думай</span></button><button class="mode-tag" id="modeTag" hidden><span id="modeTagIcon"></span><span id="modeTagText"></span></button><div class="spacer"></div><button class="tool" id="micButton" aria-label="Микрофон"></button><button type="button" class="tool" id="voiceButton" aria-label="Голосовой режим"></button><button class="send" id="send" aria-label="Отправить"></button></div></div><p class="disclaimer">Вея может ошибаться. Проверяйте важную информацию.</p></footer></div>
+<div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main>
+<footer>
+
+    <button type="button"
+            id="studioScrollLatest"
+            aria-label="К последнему сообщению"
+            hidden>
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+
+            <path d="M12 4v15M5 12l7 7 7-7"/>
+
+        </svg>
+
+    </button>
+
+    <div class="composer">
+<div class="attachment" id="attachment" hidden><img id="preview" alt="Вложение" hidden><span id="attachmentName"></span><button class="icon" id="removeAttachment" aria-label="Убрать вложение">×</button></div><textarea id="input" rows="1" maxlength="8000" aria-label="Сообщение Вее" placeholder="Спроси Вею"></textarea><div class="toolbar"><button class="tool" id="attachButton" aria-label="Добавить" aria-expanded="false"></button><button class="think-toggle" id="thinkToggle" type="button" aria-label="Думай усерднее" aria-expanded="false" aria-pressed="false"><span id="thinkToggleIcon"></span><span class="think-full" id="thinkToggleLabel">Думай усерднее</span><span class="think-short" id="thinkToggleShort">Думай</span></button><button class="mode-tag" id="modeTag" hidden><span id="modeTagIcon"></span><span id="modeTagText"></span></button><div class="spacer"></div><button class="tool" id="micButton" aria-label="Микрофон"></button><button type="button" class="tool" id="voiceButton" aria-label="Голосовой режим"></button><button class="send" id="send" aria-label="Отправить"></button></div></div><p class="disclaimer">Вея может ошибаться. Проверяйте важную информацию.</p></footer></div>
 <div class="overlay" id="overlay" hidden></div><aside class="sidebar" id="sidebar" inert aria-label="История и настройки"><div class="sidebar-top"><div class="sidebar-brand"><div class="signature-wordmark">Вея AI</div></div><button class="icon" id="searchButton" aria-label="Поиск"></button><button class="icon" id="closeMenu" aria-label="Закрыть">×</button></div><button class="sidebar-button new-chat-button" id="sidebarNew"><span id="newIcon"></span><span>Новый чат</span></button>
 <div class="search-box"><span id="searchIcon"></span><input id="historySearch" aria-label="Поиск чатов" placeholder="Поиск по чатам"></div><button class="sidebar-button" id="archiveButton"><span id="archiveIcon"></span><span id="archiveLabel">Архив</span><span class="archive-count" id="archiveCount">0</span></button><div class="history-title" id="historyTitle" hidden>Архив</div><div class="history" id="history"></div><div class="sidebar-bottom">
 <button type="button" class="sidebar-button sidebar-plan-button" id="veyaSidebarPlan" aria-label="Моя подписка"><span class="sidebar-plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M9.2 5.8c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3Z"/><path d="M18 2.5c.4 2.6 1.6 3.8 4.2 4.2-2.6.4-3.8 1.6-4.2 4.2-.4-2.6-1.6-3.8-4.2-4.2 2.6-.4 3.8-1.6 4.2-4.2Z"/></svg></span><span>Моя подписка</span><span class="spacer"></span><svg class="sidebar-plan-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="settings-link" id="settingsButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.09a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span><svg class="settings-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></aside>
@@ -2809,7 +2827,7 @@ body.aurora .context-preview {
 
         </div>
 
-        <small>Studio 6.0.2</small>
+        <small>Studio 6.0.3</small>
 
     </div>
 
@@ -3393,7 +3411,38 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);notify('С
 function actionButton(i,l,h){const b=el('button','action');b.innerHTML=svg(i);b.setAttribute('aria-label',l);b.title=l;b.onclick=h;return b}
 function renderMessage(m,target){const row=el('article','message '+m.role),b=el('div','bubble');if(typeof m.image==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(m.image)){const img=el('img');img.src=m.image;img.alt='Фотография';b.append(img)}if(m.role==='assistant')renderFormatted(b,m.content);else b.append(document.createTextNode(m.content||''));row.append(b);if(m.role==='assistant'){const a=el('div','message-actions');a.append(actionButton('copy','Копировать',()=>copyText(m.content)),actionButton('audio','Озвучить',()=>speakText(m.content)),actionButton('share','Поделиться',()=>shareText(m.content)));row.append(a)}target.append(row)}
 function scrollBottom(){requestAnimationFrame(()=>chat.scrollTop=chat.scrollHeight)}function render(){chat.replaceChildren();const inner=el('div','chat-inner'),c=currentChat();if(!c||!c.messages.length){inner.classList.add('empty-chat');inner.append($('welcomeTemplate').content.cloneNode(true))}else c.messages.forEach(m=>renderMessage(m,inner));chat.append(inner);refreshWallpaper();renderHistory();scrollBottom()}
-function resizeInput(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,150)+'px'}function updateControls(){send.disabled=busy()||readingFile||(!input.value.trim()&&!attachment);$('attachButton').disabled=busy()||readingFile;$('thinkToggle').disabled=busy()||readingFile;$('voiceButton').disabled=busy()||readingFile;['newButton','sidebarNew','modelButton','modeTag','micButton','removeAttachment'].forEach(id=>$(id).disabled=busy());input.disabled=busy()}
+
+function resizeInput() {
+
+    const follow =
+        chat.scrollHeight
+        - chat.clientHeight
+        - chat.scrollTop < 70;
+
+    input.style.height = 'auto';
+
+    const maxHeight =
+        parseFloat(
+            getComputedStyle(input).maxHeight
+        ) || 150;
+
+    input.style.height =
+        Math.min(
+            input.scrollHeight,
+            maxHeight
+        ) + 'px';
+
+    input.style.overflowY =
+        input.scrollHeight > input.clientHeight
+        ? 'auto'
+        : 'hidden';
+
+    if (follow) {
+
+        chat.scrollTop = chat.scrollHeight;
+    }
+}
+function updateControls(){send.disabled=busy()||readingFile||(!input.value.trim()&&!attachment);$('attachButton').disabled=busy()||readingFile;$('thinkToggle').disabled=busy()||readingFile;$('voiceButton').disabled=busy()||readingFile;['newButton','sidebarNew','modelButton','modeTag','micButton','removeAttachment'].forEach(id=>$(id).disabled=busy());input.disabled=busy()}
 function clearAttachment(){fileVersion++;attachment=null;readingFile=false;['photoFile','cameraFile','documentFile'].forEach(id=>$(id).value='');$('preview').removeAttribute('src');$('preview').hidden=$('attachment').hidden=true;updateControls()}
 function showAttachment(){if(!attachment)return;$('attachment').hidden=false;$('attachmentName').textContent=attachment.name;$('preview').hidden=attachment.kind!=='image';if(attachment.kind==='image')$('preview').src=attachment.data;updateControls()}
 function readPhoto(f){if(!f||busy())return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)){notify('Выбери JPG, PNG или WEBP.');return}if(f.size>4*1024*1024){notify('Максимальный размер фото — 4 МБ.');return}clearAttachment();readingFile=true;updateControls();const v=fileVersion,r=new FileReader();r.onload=()=>{if(v!==fileVersion)return;readingFile=false;if(typeof r.result!=='string'){notify('Не удалось открыть фото.');updateControls();return}attachment={kind:'image',name:f.name||'Фотография',data:r.result};showAttachment();haptic()};r.onerror=()=>{if(v!==fileVersion)return;readingFile=false;notify('Не удалось открыть фото.');updateControls()};r.readAsDataURL(f)}
@@ -5813,6 +5862,246 @@ if (syncMeta.enabled) {
 }
 
 /* END VEYA SIDEBAR ICON SYSTEM */
+
+
+
+
+/* VEYA SMART COMPOSER ENGINE 6.0.3 */
+
+{
+
+    const latestButton =
+        document.getElementById(
+            'studioScrollLatest'
+        );
+
+    let viewportBaseline = 0;
+    let viewportWidth = window.innerWidth;
+
+    let keyboardOpen = false;
+    let frame = 0;
+
+    function visibleHeight() {
+
+        return Math.round(
+            window.visualViewport?.height ||
+            window.innerHeight
+        );
+    }
+
+    viewportBaseline = visibleHeight();
+
+
+    function nearLatest(distance = 80) {
+
+        return (
+            chat.scrollHeight
+            - chat.clientHeight
+            - chat.scrollTop
+        ) < distance;
+    }
+
+
+    function updateLatestButton() {
+
+        const hasMessages =
+            !!chat.querySelector('.message');
+
+        latestButton.hidden =
+            !hasMessages ||
+            nearLatest(160);
+    }
+
+
+    function updateKeyboard() {
+
+        const height = visibleHeight();
+
+        const focused =
+            document.activeElement === input;
+
+        if (
+            Math.abs(
+                window.innerWidth
+                - viewportWidth
+            ) > 60
+        ) {
+
+            viewportWidth =
+                window.innerWidth;
+
+            viewportBaseline = height;
+        }
+
+        if (!focused) {
+
+            viewportBaseline = Math.max(
+                viewportBaseline,
+                height
+            );
+        }
+
+        const nextState =
+            focused &&
+            viewportBaseline - height > 100;
+
+        if (nextState !== keyboardOpen) {
+
+            const follow = nearLatest();
+
+            keyboardOpen = nextState;
+
+            document.body.classList.toggle(
+                'studio-keyboard-open',
+                keyboardOpen
+            );
+
+            resizeInput();
+
+            if (follow) {
+
+                chat.scrollTop =
+                    chat.scrollHeight;
+            }
+        }
+
+        updateLatestButton();
+    }
+
+
+    function scheduleUpdate() {
+
+        if (frame) return;
+
+        frame = requestAnimationFrame(() => {
+
+            frame = 0;
+
+            updateKeyboard();
+        });
+    }
+
+
+    input.addEventListener(
+        'focus',
+        scheduleUpdate
+    );
+
+    input.addEventListener(
+        'blur',
+        scheduleUpdate
+    );
+
+    input.addEventListener(
+        'input',
+        scheduleUpdate
+    );
+
+    chat.addEventListener(
+        'scroll',
+        scheduleUpdate,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        'resize',
+        scheduleUpdate,
+        { passive: true }
+    );
+
+    window.visualViewport?.addEventListener(
+        'resize',
+        scheduleUpdate,
+        { passive: true }
+    );
+
+    window.visualViewport?.addEventListener(
+        'scroll',
+        scheduleUpdate,
+        { passive: true }
+    );
+
+    try {
+
+        tg?.onEvent(
+            'viewportChanged',
+            scheduleUpdate
+        );
+
+    } catch {}
+
+
+    // Follow changes during streaming
+
+    const chatObserver = new MutationObserver(
+        scheduleUpdate
+    );
+
+    chatObserver.observe(chat, {
+
+        childList: true,
+        subtree: true,
+        characterData: true
+    });
+
+
+    // Detect layout changes
+
+    if ('ResizeObserver' in window) {
+
+        const observer = new ResizeObserver(
+            scheduleUpdate
+        );
+
+        observer.observe(chat);
+
+        observer.observe(
+            document.querySelector('#app footer')
+        );
+    }
+
+
+    // Return to the latest message
+
+    latestButton.onclick = () => {
+
+        const reducedMotion = matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        chat.scrollTo({
+
+            top: chat.scrollHeight,
+
+            behavior: reducedMotion
+                ? 'auto'
+                : 'smooth'
+        });
+
+        haptic();
+    };
+
+
+    // Keep keyboard focus during navigation
+
+    latestButton.addEventListener(
+        'pointerdown',
+        e => {
+
+            if (
+                document.activeElement === input
+            ) {
+
+                e.preventDefault();
+            }
+        }
+    );
+
+
+    scheduleUpdate();
+}
+
+/* END VEYA SMART COMPOSER ENGINE */
 
 
 /* APPLICATION START */

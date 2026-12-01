@@ -1668,3 +1668,382 @@ body.aurora .context-preview {
 
 /* END VEYA COMPACT ACTION MENU 6.0.2 */
 
+
+
+/* VEYA SMART COMPOSER 6.0.3 */
+
+
+/* MAIN FOOTER */
+
+#app > footer,
+body.aurora #app > footer {
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    padding: 7px 10px
+        max(9px, env(safe-area-inset-bottom));
+
+    background: var(--bg);
+}
+
+
+/* COMPOSER */
+
+#app .composer,
+body.aurora #app .composer {
+
+    width: 100%;
+
+    padding: 6px;
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    background: var(--panel);
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+#app .composer:focus-within {
+
+    border-color: var(--muted);
+}
+
+
+/* TEXT INPUT */
+
+#app #input {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 46px;
+
+    max-height: 150px;
+
+    padding: 11px 12px;
+
+    font-size: 16px;
+    line-height: 1.45;
+
+    color: var(--text);
+
+    caret-color: var(--accent);
+
+    background: transparent;
+
+    border: 0;
+    outline: 0;
+
+    resize: none;
+
+    scrollbar-width: thin;
+
+    overscroll-behavior: contain;
+}
+
+#app #input::placeholder {
+
+    color: var(--muted);
+}
+
+
+/* TOOLBAR */
+
+#app .toolbar {
+
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 2px;
+
+    padding: 1px 0;
+}
+
+#app .toolbar .tool,
+#app .toolbar .send {
+
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+#app .toolbar svg {
+
+    width: 21px;
+    height: 21px;
+
+    stroke-width: 1.7;
+}
+
+
+/* ATTACHMENTS AND MICROPHONE */
+
+#app #attachButton,
+#app #micButton {
+
+    background: transparent;
+
+    color: var(--text);
+
+    border: 0;
+}
+
+#app #attachButton:active,
+#app #micButton:active {
+
+    background: var(--hover);
+}
+
+
+/* INTELLIGENCE MODE */
+
+#app #thinkToggle {
+
+    min-height: 44px;
+
+    min-width: 44px;
+
+    padding-inline: 9px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    border-radius: 13px;
+
+    background: transparent;
+
+    color: var(--muted);
+}
+
+#app #thinkToggle.active {
+
+    background: var(--accent-soft);
+
+    color: var(--accent);
+}
+
+
+/* VOICE */
+
+#app #voiceButton {
+
+    background: var(--hover);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    box-shadow: none;
+}
+
+
+/* SEND AND STOP */
+
+#app #send,
+body.aurora #app #send {
+
+    background: var(--button);
+
+    color: var(--button-text);
+
+    box-shadow: none;
+}
+
+#app #send:disabled {
+
+    background: var(--hover);
+
+    color: var(--muted);
+
+    opacity: .65;
+}
+
+
+/* SCROLL TO LATEST */
+
+#studioScrollLatest {
+
+    position: absolute;
+
+    bottom: calc(100% + 10px);
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: grid;
+
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    background: var(--panel);
+
+    color: var(--text);
+
+    box-shadow: none;
+
+    z-index: 4;
+}
+
+#studioScrollLatest[hidden] {
+
+    display: none !important;
+}
+
+#studioScrollLatest svg {
+
+    width: 21px;
+    height: 21px;
+}
+
+#studioScrollLatest:active {
+
+    background: var(--hover);
+}
+
+
+/* KEYBOARD MODE */
+
+body.studio-keyboard-open #app > footer {
+
+    padding: 4px 8px 4px;
+}
+
+body.studio-keyboard-open #app > header {
+
+    min-height: 48px;
+
+    padding-block: 2px;
+}
+
+body.studio-keyboard-open #app .composer {
+
+    padding: 4px;
+
+    border-radius: 18px;
+}
+
+body.studio-keyboard-open #app #input {
+
+    min-height: 44px;
+
+    max-height: 106px;
+
+    padding: 9px 10px;
+}
+
+body.studio-keyboard-open #app .toolbar {
+
+    padding: 0;
+}
+
+body.studio-keyboard-open #app .disclaimer {
+
+    display: none;
+}
+
+body.studio-keyboard-open #chat {
+
+    padding-bottom: 10px;
+}
+
+body.studio-keyboard-open #app .attachment img {
+
+    width: 44px;
+    height: 44px;
+}
+
+
+/* WALLPAPER READABILITY */
+
+#chat.has-wallpaper .message-actions {
+
+    gap: 4px;
+}
+
+#chat.has-wallpaper .message-actions .action {
+
+    background: rgba(12,15,22,.85);
+
+    color: #ffffff;
+
+    border-radius: 12px;
+}
+
+
+/* SMALL DEVICES */
+
+@media (max-width: 410px) {
+
+    #app #modeTag span:last-child {
+
+        display: none;
+    }
+}
+
+@media (max-width: 370px) {
+
+    #app .toolbar {
+
+        gap: 0;
+    }
+
+    #app #thinkToggle {
+
+        padding-inline: 5px;
+    }
+
+    #app #thinkToggle svg {
+
+        width: 18px;
+        height: 18px;
+    }
+
+    #app #thinkToggle .think-full {
+
+        display: none;
+    }
+
+    #app #thinkToggle .think-short {
+
+        display: inline;
+    }
+}
+
+@media (max-width: 345px) {
+
+    #app #thinkToggle .think-short {
+
+        display: none;
+    }
+
+    #app #thinkToggle {
+
+        justify-content: center;
+    }
+}
+
+/* END VEYA SMART COMPOSER 6.0.3 */
+
