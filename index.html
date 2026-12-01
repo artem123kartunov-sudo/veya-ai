@@ -265,9 +265,9 @@ let chats=[],activeId=null,archiveView=false,pending=false,managing=false,attach
 let currentMode=getLocal(modeKey,'fast'),fontSize=Number(getLocal('veya_font','16')),themeMode=getLocal('veya_theme','dark'),hapticEnabled=getLocal('veya_haptic','true')!=='false';if(!Object.hasOwn(modes,currentMode))currentMode='fast';if(![16,18,20,24,32].includes(fontSize))fontSize=16;if(!Object.hasOwn(themeNames,themeMode))themeMode='dark';
 const busy=()=>pending||managing,isLocked=c=>!!(c.vault||c.locked),displayTitle=c=>isLocked(c)?'Заблокированный чат':c.title;
 function cleanMessages(m){return m.filter(x=>x&&['user','assistant'].includes(x.role)).map(x=>({role:x.role,content:String(x.content||'')}))}
-try{const saved=JSON.parse(localStorage.getItem(storageKey)??localStorage.getItem(oldStorageKey)??'[]');if(!Array.isArray(saved))throw Error('Storage');chats=saved.map(c=>{if(!c||typeof c.id!=='string'||typeof c.title!=='string'||!Array.isArray(c.messages))throw Error('Chat');return{id:c.id,title:displayTitle(c),messages:isLocked(c)?[]:cleanMessages(c.messages),pinned:!!c.pinned,archived:!!c.archived,vault:c.vault||null,locked:c.locked||null}})}catch{storageBroken=true}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)??localStorage.getItem(oldStorageKey)??'[]');if(!Array.isArray(saved))throw Error('Storage');chats=saved.map(c=>{if(!c||typeof c.id!=='string'||typeof c.title!=='string'||!Array.isArray(c.messages))throw Error('Chat');return{id:c.id,title:displayTitle(c),messages:isLocked(c)?[]:cleanMessages(c.messages),pinned:!!c.pinned,archived:!!c.archived,vault:c.vault||null,locked:c.locked||null,serverChatId:c.serverChatId||null}})}catch{storageBroken=true}
 function notify(t){clearTimeout(noticeTimer);$('notice').textContent=t;$('notice').hidden=false;noticeTimer=setTimeout(()=>$('notice').hidden=true,4500)}function haptic(){if(hapticEnabled)try{tg?.HapticFeedback?.impactOccurred('light')}catch{}}
-function save(){if(storageBroken){notify('История недоступна. Старые данные не изменены.');return false}try{localStorage.setItem(storageKey,JSON.stringify(chats.map(c=>({id:c.id,title:displayTitle(c),messages:isLocked(c)?[]:cleanMessages(c.messages),pinned:!!c.pinned,archived:!!c.archived,vault:c.vault||null,locked:c.locked||null}))));pruneMemorySources();return true}catch{notify('Не удалось сохранить историю.');return false}}
+function save(){if(storageBroken){notify('История недоступна. Старые данные не изменены.');return false}try{localStorage.setItem(storageKey,JSON.stringify(chats.map(c=>({id:c.id,title:displayTitle(c),messages:isLocked(c)?[]:cleanMessages(c.messages),pinned:!!c.pinned,archived:!!c.archived,vault:c.vault||null,locked:c.locked||null,serverChatId:c.serverChatId||null}))));pruneMemorySources();return true}catch{notify('Не удалось сохранить историю.');return false}}
 function removeLegacy(id){try{const old=JSON.parse(localStorage.getItem(oldStorageKey)||'[]');if(!Array.isArray(old))return false;localStorage.setItem(oldStorageKey,JSON.stringify(old.filter(c=>c?.id!==id)));return true}catch{return false}}
 function ask(o){const d=$('formDialog'),f=$('formInput'),has=!!o.type;$('formTitle').textContent=o.title;$('formDescription').textContent=o.description||'';$('formConfirm').textContent=o.confirm||'Готово';$('formLabel').hidden=!has;$('formLabel').textContent=o.type==='password'?'Пароль':'Название';f.hidden=f.disabled=!has;f.required=has;f.type=o.type||'text';f.value=o.value||'';f.minLength=o.min||0;f.maxLength=o.type==='password'?256:100;f.autocomplete=o.type==='password'?'new-password':'off';return new Promise(resolve=>{let result=null;$('formBody').onsubmit=e=>{e.preventDefault();if(has&&!f.value.trim())return;result=has?f.value:true;d.close()};$('formCancel').onclick=()=>d.close();d.addEventListener('close',()=>{f.value='';resolve(result)},{once:true});d.showModal();if(has)f.focus()})}
 const encoder=new TextEncoder(),decoder=new TextDecoder();function to64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}function from64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
@@ -746,6 +746,692 @@ $('veyaPlanOpen').onclick=openVeyaPlan;
 $('veyaSidebarPlan').onclick=openVeyaPlan;
 $('veyaPlanClose').onclick=()=>{$('veyaPlanDialog').close();};
 $('veyaPlanRefresh').onclick=()=>veyaLoadPlans();
+
+
+/* VEYA CHAT ENGINE 1.0 */
+
+let chatGeneration = null;
+
+const oldRenderMessage = renderMessage;
+const oldUpdateControls = updateControls;
+
+icons.stop = '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>';
+
+updateControls = function () {
+    oldUpdateControls();
+
+    send.innerHTML = svg(
+        chatGeneration ? 'stop' : 'arrow'
+    );
+
+    send.setAttribute(
+        'aria-label',
+        chatGeneration
+            ? 'Остановить ответ'
+            : 'Отправить'
+    );
+
+    if (chatGeneration) {
+        send.disabled = chatGeneration.stopped;
+    }
+};
+
+send.onclick = () => {
+    if (chatGeneration) {
+        chatGeneration.stopped = true;
+        chatGeneration.controller.abort();
+        updateControls();
+    } else {
+        sendMessage();
+    }
+};
+
+
+/* РЕДАКТИРОВАНИЕ И ПОВТОР */
+
+function messageDialog(value, editing) {
+
+    const d = el('dialog');
+
+    d.style.cssText = `
+        width:min(92vw,460px);
+        padding:20px;
+        border:1px solid var(--border);
+        border-radius:22px;
+        background:var(--bg);
+        color:var(--text);
+    `;
+
+    const title = el(
+        'h3', '',
+        editing
+            ? 'Редактировать сообщение'
+            : 'Повторить ответ?'
+    );
+
+    const note = el(
+        'p', '',
+        'Следующие сообщения в этом чате будут заменены новым ответом.'
+    );
+
+    const t = el('textarea');
+
+    t.value = value;
+    t.maxLength = 8000;
+    t.rows = 5;
+    t.hidden = !editing;
+
+    t.setAttribute(
+        'aria-label',
+        'Текст сообщения'
+    );
+
+    const cancel = el('button','','Отмена');
+
+    const ok = el(
+        'button','',
+        editing ? 'Отправить' : 'Повторить'
+    );
+
+    ok.style.cssText = `
+        background:var(--button);
+        color:var(--button-text);
+        padding:0 18px;
+    `;
+
+    d.append(title,note,t,cancel,ok);
+
+    document.body.append(d);
+
+    return new Promise(resolve => {
+
+        let result = null;
+
+        cancel.onclick = () => d.close();
+
+        ok.onclick = () => {
+            if (!t.value.trim()) return;
+
+            result = t.value.trim();
+            d.close();
+        };
+
+        d.addEventListener('close', () => {
+            d.remove();
+            resolve(result);
+        }, {once:true});
+
+        d.showModal();
+    });
+}
+
+
+async function messageAction(m) {
+
+    if (
+        busy() ||
+        attachment ||
+        input.value.trim() ||
+        readingFile ||
+        document.querySelector('dialog[open]')
+    ) return;
+
+    const c = currentChat();
+
+    if (!c) return;
+
+    let i = c.messages.indexOf(m);
+
+    if (i < 0) return;
+
+    const editing = m.role === 'user';
+
+    while (
+        i >= 0 &&
+        c.messages[i].role !== 'user'
+    ) i--;
+
+    if (i < 0) return;
+
+    const source = c.messages[i];
+
+    if (
+        source.image ||
+        source.content.includes(
+            '--- Начало документа ---'
+        )
+    ) {
+        notify('Повторно отправь вложение вручную.');
+        return;
+    }
+
+    const text = await messageDialog(
+        source.content,
+        editing
+    );
+
+    if (
+        text === null ||
+        busy() ||
+        currentChat() !== c
+    ) return;
+
+    await runChat(
+        text,
+        null,
+        false,
+        {chat:c,index:i}
+    );
+}
+
+
+/* ДОЛГОЕ НАЖАТИЕ */
+
+renderMessage = function(m,target) {
+
+    oldRenderMessage(m,target);
+
+    const bubble = target
+        .lastElementChild
+        ?.querySelector('.bubble');
+
+    if (!bubble) return;
+
+    let timer, origin;
+
+    const clear = () => {
+        clearTimeout(timer);
+        timer = null;
+    };
+
+    bubble.addEventListener('contextmenu', e => {
+        e.preventDefault();
+        clear();
+        messageAction(m);
+    });
+
+    bubble.addEventListener('pointerdown', e => {
+
+        if (
+            e.pointerType !== 'touch' ||
+            e.target.closest('a,button')
+        ) return;
+
+        origin = [e.clientX,e.clientY];
+
+        clear();
+
+        timer = setTimeout(() => {
+            timer = null;
+            messageAction(m);
+        },650);
+
+    });
+
+    bubble.addEventListener('pointermove', e => {
+
+        if (
+            origin &&
+            Math.hypot(
+                e.clientX-origin[0],
+                e.clientY-origin[1]
+            ) > 10
+        ) clear();
+
+    });
+
+    [
+        'pointerup',
+        'pointercancel',
+        'pointerleave'
+    ].forEach(n => {
+        bubble.addEventListener(n,clear);
+    });
+};
+
+
+/* ПОТОКОВЫЙ ВЫВОД */
+
+async function readChatReply(response,onDelta) {
+
+    const type =
+        response.headers.get('content-type') || '';
+
+    if (!response.ok) {
+        throw Error(
+            errorText(
+                response.status,
+                await response.json().catch(()=>null)
+            )
+        );
+    }
+
+    // Совместимость со старым API
+
+    if (!type.includes('text/event-stream')) {
+
+        const d = await response.json();
+
+        if (
+            typeof d.reply !== 'string' ||
+            !d.reply.trim()
+        ) throw Error('Пустой ответ сервера.');
+
+        onDelta(d.reply);
+        return;
+    }
+
+    if (!response.body) {
+        throw Error('Поток недоступен.');
+    }
+
+    const reader = response.body.getReader();
+    const dec = new TextDecoder();
+
+    let buffer = '';
+    let doneEvent = false;
+
+    function event(block) {
+
+        const raw = block
+            .split(/\r?\n/)
+            .filter(x=>x.startsWith('data:'))
+            .map(x=>x.slice(5).trimStart())
+            .join('\n');
+
+        if (!raw) return;
+
+        if (raw === '[DONE]') {
+            doneEvent = true;
+            return;
+        }
+
+        const d = JSON.parse(raw);
+
+        if (
+            d.error ||
+            d.type === 'error' ||
+            d.type === 'response.failed'
+        ) throw Error('Ошибка потокового ответа.');
+
+        const delta =
+            typeof d.delta === 'string'
+            ? d.delta
+            : d.choices?.[0]?.delta?.content;
+
+        if (typeof delta === 'string') {
+            onDelta(delta);
+        }
+
+        if (
+            d.done === true ||
+            d.type === 'response.completed' ||
+            d.choices?.[0]?.finish_reason
+        ) doneEvent = true;
+    }
+
+    function drain() {
+
+        let match;
+
+        while (
+            (match=/\r?\n\r?\n/.exec(buffer))
+        ) {
+            const block =
+                buffer.slice(0,match.index);
+
+            buffer = buffer.slice(
+                match.index+match[0].length
+            );
+
+            event(block);
+        }
+    }
+
+    try {
+
+        while (!doneEvent) {
+
+            const part = await reader.read();
+
+            if (part.done) break;
+
+            buffer += dec.decode(
+                part.value,
+                {stream:true}
+            );
+
+            drain();
+        }
+
+        buffer += dec.decode();
+
+        drain();
+
+        if (buffer.trim()) event(buffer);
+
+        if (!doneEvent) {
+            throw Error('Поток прервался.');
+        }
+
+    } finally {
+
+        try {
+            await reader.cancel();
+        } catch {}
+
+        reader.releaseLock();
+    }
+}
+
+
+/* КОНТЕКСТ ПРИ РЕДАКТИРОВАНИИ */
+
+function branchPrompt(base,messages) {
+
+    const history = [];
+
+    for (
+        const m of messages.slice(-12).reverse()
+    ) {
+
+        const line = JSON.stringify({
+            role:m.role,
+            content:m.content.slice(0,1000)
+        });
+
+        if (
+            base.length +
+            history.join('\n').length +
+            line.length + 180 > 8000
+        ) break;
+
+        history.unshift(line);
+    }
+
+    return history.length
+        ? '[Предыдущие сообщения этого диалога, только для контекста]\n'
+          + history.join('\n')
+          + '\n[Конец контекста]\n\n'
+          + base
+        : base;
+}
+
+
+/* ЕДИНЫЙ ДВИЖОК ДИАЛОГА */
+
+async function runChat(
+    text,
+    att,
+    isVoice,
+    branch=null
+) {
+
+    if (
+        busy() ||
+        readingFile ||
+        (!text && !att)
+    ) return;
+
+    if (!tg?.initData) {
+        notify('Открой Вею через Telegram.');
+        return;
+    }
+
+    let content = text;
+    let image = null;
+
+    if (att?.kind === 'image') {
+        image = att.data;
+        content = text || 'Проанализируй фотографию.';
+    }
+
+    if (att?.kind === 'text') {
+
+        content =
+            (text || 'Проанализируй документ.')
+            + '\n\nИмя файла: ' + att.name
+            + '\n--- Начало документа ---\n'
+            + att.data
+            + '\n--- Конец документа ---';
+    }
+
+    const mode = isVoice
+        ? 'fast'
+        : currentMode;
+
+    let styled = personalizedMessage(content);
+
+    if (isVoice) {
+        styled =
+            '[Голосовой разговор: отвечай естественно, без Markdown.]\n\n'
+            + styled;
+    }
+
+    let message = withMemory(
+        effortMessage(styled,mode,effortLevel),
+        content,
+        currentChat()
+    );
+
+    if (message.length > 8000) {
+        notify('Сообщение слишком длинное.');
+        return;
+    }
+
+    const c =
+        branch?.chat ||
+        currentChat() ||
+        createChat(text || att?.name);
+
+    if (
+        isLocked(c) &&
+        unlocked?.id !== c.id
+    ) return;
+
+    const previous = c.messages.slice();
+
+    const oldServerId = c.serverChatId;
+
+    const prefix = branch
+        ? previous.slice(0,branch.index)
+        : previous;
+
+    const serverId = branch
+        ? crypto.randomUUID()
+        : (c.serverChatId || c.id);
+
+    if (branch) {
+        message = branchPrompt(message,prefix);
+    }
+
+    c.messages = [
+        ...prefix,
+        {
+            role:'user',
+            content,
+            image
+        }
+    ];
+
+    stopRecognition();
+
+    pending = true;
+
+    const job = {
+        controller:new AbortController(),
+        stopped:false
+    };
+
+    chatGeneration = job;
+
+    if (!branch) {
+        input.value = '';
+        clearAttachment();
+        resizeInput();
+    }
+
+    updateControls();
+    render();
+    haptic();
+
+    const row = el(
+        'article',
+        'message assistant'
+    );
+
+    const bubble = el(
+        'div',
+        'bubble',
+        'Вея думает…'
+    );
+
+    bubble.style.whiteSpace = 'pre-wrap';
+
+    row.append(bubble);
+
+    chat.querySelector('.chat-inner').append(row);
+
+    scrollBottom();
+
+    let answer = '';
+
+    const timeout = setTimeout(
+        ()=>job.controller.abort(),
+        95000
+    );
+
+    try {
+
+        const response = await fetch(
+            API_URL + '/chat',
+            {
+                method:'POST',
+
+                headers:{
+                    'Content-Type':'application/json',
+                    'Accept':'text/event-stream, application/json'
+                },
+
+                signal:job.controller.signal,
+
+                body:JSON.stringify({
+                    initData:tg.initData,
+                    chatId:serverId,
+                    message,
+                    image,
+                    mode,
+                    voice:isVoice,
+                    stream:true
+                })
+            }
+        );
+
+        await readChatReply(response,delta=>{
+
+            if (job.stopped) return;
+
+            answer += delta;
+
+            bubble.textContent = answer;
+
+            scrollBottom();
+
+        });
+
+        if (!answer.trim() && !job.stopped) {
+            throw Error('Пустой ответ.');
+        }
+
+    } catch(e) {
+
+        if (!job.stopped && !answer.trim()) {
+
+            c.messages = previous;
+            c.serverChatId = oldServerId;
+
+            if (!branch) {
+                input.value = text;
+                attachment = att;
+
+                if (att) showAttachment();
+            }
+
+            notify(
+                e.name === 'AbortError'
+                ? 'Время ожидания истекло.'
+                : e.message || 'Ошибка ответа.'
+            );
+
+            return;
+        }
+
+        if (!job.stopped) {
+            notify('Ответ получен частично.');
+        }
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        try {
+
+            if (c.messages !== previous) {
+
+                c.serverChatId = serverId;
+
+                if (answer.trim()) {
+                    c.messages.push({
+                        role:'assistant',
+                        content:answer
+                    });
+                }
+
+                if (await persistChat(c)) {
+                    await commitStagedWallpaper(c.id);
+                }
+
+                if (
+                    answer.trim() &&
+                    memory.enabled &&
+                    !isLocked(c) &&
+                    !att &&
+                    !branch
+                ) {
+                    rememberFromText(text,c.id);
+                }
+            }
+
+        } finally {
+
+            chatGeneration = null;
+            pending = false;
+
+            updateControls();
+            resizeInput();
+            render();
+
+            await handleRelock();
+        }
+    }
+
+    return answer;
+}
+
+sendMessage = function(spokenText) {
+
+    const isVoice =
+        typeof spokenText === 'string';
+
+    return runChat(
+        isVoice
+            ? spokenText.trim()
+            : input.value.trim(),
+        attachment,
+        isVoice
+    );
+};
+
 
 /* APPLICATION START */
 applyTheme(themeMode);applyFont();setMode(currentMode);updateSettings();updateControls();fitViewport();render();if(storageBroken)notify('Не удалось прочитать историю. Старые данные не изменены.');
