@@ -1,0 +1,4 @@
+markdown-it@14.3.3
+@highlightjs/cdn-assets@11.12.0
+katex@0.19.1
+dompurify@3.5.1

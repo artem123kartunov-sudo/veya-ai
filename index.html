@@ -2576,6 +2576,26 @@ body.aurora .context-preview {
 
 <!-- VEYA STUDIO 6.0 -->
 <link rel="stylesheet" href="styles/veya-studio.css?v=6.0.3">
+
+<!-- VEYA RENDER 1.0 -->
+
+<link rel="stylesheet"
+ href="vendor/veya-render-1.0/katex.min.css">
+
+<link rel="stylesheet"
+ href="styles/veya-render.css?v=1.0">
+
+<script src="vendor/veya-render-1.0/markdown-it.min.js"></script>
+
+<script src="vendor/veya-render-1.0/purify.min.js"></script>
+
+<script src="vendor/veya-render-1.0/highlight.min.js"></script>
+
+<script src="vendor/veya-render-1.0/katex.min.js"></script>
+
+<script src="scripts/veya-render.js?v=1.0"></script>
+
+
 </head>
 <body>
 <div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main>
@@ -3406,7 +3426,48 @@ function openPopover(id,a){if(busy()||readingFile)return;input.blur();closePopov
 function closePopover(){if(effortCloseTimer!==null){clearTimeout(effortCloseTimer);effortCloseTimer=null}if(effortPointer!==null){const id=effortPointer;effortPointer=null;effortTrack.classList.remove('dragging');placeEffortThumb(effortLevel/2);if(effortRange.hasPointerCapture?.(id))effortRange.releasePointerCapture(id)}$('effortMenu').classList.remove('effort-closing');$('menuOverlay').classList.remove('effort-closing');['plusMenu','pluginsMenu','modelMenu','effortMenu'].forEach(id=>$(id).hidden=true);$('menuOverlay').hidden=true;$('menuOverlay').classList.remove('effort-overlay');$('thinkToggle').setAttribute('aria-expanded','false');$('attachButton').setAttribute('aria-expanded','false');openedMenu=menuAnchor=null;syncInert()}
 window.addEventListener('resize',positionMenu);window.visualViewport?.addEventListener('resize',positionMenu);window.visualViewport?.addEventListener('scroll',positionMenu);
 function renderInline(c,t){const re=/(\*\*[^*\n]+\*\*|`[^`\n]+`|https?:\/\/[^\s<>"']+)/g;let last=0;for(const m of t.matchAll(re)){c.append(document.createTextNode(t.slice(last,m.index)));const v=m[0];if(v.startsWith('**'))c.append(el('strong','',v.slice(2,-2)));else if(v.startsWith('`'))c.append(el('code','',v.slice(1,-1)));else{const u=v.replace(/[.,;!?)\]]+$/,'');const a=el('a','',u);a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.onclick=e=>{if(tg?.initData&&tg.openLink){e.preventDefault();tg.openLink(u)}};c.append(a,document.createTextNode(v.slice(u.length)))}last=m.index+v.length}c.append(document.createTextNode(t.slice(last)))}
-function renderFormatted(c,v){String(v||'').split('```').forEach((part,i)=>{if(i%2){const p=el('pre');p.append(el('code','',part.replace(/^[\w+-]+\n/,'')));c.append(p);return}part.split('\n').forEach(l=>{if(!l.trim())return;const p=el(/^#{1,2}\s/.test(l)?'h2':/^#{3,6}\s/.test(l)?'h3':'p');renderInline(p,l.replace(/^#{1,6}\s+/,'').replace(/^[-*]\s+/,'• '));c.append(p)})})}
+
+/* VEYA RENDER ENGINE 1.0 */
+
+function veyaRenderOptions() {
+
+    return {
+
+        copy: text => copyText(text),
+
+        open: url => {
+
+            try {
+
+                if (tg?.initData && tg.openLink) {
+
+                    tg.openLink(url);
+
+                    return true;
+                }
+
+            } catch {}
+
+            return false;
+        }
+    };
+}
+
+function renderFormatted(c,v) {
+
+    if (!window.VeyaRender) {
+
+        return renderFormattedLegacy(c,v);
+    }
+
+    return window.VeyaRender.render(
+        c,
+        v,
+        veyaRenderOptions()
+    );
+}
+
+function renderFormattedLegacy(c,v){String(v||'').split('```').forEach((part,i)=>{if(i%2){const p=el('pre');p.append(el('code','',part.replace(/^[\w+-]+\n/,'')));c.append(p);return}part.split('\n').forEach(l=>{if(!l.trim())return;const p=el(/^#{1,2}\s/.test(l)?'h2':/^#{3,6}\s/.test(l)?'h3':'p');renderInline(p,l.replace(/^#{1,6}\s+/,'').replace(/^[-*]\s+/,'• '));c.append(p)})})}
 async function copyText(t){try{await navigator.clipboard.writeText(t);notify('Скопировано');haptic()}catch{notify('Выдели текст для копирования.')}}async function shareText(t){if(navigator.share)try{await navigator.share({title:'Ответ Веи',text:t});return}catch(e){if(e.name==='AbortError')return}await copyText(t)}
 function actionButton(i,l,h){const b=el('button','action');b.innerHTML=svg(i);b.setAttribute('aria-label',l);b.title=l;b.onclick=h;return b}
 function renderMessage(m,target){const row=el('article','message '+m.role),b=el('div','bubble');if(typeof m.image==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(m.image)){const img=el('img');img.src=m.image;img.alt='Фотография';b.append(img)}if(m.role==='assistant')renderFormatted(b,m.content);else b.append(document.createTextNode(m.content||''));row.append(b);if(m.role==='assistant'){const a=el('div','message-actions');a.append(actionButton('copy','Копировать',()=>copyText(m.content)),actionButton('audio','Озвучить',()=>speakText(m.content)),actionButton('share','Поделиться',()=>shareText(m.content)));row.append(a)}target.append(row)}
@@ -4280,7 +4341,26 @@ function branchPrompt(base,messages) {
 
 /* VEYA SMOOTH STREAMING 1.1 */
 
+
 function createSmoothText(bubble, viewport) {
+
+    if (!window.VeyaRender) {
+
+        return createSmoothTextLegacy(
+            bubble,
+            viewport
+        );
+    }
+
+    return window.VeyaRender.createStream(
+        bubble,
+        viewport,
+        veyaRenderOptions()
+    );
+}
+
+function createSmoothTextLegacy(bubble, viewport) {
+
 
     const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'

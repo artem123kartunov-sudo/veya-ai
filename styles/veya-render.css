@@ -1,0 +1,618 @@
+
+/* VEYA RENDER 1.0 */
+
+/* Shared color tokens */
+
+.veya-rich {
+
+    --vr-code-bg: #121212;
+    --vr-code-head: #1c1c1c;
+    --vr-code-text: #e8e8e8;
+    --vr-line: #353535;
+
+    --vr-keyword: #c7a9fa;
+    --vr-string: #a8d5a1;
+    --vr-number: #e7bd91;
+    --vr-comment: #a0a5ad;
+    --vr-function: #9cc5ff;
+    --vr-type: #7fd6cf;
+
+    --vr-table-head: var(--panel);
+    --vr-link: var(--link);
+}
+
+body.light .veya-rich {
+
+    --vr-code-bg: #f7f7f8;
+    --vr-code-head: #eeeeef;
+    --vr-code-text: #29292d;
+    --vr-line: #dedee2;
+
+    --vr-keyword: #7840a2;
+    --vr-string: #28672d;
+    --vr-number: #945222;
+    --vr-comment: #626873;
+    --vr-function: #2459a5;
+    --vr-type: #116c68;
+}
+
+body.aurora .veya-rich {
+
+    --vr-code-bg: #f8f4fc;
+    --vr-code-head: #eae1f2;
+    --vr-code-text: #30243e;
+    --vr-line: #d4c6e2;
+
+    --vr-keyword: #7540a2;
+    --vr-string: #286b47;
+    --vr-number: #925124;
+    --vr-comment: #6c6077;
+    --vr-function: #4159a5;
+    --vr-type: #196966;
+}
+
+/* Readability on personal wallpapers */
+
+#chat.has-wallpaper .veya-rich {
+
+    --vr-code-bg: #15171e;
+    --vr-code-head: #22252f;
+    --vr-code-text: #f0f0f2;
+    --vr-line: #484b57;
+
+    --vr-keyword: #c7a9fa;
+    --vr-string: #a8d5a1;
+    --vr-number: #e7bd91;
+    --vr-comment: #a0a5ad;
+    --vr-function: #9cc5ff;
+    --vr-type: #7fd6cf;
+
+    --vr-table-head: #22252f;
+    --vr-link: #b5ccff;
+}
+
+
+/* =========================================
+   TEXT AND TYPOGRAPHY
+   ========================================= */
+
+#chat .bubble .veya-rich {
+
+    min-width: 0;
+    max-width: 100%;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.65;
+
+    font-size: inherit;
+
+    color: inherit;
+}
+
+#chat .bubble .veya-rich > :first-child {
+
+    margin-top: 0;
+}
+
+#chat .bubble .veya-rich > :last-child {
+
+    margin-bottom: 0;
+}
+
+#chat .bubble .veya-rich p {
+
+    margin: 0 0 14px;
+
+    line-height: 1.65;
+}
+
+#chat .bubble .veya-rich h1,
+#chat .bubble .veya-rich h2 {
+
+    font-size: 1.3em;
+
+    line-height: 1.35;
+
+    font-weight: 680;
+
+    letter-spacing: -.45px;
+
+    margin: 24px 0 10px;
+}
+
+#chat .bubble .veya-rich h3,
+#chat .bubble .veya-rich h4,
+#chat .bubble .veya-rich h5,
+#chat .bubble .veya-rich h6 {
+
+    font-size: 1.12em;
+
+    line-height: 1.4;
+
+    font-weight: 650;
+
+    margin: 20px 0 9px;
+
+    letter-spacing: -.2px;
+}
+
+#chat .bubble .veya-rich strong {
+
+    font-weight: 680;
+}
+
+#chat .bubble .veya-rich a {
+
+    color: var(--vr-link);
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+}
+
+#chat .bubble .veya-rich hr {
+
+    border: 0;
+
+    height: 1px;
+
+    background: var(--vr-line);
+
+    margin: 22px 0;
+}
+
+
+/* =========================================
+   LISTS
+   ========================================= */
+
+#chat .bubble .veya-rich ul,
+#chat .bubble .veya-rich ol {
+
+    margin: 10px 0 18px;
+
+    padding-inline-start: 24px;
+}
+
+#chat .bubble .veya-rich ul {
+
+    list-style: disc;
+}
+
+#chat .bubble .veya-rich ol {
+
+    list-style: decimal;
+}
+
+#chat .bubble .veya-rich li {
+
+    padding-inline-start: 3px;
+
+    margin-bottom: 6px;
+}
+
+#chat .bubble .veya-rich li > p {
+
+    margin-bottom: 6px;
+}
+
+#chat .bubble .veya-rich li > ul,
+#chat .bubble .veya-rich li > ol {
+
+    margin: 5px 0;
+}
+
+
+/* =========================================
+   QUOTATIONS
+   ========================================= */
+
+#chat .bubble .veya-rich blockquote {
+
+    margin: 15px 0;
+
+    padding: 3px 0 3px 14px;
+
+    border-left:
+        3px solid var(--vr-line);
+
+    background: transparent;
+
+    color: inherit;
+}
+
+#chat .bubble .veya-rich blockquote > :last-child {
+
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   INLINE CODE
+   ========================================= */
+
+#chat .bubble .veya-rich :not(pre) > code {
+
+    padding: 2px 5px;
+
+    background: var(--vr-code-head);
+
+    color: var(--vr-code-text);
+
+    font-family:
+        ui-monospace,
+        "SFMono-Regular",
+        Menlo,
+        Consolas,
+        monospace;
+
+    font-size: .85em;
+
+    border-radius: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   CODE BLOCKS
+   ========================================= */
+
+#chat .bubble .veya-rich .veya-code {
+
+    margin: 15px 0 20px;
+
+    max-width: 100%;
+    min-width: 0;
+
+    background: var(--vr-code-bg);
+
+    border: 1px solid var(--vr-line);
+
+    border-radius: 13px;
+
+    overflow: hidden;
+
+    color: var(--vr-code-text);
+}
+
+#chat .bubble .veya-rich .veya-code-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    min-height: 44px;
+
+    padding: 0 8px 0 13px;
+
+    gap: 8px;
+
+    background: var(--vr-code-head);
+
+    border-bottom:
+        1px solid var(--vr-line);
+}
+
+#chat .bubble .veya-rich .veya-code-language {
+
+    font-size: 12px;
+
+    font-weight: 550;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+#chat .bubble .veya-rich .veya-code-copy {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 6px;
+
+    min-height: 44px;
+
+    padding: 0 7px;
+
+    background: transparent;
+
+    color: var(--vr-code-text);
+
+    border: 0;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    box-shadow: none;
+}
+
+#chat .bubble .veya-rich .veya-code-copy:active {
+
+    opacity: .65;
+}
+
+#chat .bubble .veya-rich .veya-code pre {
+
+    display: block;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: 13px;
+
+    overflow-x: auto;
+
+    background: var(--vr-code-bg);
+
+    color: var(--vr-code-text);
+
+    border: 0;
+
+    border-radius: 0;
+
+    font-size: 12.5px;
+
+    line-height: 1.65;
+
+    white-space: pre;
+
+    word-break: normal;
+
+    overflow-wrap: normal;
+
+    tab-size: 4;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+#chat .bubble .veya-rich .veya-code pre code {
+
+    display: block;
+
+    min-width: max-content;
+
+    padding: 0;
+
+    background: transparent;
+
+    color: var(--vr-code-text);
+
+    font-family:
+        ui-monospace,
+        "SFMono-Regular",
+        Menlo,
+        Consolas,
+        monospace;
+
+    font-size: inherit;
+
+    white-space: pre;
+
+    overflow-wrap: normal;
+}
+
+
+/* =========================================
+   SYNTAX HIGHLIGHTING
+   ========================================= */
+
+.veya-rich .hljs-keyword,
+.veya-rich .hljs-selector-tag,
+.veya-rich .hljs-meta,
+.veya-rich .hljs-tag {
+
+    color: var(--vr-keyword);
+}
+
+.veya-rich .hljs-string,
+.veya-rich .hljs-regexp,
+.veya-rich .hljs-addition {
+
+    color: var(--vr-string);
+}
+
+.veya-rich .hljs-number,
+.veya-rich .hljs-literal,
+.veya-rich .hljs-symbol {
+
+    color: var(--vr-number);
+}
+
+.veya-rich .hljs-comment,
+.veya-rich .hljs-quote {
+
+    color: var(--vr-comment);
+
+    font-style: italic;
+}
+
+.veya-rich .hljs-title,
+.veya-rich .hljs-function,
+.veya-rich .hljs-attribute,
+.veya-rich .hljs-name {
+
+    color: var(--vr-function);
+}
+
+.veya-rich .hljs-type,
+.veya-rich .hljs-built_in,
+.veya-rich .hljs-class,
+.veya-rich .hljs-attr {
+
+    color: var(--vr-type);
+}
+
+.veya-rich .hljs-emphasis {
+
+    font-style: italic;
+}
+
+.veya-rich .hljs-strong {
+
+    font-weight: 650;
+}
+
+
+/* =========================================
+   TABLES
+   ========================================= */
+
+#chat .bubble .veya-rich .veya-table {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 16px 0 20px;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--vr-line);
+
+    border-radius: 12px;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+#chat .bubble .veya-rich table {
+
+    width: 100%;
+
+    min-width: 100%;
+
+    border-spacing: 0;
+
+    border-collapse: collapse;
+
+    font-size: .85em;
+
+    line-height: 1.5;
+}
+
+#chat .bubble .veya-rich th,
+#chat .bubble .veya-rich td {
+
+    padding: 11px 13px;
+
+    min-width: 90px;
+
+    text-align: left;
+
+    vertical-align: top;
+
+    border-bottom:
+        1px solid var(--vr-line);
+}
+
+#chat .bubble .veya-rich th {
+
+    background: var(--vr-table-head);
+
+    font-weight: 650;
+}
+
+#chat .bubble .veya-rich tr:last-child td {
+
+    border-bottom: 0;
+}
+
+#chat .bubble .veya-rich th + th,
+#chat .bubble .veya-rich td + td {
+
+    border-left:
+        1px solid var(--vr-line);
+}
+
+
+/* =========================================
+   MATHEMATICS
+   ========================================= */
+
+#chat .bubble .veya-rich .veya-math-source {
+
+    max-width: 100%;
+
+    color: inherit;
+}
+
+#chat .bubble .veya-rich
+.veya-math-source[data-display="true"] {
+
+    display: block;
+
+    max-width: 100%;
+
+    margin: 16px 0;
+
+    padding: 7px 2px;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+#chat .bubble .veya-rich .katex {
+
+    font-size: 1.05em;
+}
+
+#chat .bubble .veya-rich .katex-display {
+
+    margin: 0;
+
+    padding: 3px 0;
+}
+
+
+/* =========================================
+   MOBILE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 355px) {
+
+    #chat .bubble .veya-rich .veya-code pre {
+
+        font-size: 12px;
+
+        padding: 11px;
+    }
+
+    #chat .bubble .veya-rich th,
+    #chat .bubble .veya-rich td {
+
+        padding: 9px 10px;
+    }
+}
+
+/* No blinking, bouncing or decorative effects. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .veya-rich * {
+
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* END VEYA RENDER 1.0 */
