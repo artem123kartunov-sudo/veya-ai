@@ -1,0 +1,146 @@
+
+/* VEYA IMAGE DESIGN 1.0 */
+
+.vi-card {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+}
+
+.vi-frame {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.vi-placeholder {
+    position: absolute;
+    inset: 0;
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.vi-placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        var(--hover) 50%,
+        transparent 80%
+    );
+    animation: vi-loading 2.8s ease-in-out infinite;
+}
+
+@keyframes vi-loading {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+#chat .vi-frame .vi-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    object-fit: contain;
+    animation: vi-reveal .5s ease-out both;
+}
+
+.vi-partial {
+    filter: blur(4px);
+}
+
+.vi-final {
+    filter: none;
+}
+
+@keyframes vi-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.vi-status {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 10px 2px;
+}
+
+.vi-actions,
+.vi-dialog-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.vi-button {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.vi-button:active {
+    background: var(--hover);
+}
+
+.vi-button:disabled {
+    opacity: .45;
+}
+
+.vi-dialog {
+    width: min(calc(100% - 32px), 440px);
+    box-sizing: border-box;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--panel);
+    color: var(--text);
+}
+
+.vi-dialog h2 {
+    margin: 0 0 16px;
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.vi-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 130px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.vi-primary {
+    background: var(--button);
+    color: var(--button-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vi-photo,
+    .vi-placeholder::after {
+        animation: none !important;
+    }
+}
+
+/* END VEYA IMAGE DESIGN */

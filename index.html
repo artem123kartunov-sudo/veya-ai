@@ -2599,6 +2599,7 @@ body.aurora .context-preview {
 
 <link rel="stylesheet" href="styles/veya-files.css?v=1.0">
 <script src="scripts/veya-files.js?v=1.0.2"></script>
+<link rel="stylesheet" href="styles/veya-image.css?v=1.0">
 </head>
 
 <body>
@@ -3130,7 +3131,31 @@ function getLocal(k,d){try{return localStorage.getItem(k)??d}catch{return d}}fun
 let chats=[],activeId=null,archiveView=false,pending=false,managing=false,attachment=null,readingFile=false,fileVersion=0,recognition=null,openedMenu=null,menuAnchor=null,noticeTimer,unlocked=null,relockRequested=false,storageBroken=false;
 let currentMode=getLocal(modeKey,'fast'),fontSize=Number(getLocal('veya_font','16')),themeMode=getLocal('veya_theme','dark'),hapticEnabled=getLocal('veya_haptic','true')!=='false';if(!Object.hasOwn(modes,currentMode))currentMode='fast';if(![16,18,20,24,32].includes(fontSize))fontSize=16;if(!Object.hasOwn(themeNames,themeMode))themeMode='dark';
 const busy=()=>pending||managing,isLocked=c=>!!(c.vault||c.locked),displayTitle=c=>isLocked(c)?'Заблокированный чат':c.title;
-function cleanMessages(m){return m.filter(x=>x&&['user','assistant'].includes(x.role)).map(x=>({role:x.role,content:String(x.content||'')}))}
+
+function cleanMessages(m) {
+    return m.filter(
+        x=>x&&['user','assistant'].includes(x.role)
+    ).map(x=>{
+        const result={
+            role:x.role,
+            content:String(x.content||'')
+        };
+
+        const image=x.veyaImagePreview ?? x.veyaImage;
+
+        if(
+            x.role==='assistant' &&
+            typeof image==='string' &&
+            image.length<=400000 &&
+            /^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(image)
+        ){
+            result.veyaImage=image;
+        }
+
+        return result;
+    });
+}
+
 try{const saved=JSON.parse(localStorage.getItem(storageKey)??localStorage.getItem(oldStorageKey)??'[]');if(!Array.isArray(saved))throw Error('Storage');chats=saved.map(c=>{if(!c||typeof c.id!=='string'||typeof c.title!=='string'||!Array.isArray(c.messages))throw Error('Chat');return{id:c.id,title:displayTitle(c),messages:isLocked(c)?[]:cleanMessages(c.messages),pinned:!!c.pinned,archived:!!c.archived,vault:c.vault||null,locked:c.locked||null,serverChatId:c.serverChatId||null}})}catch{storageBroken=true}
 function notify(t){clearTimeout(noticeTimer);$('notice').textContent=t;$('notice').hidden=false;noticeTimer=setTimeout(()=>$('notice').hidden=true,4500)}function haptic(){if(hapticEnabled)try{tg?.HapticFeedback?.impactOccurred('light')}catch{}}
 function save(){if(storageBroken){notify('История недоступна. Старые данные не изменены.');return false}try{localStorage.setItem(storageKey,JSON.stringify(chats.map(c=>({id:c.id,title:displayTitle(c),messages:isLocked(c)?[]:cleanMessages(c.messages),pinned:!!c.pinned,archived:!!c.archived,vault:c.vault||null,locked:c.locked||null,serverChatId:c.serverChatId||null}))));pruneMemorySources();return true}catch{notify('Не удалось сохранить историю.');return false}}
@@ -6795,5 +6820,7 @@ if (window.VeyaFiles) {
 /* APPLICATION START */
 applyTheme(themeMode);applyFont();setMode(currentMode);updateSettings();updateControls();fitViewport();render();if(storageBroken)notify('Не удалось прочитать историю. Старые данные не изменены.');
 </script>
+<!-- VEYA IMAGE CONNECT 1.0 -->
+<script src="scripts/veya-image.js?v=1.0"></script>
 </body>
 </html>
