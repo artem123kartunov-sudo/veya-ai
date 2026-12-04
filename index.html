@@ -2662,7 +2662,173 @@ document.addEventListener('keydown', event => {
 }, true);
 </script>
 <!-- END VEYA CLEAN FOCUS -->
-\n</head>
+
+<!-- VEYA GLASS SIDEBAR START -->
+<style>
+
+body #overlay {
+    background: rgba(0,0,0,.20);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+body #sidebar {
+    width: min(92%, 380px);
+    padding: 18px 16px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    background:
+        radial-gradient(ellipse at 100% 90%,
+            rgba(0,166,255,.13), transparent 34%),
+        radial-gradient(ellipse at 90% 12%,
+            rgba(0,140,255,.09), transparent 32%),
+        linear-gradient(120deg,
+            rgba(35,35,35,.78),
+            rgba(0,0,0,.84) 70%);
+    backdrop-filter: blur(36px) saturate(150%);
+    -webkit-backdrop-filter: blur(36px) saturate(150%);
+    border-right: 1px solid rgba(255,255,255,.09);
+    border-radius: 0 26px 26px 0;
+    box-shadow: 16px 0 50px rgba(0,0,0,.18);
+    transition: transform .34s cubic-bezier(.2,.85,.25,1);
+}
+
+body.light #sidebar {
+    background:
+        radial-gradient(ellipse at 100% 90%,
+            rgba(0,150,255,.12), transparent 35%),
+        rgba(250,250,250,.86);
+    border-color: rgba(0,0,0,.08);
+}
+
+body.aurora #sidebar {
+    background:
+        linear-gradient(145deg,
+            rgba(246,204,232,.78),
+            rgba(223,210,250,.75),
+            rgba(196,220,252,.78));
+    border-color: rgba(255,255,255,.4);
+}
+
+body #sidebar .sidebar-top {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+body #sidebar .signature-wordmark {
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -1px;
+}
+
+body #sidebar #closeMenu {
+    background: rgba(128,128,128,.10);
+    border: 1px solid rgba(128,128,128,.15);
+    border-radius: 50%;
+    color: var(--text);
+}
+
+body #sidebar .search-box {
+    min-height: 48px;
+    border-radius: 24px;
+    background: rgba(128,128,128,.09);
+    border: 1px solid rgba(128,128,128,.18);
+    margin-bottom: 15px;
+}
+
+body #sidebar #sidebarNew {
+    background: linear-gradient(
+        135deg,#006cbd,#0076cb
+    ) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 30px;
+    min-height: 50px;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,140,255,.13);
+    margin-bottom: 12px;
+}
+
+body #sidebar #sidebarNew #newIcon {
+    color: inherit;
+}
+
+body #sidebar #sidebarNew:active {
+    background: #0065ae !important;
+    transform: scale(.97);
+}
+
+body #sidebar #archiveButton,
+body #sidebar #veyaSidebarPlan,
+body #sidebar #settingsButton {
+    min-height: 50px;
+    border-radius: 18px;
+    background: transparent;
+    font-size: 16px;
+    transition: background .2s ease,
+                transform .2s ease;
+}
+
+body #sidebar #archiveButton:active,
+body #sidebar #veyaSidebarPlan:active,
+body #sidebar #settingsButton:active {
+    background: rgba(128,128,128,.14);
+    transform: scale(.98);
+}
+
+body #sidebar .history {
+    border-top: none;
+    margin-top: 14px;
+    padding-top: 0;
+    scrollbar-width: none;
+}
+
+body #sidebar .history::-webkit-scrollbar {
+    display: none;
+}
+
+body #sidebar .history-group,
+body #sidebar .history-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .1px;
+    padding: 16px 10px 9px;
+}
+
+body #sidebar .chat-row {
+    min-height: 49px;
+    border-radius: 15px;
+    transition: background .2s ease;
+}
+
+body #sidebar .chat-row.active {
+    background: rgba(128,128,128,.13);
+}
+
+body #sidebar .chat-title {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -.2px;
+}
+
+body #sidebar .sidebar-bottom {
+    border-top: 1px solid rgba(128,128,128,.14);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    body #sidebar,
+    body #sidebar * {
+        transition: none !important;
+    }
+}
+
+</style>
+<!-- VEYA GLASS SIDEBAR END -->
+
+</head>
 
 <body>
 <div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main>
