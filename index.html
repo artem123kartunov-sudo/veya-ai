@@ -2596,7 +2596,11 @@ body.aurora .context-preview {
 <script src="scripts/veya-render.js?v=1.0"></script>
 
 
+
+<link rel="stylesheet" href="styles/veya-files.css?v=1.0">
+<script src="scripts/veya-files.js?v=1.0"></script>
 </head>
+
 <body>
 <div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main>
 <footer>
@@ -3061,7 +3065,7 @@ body.aurora .context-preview {
 
 </dialog>
 <dialog class="form-dialog" id="formDialog" aria-labelledby="formTitle"><form id="formBody"><h2 id="formTitle"></h2><p class="description" id="formDescription"></p><label id="formLabel" for="formInput"></label><input id="formInput" class="form-input" autocomplete="off"><div class="dialog-actions"><button type="button" id="formCancel">Отмена</button><button type="submit" class="primary" id="formConfirm">Готово</button></div></form></dialog>
-<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" aria-label="Выбрать фото" hidden><input type="file" id="cameraFile" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Сделать фото" hidden><input type="file" id="documentFile" accept=".txt,.md,.csv,.json,.xml,.html,.css,.js,.py,.sql,.log,.yaml,.yml" aria-label="Выбрать файл" hidden><div class="notice" id="notice" role="status" hidden></div>
+<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" aria-label="Выбрать фото" hidden><input type="file" id="cameraFile" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Сделать фото" hidden><input type="file" id="documentFile" multiple accept=".pdf,.docx,.xlsx,.pptx,.txt,.md,.csv,.tsv,.json,.xml,.html,.css,.js,.jsx,.ts,.tsx,.py,.sql,.log,.yaml,.yml,.java,.kt,.swift,.cpp,.c,.h,.cs,.go,.rs,.php,.sh,.ini,.toml" aria-label="Выбрать файл" hidden><div class="notice" id="notice" role="status" hidden></div>
 <template id="welcomeTemplate"><section class="welcome"><h1>Чем могу помочь?</h1><div class="quick-actions"><button class="quick" data-prompt="Помоги придумать интересную идею">Создать идею</button><button class="quick" data-prompt="Помоги написать текст">Написать текст</button><button class="quick" data-mode="deep" data-prompt="Помоги разобраться в сложном вопросе">Разобраться</button><button class="quick" data-mode="search" data-prompt="Помоги найти актуальную информацию">Найти информацию</button></div></section></template>
 <dialog id="voiceDialog" aria-labelledby="voiceTitle"><h2 id="voiceTitle" class="voice-sr">Голосовой разговор с Веей</h2><div class="voice-top"><button id="voiceChats" type="button" aria-label="Чаты"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 15h10"/></svg></button><button id="voiceSettings" type="button" aria-label="Настройки"><svg viewBox="0 0 24 24"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button></div><div class="voice-center"><button class="voice-orb-wrap" id="voiceOrb" type="button" aria-label="Управление голосовым разговором"><span class="voice-orb" aria-hidden="true"><canvas id="auroraOrbCanvas" width="512" height="512"></canvas></span></button><div class="voice-information"><div id="voiceState" role="status" aria-live="polite">Подключаюсь…</div><p id="voiceDetail"></p></div><div id="voiceTranscript" aria-hidden="true"></div></div><div class="voice-controls"><form class="voice-composer" id="voiceForm"><button type="button" id="voiceAttach" aria-label="Вложения в обычном чате"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><input id="voiceText" aria-label="Сообщение Вее" placeholder="Спросить Вею" maxlength="3000" autocomplete="off" enterkeyhint="send"><button id="voiceSend" type="submit" aria-label="Отправить текст" disabled><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form><button id="voiceMute" type="button" aria-label="Выключить микрофон" aria-pressed="false"></button><button id="voiceEnd" type="button" aria-label="Завершить разговор"></button></div><p class="voice-footer">ИИ-голос · потоковая речь OpenAI Realtime</p><audio id="voiceAudio" playsinline preload="auto"></audio></dialog>
 <dialog id="veyaPlanDialog" aria-labelledby="veyaPlanTitle"><div class="dialog-header"><h2 id="veyaPlanTitle">Моя подписка</h2><button class="icon" id="veyaPlanClose" aria-label="Закрыть">×</button></div><div class="veya-plan-current"><small>Текущий тариф</small><strong id="veyaPlanCurrent">Загрузка…</strong><span class="veya-plan-note" id="veyaPlanExpiry"></span></div><section class="veya-usage" aria-labelledby="veyaUsageTitle"><h3 id="veyaUsageTitle">Остаток лимитов</h3><div id="veyaUsageRows" role="status" aria-live="polite"><p class="veya-plan-note">Загрузка…</p></div><p class="veya-plan-note veya-usage-foot">Лимиты восстанавливаются постепенно. Учитываются активные резервы голосовых сеансов.</p></section><div id="veyaPlanCards"></div><p class="veya-plan-message" id="veyaPlanMessage" role="status" aria-live="polite"></p><button class="veya-plan-refresh" id="veyaPlanRefresh" type="button">Обновить статус</button><p class="veya-plan-note" id="veyaPlanSupport"></p></dialog>
@@ -6182,6 +6186,583 @@ if (syncMeta.enabled) {
 }
 
 /* END VEYA SMART COMPOSER ENGINE */
+
+
+
+/* VEYA FILES ENGINE 1.0 */
+
+if (window.VeyaFiles) {
+
+    const vf = window.VeyaFiles;
+
+    const vfNode = vf.node;
+
+    function vfDialog(title) {
+
+        const dialog = vfNode(
+            'dialog',
+            'veya-files-dialog'
+        );
+
+        dialog.setAttribute('aria-label',title);
+
+        const header = vfNode('div','vf-header');
+
+        const close = vfNode('button','vf-close','×');
+
+        close.type = 'button';
+
+        close.setAttribute('aria-label','Закрыть');
+
+        close.onclick = ()=>dialog.close();
+
+        header.append(
+            vfNode('h2','',title),
+            close
+        );
+
+        dialog.append(header);
+
+        document.body.append(dialog);
+
+        dialog.addEventListener('close',()=>{
+
+            dialog.remove();
+
+        },{once:true});
+
+        return dialog;
+    }
+
+    function vfButton(text,handler,primary=false) {
+
+        const button = vfNode(
+
+            'button',
+
+            'vf-button'+(primary?' vf-primary':''),
+
+            text
+        );
+
+        button.type = 'button';
+
+        button.onclick = handler;
+
+        return button;
+    }
+
+    function vfLabel(text,field) {
+
+        const label = vfNode('label','vf-label',text);
+
+        label.append(field);
+
+        return label;
+    }
+
+    // ======================================
+    // DOCUMENT PREVIEW
+    // ======================================
+
+    function vfPreview(files) {
+
+        const dialog = vfDialog('Вложения');
+
+        const list = vfNode('div','vf-file-list');
+
+        for (const file of files) {
+
+            list.append(
+
+                vfNode(
+
+                    'div',
+
+                    'vf-file',
+
+                    file.name + ' · ' +
+
+                    Math.max(1,Math.round(file.size/1024)) +
+
+                    ' КБ'
+                )
+            );
+        }
+
+        const combined = files.map(file=>
+
+            'Файл: '+file.name+'\n'+file.text
+
+        ).join('\n\n--- Следующий файл ---\n\n');
+
+        const preview = vfNode(
+            'textarea',
+            'vf-text'
+        );
+
+        preview.value = combined;
+
+        preview.setAttribute(
+            'aria-label',
+            'Извлечённый текст файлов'
+        );
+
+        const status = vfNode('p','vf-info');
+
+        const attach = vfButton(
+
+            'Добавить к сообщению',
+
+            ()=>{
+
+                if (
+                    !preview.value.trim() ||
+                    preview.value.length>vf.SEND_LIMIT
+                ) return;
+
+                clearAttachment();
+
+                attachment = {
+
+                    kind:'text',
+
+                    name:files.length===1
+                        ? files[0].name.slice(0,150)
+                        : files.length+' документа(ов)',
+
+                    data:preview.value.trim()
+                };
+
+                showAttachment();
+
+                dialog.close();
+
+                haptic();
+
+            },
+
+            true
+        );
+
+        const shorten = vfButton(
+
+            'Выбрать первые 4200 символов',
+
+            ()=>{
+
+                preview.value =
+                    preview.value.slice(0,vf.SEND_LIMIT)
+                        .replace(/[\uD800-\uDBFF]$/,'');
+
+                update();
+            }
+        );
+
+        function update() {
+
+            const length = preview.value.length;
+
+            status.textContent =
+
+                length.toLocaleString('ru-RU') +
+
+                ' / '+vf.SEND_LIMIT+
+
+                ' символов. '+
+
+                (length>vf.SEND_LIMIT
+
+                    ? 'Выберите нужный фрагмент или сократите текст.'
+
+                    : 'Этот текст будет отправлен Вее для анализа.');
+
+            attach.disabled =
+                !preview.value.trim() ||
+                length>vf.SEND_LIMIT;
+
+            shorten.hidden = length<=vf.SEND_LIMIT;
+        }
+
+        preview.oninput = update;
+
+        dialog.append(
+
+            list,
+
+            vfLabel('Предпросмотр текста',preview),
+
+            status,
+
+            shorten,
+
+            attach
+        );
+
+        update();
+
+        dialog.showModal();
+    }
+
+    // ======================================
+    // FILE PICKER
+    // ======================================
+
+    $('documentFile').onchange = async ()=>{
+
+        const files = Array.from(
+            $('documentFile').files || []
+        );
+
+        if (!files.length || busy()) return;
+
+        clearAttachment();
+
+        const version = fileVersion;
+
+        readingFile = true;
+
+        updateControls();
+
+        notify('Читаю документы…');
+
+        try {
+
+            const result = await vf.readMany(files);
+
+            if (version !== fileVersion) return;
+
+            vfPreview(result);
+
+        } catch(error) {
+
+            if (version === fileVersion) {
+
+                notify(
+                    error.message ||
+                    'Не удалось прочитать документы'
+                );
+            }
+
+        } finally {
+
+            if (version === fileVersion) {
+
+                readingFile = false;
+
+                updateControls();
+            }
+        }
+    };
+
+    // ======================================
+    // DOCUMENT CREATION PANEL
+    // ======================================
+
+    function vfExport(content='') {
+
+        if (busy() || readingFile) return;
+
+        const dialog = vfDialog('Создать документ');
+
+        const name = vfNode('input','vf-input');
+
+        name.type = 'text';
+
+        name.value = 'VEYA Document';
+
+        name.maxLength = 80;
+
+        name.setAttribute('aria-label','Название файла');
+
+        const format = vfNode('select','vf-select');
+
+        format.setAttribute('aria-label','Формат документа');
+
+        const formats = {
+
+            pdf:'PDF · Документ',
+
+            docx:'Word · DOCX',
+
+            xlsx:'Excel · XLSX',
+
+            pptx:'PowerPoint · PPTX',
+
+            txt:'Текст · TXT',
+
+            md:'Markdown · MD',
+
+            csv:'Таблица · CSV'
+        };
+
+        for (const [value,label] of Object.entries(formats)) {
+
+            const option = vfNode('option','',label);
+
+            option.value = value;
+
+            format.append(option);
+        }
+
+        const text = vfNode('textarea','vf-text');
+
+        text.value = content;
+
+        text.setAttribute(
+            'aria-label',
+            'Содержание документа'
+        );
+
+        const info = vfNode(
+
+            'p',
+
+            'vf-info',
+
+            'Можно изменить содержимое перед созданием файла.'
+        );
+
+        info.setAttribute('role','status');
+
+        const result = vfNode('div','vf-result');
+
+        result.hidden = true;
+
+        let file = null;
+
+        let url = null;
+
+        const resultName = vfNode('strong');
+
+        const download = vfButton(
+
+            'Скачать файл',
+
+            ()=>{
+
+                if (!file) return;
+
+                if (url) URL.revokeObjectURL(url);
+
+                url = URL.createObjectURL(file);
+
+                const link = vfNode('a');
+
+                link.href = url;
+
+                link.download = file.name;
+
+                document.body.append(link);
+
+                link.click();
+
+                link.remove();
+            },
+
+            true
+        );
+
+        const share = vfButton(
+
+            'Поделиться / Сохранить в Файлы',
+
+            async()=>{
+
+                if (!file) return;
+
+                try {
+
+                    if (
+                        navigator.canShare?.({files:[file]})
+                    ) {
+
+                        await navigator.share({
+                            files:[file]
+                        });
+
+                    } else {
+
+                        info.textContent =
+                            'Используйте кнопку «Скачать файл».';
+                    }
+
+                } catch(error) {
+
+                    if (error.name!=='AbortError') {
+
+                        info.textContent =
+                            'Не удалось открыть меню сохранения.';
+                    }
+                }
+            }
+        );
+
+        result.append(resultName,download,share);
+
+        const create = vfButton(
+
+            'Создать файл',
+
+            async()=>{
+
+                create.disabled = true;
+
+                result.hidden = true;
+
+                file = null;
+
+                info.textContent = 'Создаю документ…';
+
+                try {
+
+                    const generated = await vf.make(
+
+                        format.value,
+
+                        name.value,
+
+                        text.value
+                    );
+
+                    if (!dialog.open) return;
+
+                    file = generated;
+
+                    resultName.textContent =
+
+                        file.name+' · '+
+
+                        Math.max(1,Math.round(file.size/1024))+
+
+                        ' КБ';
+
+                    result.hidden = false;
+
+                    info.textContent = 'Документ готов.';
+
+                    haptic();
+
+                } catch(error) {
+
+                    info.textContent =
+
+                        error.message ||
+
+                        'Не удалось создать документ';
+
+                } finally {
+
+                    create.disabled = false;
+                }
+            },
+
+            true
+        );
+
+        dialog.append(
+
+            vfLabel('Название',name),
+
+            vfLabel('Формат',format),
+
+            vfLabel('Содержание',text),
+
+            info,
+
+            create,
+
+            result
+        );
+
+        dialog.addEventListener('close',()=>{
+
+            file = null;
+
+            text.value = '';
+
+            const oldURL = url;
+
+            if (oldURL) {
+
+                setTimeout(
+                    ()=>URL.revokeObjectURL(oldURL),
+                    60000
+                );
+            }
+
+        },{once:true});
+
+        dialog.showModal();
+    }
+
+    // ======================================
+    // ADD FILE EXPORT TO EVERY AI ANSWER
+    // ======================================
+
+    icons.documentExport =
+
+        '<path d="M5 3h9l5 5v13H5zM14 3v6h5"/>'+
+
+        '<path d="M12 12v6m-3-3 3 3 3-3"/>';
+
+    const vfPreviousRenderMessage = renderMessage;
+
+    renderMessage = function(message,target) {
+
+        vfPreviousRenderMessage(message,target);
+
+        if (
+            message.role !== 'assistant' ||
+            !message.content
+        ) return;
+
+        const actions = target.lastElementChild
+            ?.querySelector('.message-actions');
+
+        if (!actions) return;
+
+        actions.append(
+
+            actionButton(
+
+                'documentExport',
+
+                'Создать документ',
+
+                ()=>vfExport(message.content)
+            )
+        );
+    };
+
+    // ======================================
+    // MAIN ATTACHMENT MENU
+    // ======================================
+
+    menuItem(
+
+        'plusMenu',
+
+        'documentExport',
+
+        'Создать файл',
+
+        ()=>{
+
+            closePopover();
+
+            const last = currentChat()?.messages
+                ?.slice()
+                .reverse()
+                .find(m=>m.role==='assistant');
+
+            vfExport(last?.content || '');
+        }
+    );
+
+}
+
+/* END VEYA FILES ENGINE 1.0 */
 
 
 /* APPLICATION START */

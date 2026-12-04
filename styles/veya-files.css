@@ -1,0 +1,211 @@
+
+/* VEYA FILES DESIGN 1.0 */
+
+dialog.veya-files-dialog {
+
+    width:min(calc(100% - 24px),440px);
+
+    max-height:80dvh;
+
+    padding:16px;
+
+    overflow-y:auto;
+
+    overscroll-behavior:contain;
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    background:var(--panel);
+
+    color:var(--text);
+
+    box-shadow:none;
+}
+
+.veya-files-dialog .vf-header {
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:12px;
+
+    margin-bottom:12px;
+}
+
+.veya-files-dialog .vf-header h2 {
+
+    margin:0;
+
+    font-size:19px;
+
+    font-weight:650;
+
+    letter-spacing:-.4px;
+}
+
+.veya-files-dialog .vf-close {
+
+    width:44px;
+
+    height:44px;
+
+    border:0;
+
+    background:transparent;
+
+    color:var(--text);
+
+    font-size:25px;
+
+    border-radius:12px;
+}
+
+.veya-files-dialog .vf-info {
+
+    font-size:12px;
+
+    line-height:1.5;
+
+    color:var(--muted);
+
+    margin:10px 0;
+}
+
+.veya-files-dialog .vf-label {
+
+    display:block;
+
+    font-size:13px;
+
+    font-weight:550;
+
+    margin:14px 0 7px;
+}
+
+.veya-files-dialog .vf-input,
+.veya-files-dialog .vf-text,
+.veya-files-dialog .vf-select {
+
+    box-sizing:border-box;
+
+    width:100%;
+
+    min-height:44px;
+
+    padding:12px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    color:var(--text);
+
+    background:var(--bg);
+
+    font-family:inherit;
+
+    font-size:16px;
+
+    outline:0;
+}
+
+.veya-files-dialog .vf-text {
+
+    height:clamp(120px,26dvh,260px);
+
+    resize:vertical;
+
+    line-height:1.5;
+}
+
+.veya-files-dialog .vf-button {
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:100%;
+
+    min-height:44px;
+
+    padding:10px;
+
+    margin-top:8px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    background:var(--hover);
+
+    color:var(--text);
+
+    font-size:14px;
+
+    font-weight:550;
+
+    box-shadow:none;
+}
+
+.veya-files-dialog .vf-primary {
+
+    background:var(--button);
+
+    color:var(--button-text);
+}
+
+.veya-files-dialog .vf-button:disabled {
+
+    opacity:.45;
+}
+
+.veya-files-dialog .vf-result {
+
+    margin-top:10px;
+
+    padding:12px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    overflow-wrap:anywhere;
+}
+
+.veya-files-dialog .vf-result[hidden] {
+
+    display:none;
+}
+
+.veya-files-dialog .vf-file-list {
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:7px;
+}
+
+.veya-files-dialog .vf-file {
+
+    padding:10px;
+
+    font-size:13px;
+
+    background:var(--bg);
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    overflow-wrap:anywhere;
+}
+
+/* END VEYA FILES DESIGN */

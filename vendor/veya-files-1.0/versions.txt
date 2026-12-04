@@ -1,0 +1,6 @@
+pdfjs-dist@4.10.38
+fflate@0.8.2
+docx@9.5.1
+exceljs@4.4.0
+pptxgenjs@4.0.1
+pdfmake@0.2.20
