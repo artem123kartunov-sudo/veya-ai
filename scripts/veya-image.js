@@ -1,5 +1,5 @@
 
-/* VEYA IMAGE ENGINE 1.0 */
+/* VEYA IMAGE ENGINE 1.1 */
 (() => {
     'use strict';
 
@@ -68,7 +68,35 @@
                 ? 'Изображение готово'
                 : 'Уточняю детали…';
 
-            if (final) placeholder.remove();
+            
+            if (final) {
+                placeholder.remove();
+
+                frame.classList.add('vi-ready');
+
+                status.hidden = true;
+
+                frame.tabIndex = 0;
+                frame.setAttribute('role','button');
+
+                frame.setAttribute(
+                    'aria-label',
+                    'Открыть изображение'
+                );
+
+                frame.onclick = () => openViewer(value);
+
+                frame.onkeydown = event => {
+                    if (
+                        event.key === 'Enter' ||
+                        event.key === ' '
+                    ) {
+                        event.preventDefault();
+                        openViewer(value);
+                    }
+                };
+            }
+
         }
 
         return { root, frame, status, show };
@@ -248,21 +276,44 @@
         }
     }
 
-    function actions(value) {
-        const row = node('div', 'vi-actions');
 
-        const edit = button(
-            'Редактировать',
-            () => openDialog(value)
-        );
+    function openViewer(value) {
+        if (!valid(value)) return;
 
-        const save = button(
-            'Сохранить',
-            () => deliver(value, save)
-        );
+        if (document.getElementById('viImageViewer')) return;
 
-        row.append(edit, save);
-        return row;
+        const dialog = node('dialog','vi-viewer');
+        dialog.id = 'viImageViewer';
+
+        const header = node('div','vi-viewer-header');
+
+        const title = node('span','','Изображение');
+
+        const save = button('Сохранить',()=>{
+            deliver(value,save);
+        });
+
+        const close = button('×',()=>{
+            dialog.close();
+        });
+
+        close.setAttribute('aria-label','Закрыть');
+
+        header.append(title,save,close);
+
+        const img = node('img','vi-viewer-photo');
+        img.src = value;
+        img.alt = 'Изображение Веи';
+
+        dialog.append(header,img);
+
+        document.body.append(dialog);
+
+        dialog.addEventListener('close',()=>{
+            dialog.remove();
+        },{once:true});
+
+        dialog.showModal();
     }
 
     // COMPACT HISTORY PREVIEW
@@ -311,7 +362,7 @@
         const bubble = node('div', 'bubble');
         const view = stage();
 
-        bubble.append(view.root, actions(message.veyaImage));
+        bubble.append(view.root);
         row.append(bubble);
         target.append(row);
 
@@ -357,8 +408,7 @@
 
         c.messages.push({
             role: 'user',
-            content: (source ? 'Измени изображение: ' :
-                'Создай изображение: ') + prompt
+            content: prompt
         });
 
         stopRecognition();
@@ -421,7 +471,7 @@
 
             await commitStagedWallpaper(c.id);
 
-            bubble.append(actions(result));
+            scrollBottom();
             haptic();
 
         } catch (error) {
@@ -457,111 +507,107 @@
         }
     }
 
-    // IMAGE PROMPT DIALOG
 
-    function openDialog(source = null, consume = false) {
-        if (busy() || readingFile) return;
+    // AUTOMATIC IMAGE REQUEST DETECTION
 
-        const dialog = node('dialog', 'vi-dialog');
+    function imageIntent(text,source) {
 
-        const title = node(
-            'h2', '',
-            source ? 'Редактировать изображение' :
-                'Создать изображение'
-        );
+        const t = String(text || '')
+            .toLowerCase()
+            .replace(/ё/g,'е')
+            .trim();
 
-        const text = node('textarea', 'vi-input');
+        if (!t) return false;
 
-        text.placeholder = source
-            ? 'Что изменить на фотографии?'
-            : 'Опиши изображение…';
+        if (/^(?:не\s|как\s|почему\s|что\s)/i.test(t)) {
+            return false;
+        }
 
-        text.maxLength = 2000;
-        text.value = consume ? input.value.trim() : '';
-        text.setAttribute('aria-label', text.placeholder);
+        const visual =
+            /(?:фото|фотографи|изображени|картинк|рисунок|иллюстраци|аватар|обои|портрет|логотип|арт)/i;
 
-        const cancel = button('Отмена', () => dialog.close());
+        const command =
+            /(?:^|[\s,])(?:создай|сгенерируй|нарисуй|сделай|нарисуйте|создайте|изобрази|generate|draw|create)(?=\s|$)/i;
 
-        const create = button('Создать', () => {
-            const prompt = text.value.trim();
+        const textTask =
+            /^(?:пожалуйста[, ]+)?(?:создай|сделай|напиши|сгенерируй)\s+(?:мне\s+)?(?:текст|код|промпт|описание|отчет|таблицу|презентацию|документ|инструкцию|обзор|список|план)/i;
 
-            if (!prompt) return;
+        if (textTask.test(t)) return false;
 
-            dialog.close();
-            start(prompt, source, consume);
-        });
+        if (command.test(t) && visual.test(t)) {
+            return true;
+        }
 
-        create.classList.add('vi-primary');
+        if (/^(?:пожалуйста[, ]+)?(?:нарисуй|изобрази|draw)\s/i.test(t)) {
+            return true;
+        }
 
-        const controls = node('div', 'vi-dialog-actions');
+        if (
+            source &&
+            /^(?:измени|отредактируй|перекрась|замени|убери|удали|добавь|сделай|осветли|затемни)\s/i.test(t)
+        ) {
+            return true;
+        }
 
-        controls.append(cancel, create);
-        dialog.append(title, text, controls);
+        const car =
+            /(?:бмв|bmw|porsche|порше|мерседес|mercedes|audi|ауди)/i;
 
-        document.body.append(dialog);
+        const color =
+            /(?:черн|бел|красн|син|зелен|серебрист|серую)/i;
 
-        dialog.addEventListener(
-            'close', () => dialog.remove(), { once: true }
-        );
-
-        dialog.showModal();
+        return /^(?:сделай|создай)\s/i.test(t)
+            && car.test(t)
+            && color.test(t);
     }
 
-    icons.generateImage =
-        '<rect x="3" y="3" width="18" height="18" rx="4"/>' +
-        '<circle cx="8.5" cy="8.5" r="1.5"/>' +
-        '<path d="m3 17 5-5 4 4 4-6 5 7"/>';
+    function previousImage() {
 
-    menuItem(
-        'plusMenu',
-        'generateImage',
-        'Создать изображение',
-        () => {
-            closePopover();
+        const messages =
+            currentChat()?.messages || [];
 
-            if (attachment?.kind === 'text') {
-                notify('Сначала убери документ из вложений');
-                return;
-            }
+        const last = [...messages].reverse()
+            .find(m=>m.role==='assistant');
 
-            openDialog(
-                attachment?.kind === 'image'
-                    ? attachment.data : null,
-                true
-            );
-        }
-    );
+        return valid(last?.veyaImage)
+            ? last.veyaImage
+            : null;
+    }
 
     const previousSend = sendMessage;
 
     sendMessage = function(spokenText) {
+
+        if (typeof spokenText === 'string') {
+            return previousSend(spokenText);
+        }
+
         const text = input.value.trim();
 
-        const create =
-            /^(?:создай|сгенерируй|нарисуй)\s+(?:мне\s+)?(?:фото|фотографию|изображение|картинку|рисунок)(?:\s|$|[,:])/i
-                .test(text);
+        if (attachment?.kind === 'text') {
+            return previousSend(spokenText);
+        }
+
+        let source =
+            attachment?.kind === 'image'
+                ? attachment.data
+                : null;
 
         const edit =
-            attachment?.kind === 'image' &&
-            /^(?:измени|отредактируй)\s/i.test(text);
+            /^(?:измени|отредактируй|перекрась|замени|убери|удали|добавь|сделай|осветли|затемни)\s/i
+                .test(text);
 
-        if (
-            typeof spokenText !== 'string' &&
-            attachment?.kind !== 'text' &&
-            (create || edit)
-        ) {
-            return start(
-                text,
-                attachment?.kind === 'image'
-                    ? attachment.data : null,
-                true
-            );
+        if (!source && edit) {
+            source = previousImage();
+        }
+
+        if (imageIntent(text,source)) {
+            return start(text,source,true);
         }
 
         return previousSend(spokenText);
     };
 
-    window.VeyaImage = { version: '1.0.0' };
+    window.VeyaImage = { version: '1.1.0' };
 
     render();
 

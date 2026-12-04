@@ -103,12 +103,12 @@
 
 .vi-dialog {
     width: min(calc(100% - 32px), 440px);
-    box-sizing: border-box;
+    box-si: border-box;
     padding: 20px;
     border: 1px solid var(--border);
     border-radius: 22px;
     background: var(--panel);
-    color: var(--text);
+    color:(--text);
 }
 
 .vi-dialog h2 {
@@ -144,3 +144,116 @@
 }
 
 /* END VEYA IMAGE DESIGN */
+
+
+/* VEYA IMAGE DESIGN 1.1 */
+
+.vi-card {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+}
+
+.vi-frame {
+    border-radius: 18px;
+    background: var(--panel);
+    overflow: hidden;
+    box-shadow: none;
+}
+
+#chat .vi-frame .vi-photo {
+    max-height: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vi-frame.vi-ready {
+    aspect-ratio: auto;
+    background: transparent;
+    border: 0;
+    cursor: zoom-in;
+}
+
+#chat .vi-frame.vi-ready .vi-final {
+    position: relative;
+    display: block;
+    inset: auto;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+.vi-status[hidden],
+.vi-actions {
+    display: none !important;
+}
+
+#viImageViewer {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+}
+
+#viImageViewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+#viImageViewer::backdrop {
+    background: var(--bg);
+}
+
+.vi-viewer-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 4px;
+}
+
+.vi-viewer-header span {
+    flex: 1;
+    font-weight: 600;
+}
+
+.vi-viewer-header button {
+    flex: none;
+    min-width: 44px;
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 12px;
+}
+
+#viImageViewer .vi-viewer-photo {
+    display: block;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    object-fit: contain;
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vi-photo,
+    .vi-placeholder::after {
+        animation: none !important;
+    }
+}
+
