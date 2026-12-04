@@ -257,3 +257,152 @@
     }
 }
 
+
+
+/* VEYA IMAGE LIBRARY DESIGN 1.2 */
+
+.vi-quick-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+}
+
+.vi-download {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+}
+
+.vi-download svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.7;
+}
+
+.vi-download:active {
+    background: var(--hover);
+}
+
+#viLibrary {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+}
+
+#viLibrary[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+#viLibrary::backdrop {
+    background: var(--bg);
+}
+
+.vi-library-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.vi-library-header h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 650;
+    letter-spacing: -.5px;
+}
+
+.vi-library-header button {
+    flex: 0 0 44px;
+    width: 44px;
+    background: var(--panel);
+    color: var(--text);
+    border: 0;
+    font-size: 25px;
+}
+
+.vi-library-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 16px;
+    padding-bottom: 30px;
+}
+
+.vi-library-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+}
+
+.vi-library-tile {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--panel);
+    color: var(--muted);
+}
+
+#viLibrary .vi-library-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    object-fit: cover;
+}
+
+.vi-library-status {
+    padding: 30px 8px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+.vi-library-more {
+    width: 100%;
+    margin-top: 16px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.vi-library-link svg {
+    width: 23px;
+    height: 23px;
+}
+
+#viImageViewer .vi-download {
+    background: transparent;
+    color: var(--text);
+}
+
