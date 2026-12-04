@@ -6535,13 +6535,50 @@ if (window.VeyaFiles) {
 
         const resultName = vfNode('strong');
 
-        const download = vfButton(
+        
+        /* VEYA FILES DOWNLOAD FIX 1.0.1 */
 
-            'Скачать файл',
+        const vfIOS =
+            window.Telegram?.WebApp?.platform === 'ios' ||
+            /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' &&
+             navigator.maxTouchPoints > 1);
 
-            ()=>{
+        let saving = false;
 
-                if (!file) return;
+        async function vfSaveFile(shareOnly = false) {
+
+            if (!file || saving) return;
+
+            saving = true;
+
+            try {
+
+                const payload = {
+                    files: [file]
+                };
+
+                if (
+                    typeof navigator.share === 'function' &&
+                    navigator.canShare?.(payload)
+                ) {
+
+                    await navigator.share(payload);
+
+                    info.textContent =
+                        'Файл передан в меню сохранения.';
+
+                    return;
+                }
+
+                if (vfIOS || shareOnly) {
+
+                    info.textContent =
+                        'Сохранение файлов недоступно ' +
+                        'в этой версии Telegram.';
+
+                    return;
+                }
 
                 if (url) URL.revokeObjectURL(url);
 
@@ -6550,52 +6587,42 @@ if (window.VeyaFiles) {
                 const link = vfNode('a');
 
                 link.href = url;
-
                 link.download = file.name;
 
                 document.body.append(link);
 
                 link.click();
-
                 link.remove();
-            },
+
+            } catch(error) {
+
+                if (error.name !== 'AbortError') {
+
+                    info.textContent =
+                        'Не удалось сохранить файл. ' +
+                        'Попробуйте ещё раз.';
+                }
+
+            } finally {
+
+                saving = false;
+            }
+        }
+
+        const download = vfButton(
+
+            vfIOS ? 'Сохранить файл' : 'Скачать файл',
+
+            () => vfSaveFile(),
 
             true
         );
 
         const share = vfButton(
 
-            'Поделиться / Сохранить в Файлы',
+            'Поделиться',
 
-            async()=>{
-
-                if (!file) return;
-
-                try {
-
-                    if (
-                        navigator.canShare?.({files:[file]})
-                    ) {
-
-                        await navigator.share({
-                            files:[file]
-                        });
-
-                    } else {
-
-                        info.textContent =
-                            'Используйте кнопку «Скачать файл».';
-                    }
-
-                } catch(error) {
-
-                    if (error.name!=='AbortError') {
-
-                        info.textContent =
-                            'Не удалось открыть меню сохранения.';
-                    }
-                }
-            }
+            () => vfSaveFile(true)
         );
 
         result.append(resultName,download,share);
