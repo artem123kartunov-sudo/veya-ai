@@ -677,11 +677,28 @@
 
         await load('pdfmake.js',()=>!!window.pdfMake);
 
+        /* VEYA PDF FONT FIX 1.0.2 */
+
         await load(
             'vfs_fonts.js',
-            ()=>!!window.pdfMake?.vfs
-                && Object.keys(window.pdfMake.vfs).length>0
+            () => Boolean(
+                window.vfs?.['Roboto-Regular.ttf'] &&
+                window.vfs?.['Roboto-Medium.ttf'] &&
+                window.vfs?.['Roboto-Italic.ttf'] &&
+                window.vfs?.['Roboto-MediumItalic.ttf']
+            )
         );
+
+        if (
+            typeof window.pdfMake.addVirtualFileSystem
+            === 'function'
+        ) {
+            window.pdfMake.addVirtualFileSystem(
+                window.vfs
+            );
+        } else {
+            window.pdfMake.vfs = window.vfs;
+        }
 
         const content = [{
 
