@@ -6885,5 +6885,98 @@ applyTheme(themeMode);applyFont();setMode(currentMode);updateSettings();updateCo
 </script>
 <!-- VEYA IMAGE CONNECT 1.0 -->
 <script src="scripts/veya-image.js?v=1.2"></script>
+    <!-- VEYA LIVE ACTIVITY 2.7.5 — place directly before </body> -->
+<style id="veya-live-activity-style">
+.veya-live-activity{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:fit-content;max-width:100%;min-width:0;padding:8px 2px;line-height:1.5;color:var(--muted,#a6a6a6);font-size:14px;font-weight:450;text-align:left}
+.veya-live-current{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;min-height:24px}
+.veya-live-mark{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:currentColor;animation:veya-live-pulse 1.8s ease-in-out infinite}
+.veya-live-label{max-width:100%;overflow-wrap:anywhere;color:var(--muted,#a6a6a6);animation:veya-live-fade .24s ease-out both}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ .veya-live-label{background-image:linear-gradient(105deg,var(--muted,#a6a6a6) 20%,var(--text,#f5f5f5) 48%,var(--muted,#a6a6a6) 76%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:veya-live-shimmer 2.1s linear infinite,veya-live-fade .24s ease-out both}
+}
+.veya-live-history{display:grid;gap:5px;max-width:100%;font-size:13px;opacity:.85}
+.veya-live-history:empty{display:none}
+.veya-live-done{display:flex;align-items:baseline;gap:7px;overflow-wrap:anywhere}
+.veya-live-done::before{content:'✓';font-size:12px;flex-shrink:0}
+.veya-live-bubble[hidden]{display:none!important}
+.chat.has-wallpaper .veya-live-activity{--muted:#c5c5ce;--text:#fff;background:rgba(12,15,22,.84);border-radius:18px;padding:9px 13px}
+@keyframes veya-live-shimmer{from{background-position:100% 0}to{background-position:-140% 0}}
+@keyframes veya-live-pulse{0%,100%{opacity:.35;transform:scale(.86)}50%{opacity:1;transform:scale(1)}}
+@keyframes veya-live-fade{from{opacity:.45;transform:translateY(2px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.veya-live-label,.veya-live-mark{animation:none!important}.veya-live-label{color:var(--muted,#a6a6a6);-webkit-text-fill-color:currentColor;background:none}}
+</style>
+<script>
+(() => {
+  'use strict';
+  if(window.VeyaLiveActivityInstalled)return;
+  if(typeof createSmoothText!=='function'||typeof readChatReply!=='function'||typeof runChat!=='function'){
+    console.warn('VEYA Live Activity: incompatible chat version');return;
+  }
+  window.VeyaLiveActivityInstalled=true;
+  const labels=Object.freeze({
+    thinking:'Думаю…',searching:'Ищу информацию…',search_complete:'Готовлю ответ…',
+    file_search:'Ищу сведения в файлах…',file_search_complete:'Готовлю ответ…',
+    processing:'Обрабатываю данные…',processing_complete:'Готовлю ответ…',
+    image:'Анализирую изображение…',document:'Анализирую документ…'
+  });
+  const completed=Object.freeze({search_complete:'Поиск информации завершён',file_search_complete:'Поиск по файлам завершён',processing_complete:'Обработка данных завершена'});
+  let active=null,initial='thinking';
+  const baseRun=runChat,baseSmooth=createSmoothText,baseRead=readChatReply;
+  runChat=function(text,att,isVoice,branch=null){
+    initial=att?.kind==='image'?'image':att?.kind==='text'?'document':'thinking';
+    try{return baseRun.call(this,text,att,isVoice,branch);}finally{initial='thinking';}
+  };
+  function create(tag,cls,text){const el=document.createElement(tag);el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+  createSmoothText=function(bubble,viewport){
+    const smooth=baseSmooth.call(this,bubble,viewport);
+    if(!smooth||typeof smooth.push!=='function'||typeof smooth.finish!=='function'||!bubble.parentNode)return smooth;
+    const panel=create('div','veya-live-activity');
+    panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');panel.setAttribute('aria-atomic','false');
+    const history=create('div','veya-live-history'),current=create('div','veya-live-current'),mark=create('span','veya-live-mark'),label=create('span','veya-live-label',labels[initial]);
+    mark.setAttribute('aria-hidden','true');current.append(mark,label);panel.append(history,current);
+    bubble.classList.add('veya-live-bubble');bubble.hidden=true;bubble.before(panel);
+    let closed=false,last=initial;const done=new Set();
+    function follow(){if(viewport.scrollHeight-viewport.clientHeight-viewport.scrollTop<120)viewport.scrollTop=viewport.scrollHeight;}
+    function stage(value){
+      if(closed||!Object.hasOwn(labels,value))return;
+      // Keep the attachment-specific label until a real tool stage starts.
+      if(value==='thinking'&&(last==='image'||last==='document'))return;
+      if(Object.hasOwn(completed,value)&&!done.has(value)){
+        done.add(value);history.append(create('div','veya-live-done',completed[value]));
+      }
+      if(last!==value){last=value;label.textContent=labels[value];follow();}
+    }
+    function finishActivity(){if(closed)return;closed=true;panel.remove();bubble.hidden=false;bubble.classList.remove('veya-live-bubble');if(active===controller)active=null;}
+    const controller={stage};active=controller;follow();
+    return {
+      ...smooth,
+      push(delta){if(typeof delta==='string'&&delta.length)finishActivity();return smooth.push(delta);},
+      finish(...args){finishActivity();return smooth.finish(...args);}
+    };
+  };
+  // Observe only VEYA's allowlisted status events. Pass every original byte
+  // to the existing streaming parser, preserving stop, retries and rendering.
+  readChatReply=async function(response,onDelta){
+    const activity=active;
+    const type=response.headers.get('content-type')||'';
+    if(!activity||!response.ok||!response.body||!type.includes('text/event-stream')||typeof TransformStream!=='function')return baseRead.call(this,response,onDelta);
+    const decoder=new TextDecoder();let buffer='';
+    function block(value){
+      const raw=value.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trimStart()).join('\n');
+      if(!raw||raw==='[DONE]')return;
+      try{const event=JSON.parse(raw);if(event.type==='activity'&&typeof event.stage==='string')activity.stage(event.stage);}catch{}
+    }
+    function drain(){let match;while((match=/\r?\n\r?\n/.exec(buffer))){const b=buffer.slice(0,match.index);buffer=buffer.slice(match.index+match[0].length);block(b);}if(buffer.length>1048576)buffer='';}
+    const stream=response.body.pipeThrough(new TransformStream({
+      transform(chunk,controller){try{buffer+=decoder.decode(chunk,{stream:true});drain();}catch{}controller.enqueue(chunk);},
+      flush(){try{buffer+=decoder.decode();drain();if(buffer.trim())block(buffer);}catch{}}
+    }));
+    const forwarded=new Response(stream,{status:response.status,statusText:response.statusText,headers:response.headers});
+    return baseRead.call(this,forwarded,onDelta);
+  };
+})();
+</script>
+<!-- END VEYA LIVE ACTIVITY 2.7.5 -->
+
 </body>
 </html>
