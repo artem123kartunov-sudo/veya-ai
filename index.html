@@ -2600,7 +2600,69 @@ body.aurora .context-preview {
 <link rel="stylesheet" href="styles/veya-files.css?v=1.0">
 <script src="scripts/veya-files.js?v=1.0.2"></script>
 <link rel="stylesheet" href="styles/veya-image.css?v=1.2">
-</head>
+
+<!-- VEYA CLEAN FOCUS 1.0 -->
+<style id="veyaCleanFocus">
+
+* {
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+:is(
+    button,
+    [role="button"],
+    select,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"]
+):focus {
+    outline: none !important;
+}
+
+html.veya-keyboard-nav :is(
+    button,
+    [role="button"],
+    select,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"]
+):focus-visible {
+    outline: 2px solid var(--muted, #888) !important;
+    outline-offset: -2px !important;
+}
+
+input:focus,
+textarea:focus {
+    outline-color: var(--muted, #888) !important;
+}
+
+#sidebar .search-box:focus-within {
+    border-color: var(--border) !important;
+}
+
+.effort-track:has(input:focus-visible) {
+    outline-color: var(--muted, #888) !important;
+}
+
+</style>
+
+<script>
+document.addEventListener('pointerdown', () => {
+    document.documentElement.classList.remove(
+        'veya-keyboard-nav'
+    );
+}, true);
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Tab') {
+        document.documentElement.classList.add(
+            'veya-keyboard-nav'
+        );
+    }
+}, true);
+</script>
+<!-- END VEYA CLEAN FOCUS -->
+\n</head>
 
 <body>
 <div class="app" id="app"><header><button class="icon header-icon" id="menuButton" aria-label="Меню"></button><button class="brand static-brand" id="modelButton" aria-label="Вея">Вея<small id="headerMode" hidden>Быстрый</small></button><button class="icon header-icon" id="newButton" aria-label="Новый чат"></button></header><main class="chat" id="chat" aria-live="polite"></main>
